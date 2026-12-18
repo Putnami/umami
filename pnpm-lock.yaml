@@ -4,6 +4,21 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@putnami/application':
+      specifier: 0.7.2-20261218165805-ea16836d9
+      version: 0.7.2-20261218165805-ea16836d9
+    '@putnami/runtime':
+      specifier: 0.7.2-20261218165805-ea16836d9
+      version: 0.7.2-20261218165805-ea16836d9
+    '@putnami/ui':
+      specifier: 0.7.2-20261218165805-ea16836d9
+      version: 0.7.2-20261218165805-ea16836d9
+    '@putnami/web':
+      specifier: 0.7.2-20261218165805-ea16836d9
+      version: 0.7.2-20261218165805-ea16836d9
+
 overrides:
   '@babel/core@<7.29.6': 7.29.6
   brace-expansion@<1.1.21: 1.1.21
@@ -265,6 +280,9 @@ importers:
       '@testing-library/user-event':
         specifier: ^14.6.12
         version: 14.6.12(@testing-library/dom@10.4.1)
+      '@types/bun':
+        specifier: ^1.4.0
+        version: 1.4.5
       '@types/jest':
         specifier: ^30.0.0
         version: 30.0.0
@@ -325,6 +343,43 @@ importers:
       zod-openapi:
         specifier: ^6.0.2
         version: 6.0.2(zod@4.6.7)
+
+  apps/web:
+    dependencies:
+      '@putnami/application':
+        specifier: 'catalog:'
+        version: 0.7.2-20261218165805-ea16836d9
+      '@putnami/runtime':
+        specifier: 'catalog:'
+        version: 0.7.2-20261218165805-ea16836d9
+      '@putnami/ui':
+        specifier: 'catalog:'
+        version: 0.7.2-20261218165805-ea16836d9
+      '@putnami/web':
+        specifier: 'catalog:'
+        version: 0.7.2-20261218165805-ea16836d9
+      react:
+        specifier: ^19.2.3
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.3
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/bun':
+        specifier: ^1.4.0
+        version: 1.4.5
+      '@types/react':
+        specifier: ^19.2.3
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.3.0(@types/react@19.3.0)
+      react-refresh:
+        specifier: ^0.18.0
+        version: 0.18.0
+      typescript:
+        specifier: ^6.0.2
+        version: 6.0.3
 
   packages/api-client:
     devDependencies:
@@ -1709,6 +1764,29 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
+  '@putnami/application@0.7.2-20261218165805-ea16836d9':
+    resolution: {integrity: sha256-OusJ6/27tRsIa+/e8DIcKrYs5gn4xzoH4s3k0LsKPaI=, tarball: https://npm.putnami.dev/@putnami/application/-/application-0.7.2-20261218165805-ea16836d9.tgz}
+    hasBin: true
+
+  '@putnami/migration@0.7.2-20261218165805-ea16836d9':
+    resolution: {integrity: sha256-e8xV87QdNeM/HqYzzZgqeBgjixnZy/JNENifMDQ79vw=, tarball: https://npm.putnami.dev/@putnami/migration/-/migration-0.7.2-20261218165805-ea16836d9.tgz}
+
+  '@putnami/runtime@0.7.2-20261218165805-ea16836d9':
+    resolution: {integrity: sha256-wWBIaZX6Yn0lgSaeeLnp0HCvfq8sXBh3tJ0l4622hj0=, tarball: https://npm.putnami.dev/@putnami/runtime/-/runtime-0.7.2-20261218165805-ea16836d9.tgz}
+
+  '@putnami/spectest@0.7.2-20261218165805-ea16836d9':
+    resolution: {integrity: sha256-42mvBBb8ZUhUdYf2jcLcgNTT4WQazRDYgVQpKum22fI=, tarball: https://npm.putnami.dev/@putnami/spectest/-/spectest-0.7.2-20261218165805-ea16836d9.tgz}
+
+  '@putnami/ui@0.7.2-20261218165805-ea16836d9':
+    resolution: {integrity: sha256-UGaKxFygcY55708JV/yAASFNsOwWmkyIa1wbmi93l5w=, tarball: https://npm.putnami.dev/@putnami/ui/-/ui-0.7.2-20261218165805-ea16836d9.tgz}
+
+  '@putnami/utils@0.7.2-20261218165805-ea16836d9':
+    resolution: {integrity: sha256-mJTsDHNgH7AEDd0eIjZDN0aqQEuCH5c0t4tFxH9RO9E=, tarball: https://npm.putnami.dev/@putnami/utils/-/utils-0.7.2-20261218165805-ea16836d9.tgz}
+
+  '@putnami/web@0.7.2-20261218165805-ea16836d9':
+    resolution: {integrity: sha256-oE1q7AGb3porpm3tuEcKjnNVyOE1X9NnsQUP5GDJLP0=, tarball: https://npm.putnami.dev/@putnami/web/-/web-0.7.2-20261218165805-ea16836d9.tgz}
+    hasBin: true
+
   '@radix-ui/primitive@1.1.3':
     resolution: {integrity: sha512-JTF99U/6XIjCBo0wqkU5sK10glYe27MRRsfwoiq5zzOEZLHU3A3KCMa5X/azekYRCJ0HlwI0crAXS/5dEHTzDg==}
 
@@ -2591,6 +2669,9 @@ packages:
   '@types/aria-query@5.0.4':
     resolution: {integrity: sha512-rfT93uj5s0PRL7EzccGMs3brplhcrghnDoV26NqKhCAS1hVo+WdNsPvE/yb6ilfr5hi2MEk6d5EWJTKdxg8jVw==}
 
+  '@types/bun@1.4.5':
+    resolution: {integrity: sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q==}
+
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
 
@@ -2918,6 +2999,9 @@ packages:
 
   buffer-from@1.1.2:
     resolution: {integrity: sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ==}
+
+  bun-types@1.4.5:
+    resolution: {integrity: sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg==}
 
   bundle-name@4.1.0:
     resolution: {integrity: sha512-tjwM5exMg6BGRI+kNmTntNsvdZS1X8BFYS6tnJ2hdH0kVxM6/eVZ2xy+FqStSWvYmtfFMDLIxurorHwDKfDz5Q==}
@@ -4601,6 +4685,7 @@ packages:
 
   po-parser@2.2.0:
     resolution: {integrity: sha512-NdTrKgh0oO7+y+RFX8KKhOB438x/j94UGXEFzl/7pHH0JjWSn42iJ9tgmPksIO6n1JKDHmNDcejPJfKspljB9g==}
+    deprecated: Moved to @eloqnt/po-parser, which continues from 2.2.1 with the same API
 
   possible-typed-array-names@1.1.0:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
@@ -4916,6 +5001,10 @@ packages:
 
   react-is@19.2.8:
     resolution: {integrity: sha512-s5un28nYxKJw5gvUHyW5PCC28CvBqLu9r3cWgzHT4Vo/5fqqkFcdRYsGcKf50WMPpjjFZS5d76fn3YCo2njKwQ==}
+
+  react-refresh@0.18.0:
+    resolution: {integrity: sha512-QgT5//D3jfjJb6Gsjxv0Slpj23ip+HtOpnNgnb2S5zU3CB26G/IDPGoy4RJB42wzFE46DRsstbW6tKHoKbhAxw==}
+    engines: {node: '>=0.10.0'}
 
   react-remove-scroll-bar@2.3.8:
     resolution: {integrity: sha512-9r+yi9+mgU33AKcj6IbT9oRCO78WriSj6t/cF8DWBZJ9aOGPOTEDvdUDz1FwKim7QXWwmHqtdHnRJfhAxEG46Q==}
@@ -7067,6 +7156,41 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react-dom'
 
+  '@putnami/application@0.7.2-20261218165805-ea16836d9':
+    dependencies:
+      '@putnami/migration': 0.7.2-20261218165805-ea16836d9
+      '@putnami/runtime': 0.7.2-20261218165805-ea16836d9
+      '@putnami/utils': 0.7.2-20261218165805-ea16836d9
+
+  '@putnami/migration@0.7.2-20261218165805-ea16836d9':
+    dependencies:
+      '@putnami/runtime': 0.7.2-20261218165805-ea16836d9
+
+  '@putnami/runtime@0.7.2-20261218165805-ea16836d9':
+    dependencies:
+      '@putnami/spectest': 0.7.2-20261218165805-ea16836d9
+      '@putnami/utils': 0.7.2-20261218165805-ea16836d9
+
+  '@putnami/spectest@0.7.2-20261218165805-ea16836d9': {}
+
+  '@putnami/ui@0.7.2-20261218165805-ea16836d9':
+    dependencies:
+      '@putnami/runtime': 0.7.2-20261218165805-ea16836d9
+      '@putnami/utils': 0.7.2-20261218165805-ea16836d9
+      '@putnami/web': 0.7.2-20261218165805-ea16836d9
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  '@putnami/utils@0.7.2-20261218165805-ea16836d9': {}
+
+  '@putnami/web@0.7.2-20261218165805-ea16836d9':
+    dependencies:
+      '@putnami/application': 0.7.2-20261218165805-ea16836d9
+      '@putnami/runtime': 0.7.2-20261218165805-ea16836d9
+      '@putnami/utils': 0.7.2-20261218165805-ea16836d9
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
   '@radix-ui/primitive@1.1.3': {}
 
   '@radix-ui/primitive@1.1.7': {}
@@ -7766,6 +7890,10 @@ snapshots:
 
   '@types/aria-query@5.0.4': {}
 
+  '@types/bun@1.4.5':
+    dependencies:
+      bun-types: 1.4.5
+
   '@types/chai@5.2.3':
     dependencies:
       '@types/deep-eql': 4.0.2
@@ -8139,6 +8267,11 @@ snapshots:
   buffer-equal-constant-time@1.0.1: {}
 
   buffer-from@1.1.2: {}
+
+  bun-types@1.4.5:
+    dependencies:
+      '@types/node': 26.6.6
+      undici-types: 8.9.0
 
   bundle-name@4.1.0:
     dependencies:
@@ -10192,6 +10325,8 @@ snapshots:
   react-is@18.3.1: {}
 
   react-is@19.2.8: {}
+
+  react-refresh@0.18.0: {}
 
   react-remove-scroll-bar@2.3.8(@types/react@19.3.0)(react@19.3.1):
     dependencies:

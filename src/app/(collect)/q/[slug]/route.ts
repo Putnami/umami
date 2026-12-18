@@ -1,6 +1,5 @@
 export const dynamic = 'force-dynamic';
 
-import { NextResponse } from 'next/server';
 import { POST } from '@/app/api/send/route';
 import type { Link } from '@/generated/prisma/client';
 import redis from '@/lib/redis';
@@ -65,5 +64,5 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
 
   await POST(req);
 
-  return NextResponse.redirect(link.url);
+  return Response.redirect(link.url, 307);
 }

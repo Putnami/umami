@@ -1,8 +1,8 @@
-'use client';
 import { Flexbox } from '@umami/react-zen';
+import { notFound } from '@putnami/web';
 import { useMessages } from '@/components/hooks';
 
-export default function () {
+export default notFound().render(function NotFoundPage() {
   const { t, labels } = useMessages();
 
   return (
@@ -10,4 +10,4 @@ export default function () {
       <h1>{t(labels.pageNotFound)}</h1>
     </Flexbox>
   );
-}
+});

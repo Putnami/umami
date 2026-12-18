@@ -1,12 +1,17 @@
-import type { Metadata } from 'next';
+import { page, Title, useParams } from '@putnami/web';
 import { ReplaysPage } from './ReplaysPage';
 
-export default async function ({ params }: { params: Promise<{ websiteId: string }> }) {
-  const { websiteId } = await params;
+function PageContent() {
+  const { websiteId } = useParams();
 
   return <ReplaysPage websiteId={websiteId} />;
 }
 
-export const metadata: Metadata = {
-  title: 'Replays',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Replays | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

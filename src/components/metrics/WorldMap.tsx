@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import { Box, Column, type ColumnProps, FloatingTooltip, Text, useTheme } from '@umami/react-zen';
 import { colord } from 'colord';
 import { type CSSProperties, useMemo, useState } from 'react';
@@ -80,7 +81,7 @@ export function WorldMap({ websiteId, data, ...props }: WorldMapProps) {
     >
       <ComposableMap projection="geoMercator">
         <ZoomableGroup zoom={0.8} minZoom={0.7} center={[0, 40]}>
-          <Geographies geography={`${process.env.basePath || ''}${MAP_FILE}`}>
+          <Geographies geography={`${clientEnv.basePath || ''}${MAP_FILE}`}>
             {({ geographies }) => {
               return geographies.map(geo => {
                 const code = ISO_COUNTRIES[geo.id];

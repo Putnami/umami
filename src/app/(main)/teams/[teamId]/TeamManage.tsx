@@ -1,5 +1,5 @@
 import { Button, Dialog, DialogTrigger, Modal } from '@umami/react-zen';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/lib/navigation';
 import { ActionForm } from '@/components/common/ActionForm';
 import { useMessages, useModified } from '@/components/hooks';
 import { TeamDeleteForm } from './TeamDeleteForm';

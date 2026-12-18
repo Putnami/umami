@@ -1,6 +1,7 @@
 'use client';
+import { clientEnv } from '@/lib/client-env';
 import { Button, Column, Grid, Heading } from '@umami/react-zen';
-import Script from 'next/script';
+import Script from '@/components/common/Script';
 import { WebsiteChart } from '@/app/(main)/websites/[websiteId]/WebsiteChart';
 import Link from '@/components/common/Link';
 import { PageBody } from '@/components/common/PageBody';
@@ -113,14 +114,14 @@ export function TestConsolePage({ websiteId }: { websiteId: string }) {
         <Script
           async
           data-website-id={websiteId}
-          src={`${process.env.basePath || ''}/script.js`}
+          src={`${clientEnv.basePath || ''}/script.js`}
           data-cache="true"
           data-performance="true"
         />
         <Script
           async
           data-website-id={websiteId}
-          src={`${process.env.basePath || ''}/recorder.js`}
+          src={`${clientEnv.basePath || ''}/recorder.js`}
         />
         <Panel>
           <Grid columns="1fr 1fr 1fr" gap>

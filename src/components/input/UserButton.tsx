@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import {
   Button,
   Column,
@@ -14,7 +15,7 @@ import {
   TooltipTrigger,
   useTheme,
 } from '@umami/react-zen';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/lib/navigation';
 import { useConfig, useLoginQuery, useMessages, useMobile } from '@/components/hooks';
 import {
   BookText,
@@ -46,7 +47,7 @@ export function UserButton({ showText = true, onClose }: UserButtonProps) {
   const router = useRouter();
 
   const getUrl = (url: string) => {
-    return cloudMode ? `${process.env.cloudUrl}${url}` : url;
+    return cloudMode ? `${clientEnv.cloudUrl}${url}` : url;
   };
 
   const handleNavigate = (url: string, target?: string) => {

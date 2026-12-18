@@ -1,14 +1,10 @@
-import type { Metadata } from 'next';
+import { page, Title, useLoaderData, useParams } from '@putnami/web';
 import { TestConsolePage } from './TestConsolePage';
 
-async function getEnabled() {
-  return !!process.env.ENABLE_TEST_CONSOLE;
-}
+function PageContent() {
+  const { websiteId } = useParams();
 
-export default async function ({ params }: { params: Promise<{ websiteId: string }> }) {
-  const { websiteId } = await params;
-
-  const enabled = await getEnabled();
+  const { enabled } = useLoaderData<{ enabled: boolean }>();
 
   if (!enabled) {
     return null;
@@ -17,6 +13,11 @@ export default async function ({ params }: { params: Promise<{ websiteId: string
   return <TestConsolePage websiteId={websiteId} />;
 }
 
-export const metadata: Metadata = {
-  title: 'Test Console',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Test Console | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

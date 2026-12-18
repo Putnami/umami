@@ -1,5 +1,5 @@
 import { Button, Dialog, DialogTrigger, Icon, Modal, Text } from '@umami/react-zen';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/lib/navigation';
 import { useLoginQuery, useMessages, useModified } from '@/components/hooks';
 import { LogOut } from '@/components/icons';
 import { TeamLeaveForm } from './TeamLeaveForm';

@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import { create } from 'zustand';
 import {
   DATE_RANGE_CONFIG,
@@ -16,7 +17,7 @@ import { setHour12 } from '@/lib/lang';
 import { getItem } from '@/lib/storage';
 
 const initialState = {
-  locale: getItem(LOCALE_CONFIG) || process.env.defaultLocale || DEFAULT_LOCALE,
+  locale: getItem(LOCALE_CONFIG) || clientEnv.defaultLocale || DEFAULT_LOCALE,
   theme: getItem(THEME_CONFIG) || DEFAULT_THEME,
   timezone: getItem(TIMEZONE_CONFIG) || getTimezone(),
   timeFormat: getItem(TIME_FORMAT_CONFIG) || DEFAULT_TIME_FORMAT,

@@ -1,10 +1,13 @@
-'use client';
 import { Button, Column, Text } from '@umami/react-zen';
+import { error, useRouteError } from '@putnami/web';
 import { useMessages } from '@/components/hooks';
 
-export default function RouteError({ error, reset }: { error: unknown; reset: () => void }) {
+export default error().render(function RouteError() {
+  const routeError = useRouteError();
+  const reset = () => window.location.reload();
   const { t, messages, labels } = useMessages();
-  const digest = error instanceof Error ? (error as Error & { digest?: string }).digest : undefined;
+  const digest =
+    routeError instanceof Error ? (routeError as Error & { digest?: string }).digest : undefined;
 
   return (
     <Column
@@ -20,4 +23,4 @@ export default function RouteError({ error, reset }: { error: unknown; reset: ()
       <Button onPress={() => reset()}>{t(labels.refresh)}</Button>
     </Column>
   );
-}
+});

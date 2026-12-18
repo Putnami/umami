@@ -1,4 +1,5 @@
-import { toUnicode } from 'punycode';
+// The trailing slash resolves the npm package, not the Node.js builtin's browser polyfill.
+import { toUnicode } from 'punycode/';
 import { DEFAULT_CURRENCY } from './constants';
 
 export function parseTime(val: number) {

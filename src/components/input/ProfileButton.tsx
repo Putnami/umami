@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import {
   Button,
   Icon,
@@ -27,7 +28,7 @@ export function ProfileButton() {
       icon: <UserCircle />,
     },
     user.isAdmin &&
-      !process.env.cloudMode && {
+      !clientEnv.cloudMode && {
         id: 'admin',
         label: t(labels.admin),
         path: '/admin',

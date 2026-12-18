@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import {
   Button,
   Column,
@@ -33,7 +34,7 @@ export function SimpleShareEditForm({
   const [error, setError] = useState<any>(null);
 
   const getUrl = (slug: string) => {
-    return `${config?.cloudMode ? process.env.cloudUrl : window?.location.origin}${process.env.basePath || ''}/share/${slug}`;
+    return `${config?.cloudMode ? clientEnv.cloudUrl : window?.location.origin}${clientEnv.basePath || ''}/share/${slug}`;
   };
 
   useEffect(() => {

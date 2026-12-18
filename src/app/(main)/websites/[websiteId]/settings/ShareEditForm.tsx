@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import {
   Button,
   Checkbox,
@@ -42,7 +43,7 @@ export function ShareEditForm({
   const isEditing = !!shareId;
 
   const getUrl = (slug: string) => {
-    return `${cloudMode ? process.env.cloudUrl : window?.location.origin}${process.env.basePath || ''}/share/${slug}`;
+    return `${cloudMode ? clientEnv.cloudUrl : window?.location.origin}${clientEnv.basePath || ''}/share/${slug}`;
   };
 
   useEffect(() => {

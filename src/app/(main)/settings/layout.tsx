@@ -1,17 +1,15 @@
-import type { Metadata } from 'next';
+import { layout, Outlet } from '@putnami/web';
+import { clientEnv } from '@/lib/client-env';
 import { SettingsLayout } from './SettingsLayout';
 
-export default function ({ children }) {
-  if (process.env.cloudMode) {
+export default layout().render(function SettingsLayoutRoute() {
+  if (clientEnv.cloudMode) {
     return null;
   }
 
-  return <SettingsLayout>{children}</SettingsLayout>;
-}
-
-export const metadata: Metadata = {
-  title: {
-    template: '%s | Settings | Umami',
-    default: 'Settings | Umami',
-  },
-};
+  return (
+    <SettingsLayout>
+      <Outlet />
+    </SettingsLayout>
+  );
+});

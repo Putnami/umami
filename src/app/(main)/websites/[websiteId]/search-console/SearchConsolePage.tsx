@@ -1,7 +1,8 @@
 'use client';
+import { clientEnv } from '@/lib/client-env';
 import { Button, Column, Heading, Loading, Tab, TabList, TabPanel, Tabs } from '@umami/react-zen';
 import { format } from 'date-fns';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useMemo } from 'react';
 import { WebsiteControls } from '@/app/(main)/websites/[websiteId]/WebsiteControls';
 import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
@@ -24,7 +25,7 @@ import { formatLongNumber } from '@/lib/format';
 import { SearchConsoleChart } from './SearchConsoleChart';
 import { SearchConsoleTable } from './SearchConsoleTable';
 
-const INTEGRATIONS_URL = `${process.env.cloudUrl || ''}/settings/integrations`;
+const INTEGRATIONS_URL = `${clientEnv.cloudUrl || ''}/settings/integrations`;
 
 export function SearchConsolePage({ websiteId }: { websiteId: string }) {
   const website = useWebsite();
@@ -55,7 +56,7 @@ function UpgradePlaceholder() {
       >
         <Button
           variant="primary"
-          onPress={() => window.open(`${process.env.cloudUrl}/settings/billing`, '_blank')}
+          onPress={() => window.open(`${clientEnv.cloudUrl}/settings/billing`, '_blank')}
         >
           {tm(labels.upgrade)}
         </Button>

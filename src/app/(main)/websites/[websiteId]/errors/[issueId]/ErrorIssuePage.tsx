@@ -11,7 +11,7 @@ import {
   Row,
   Text,
 } from '@umami/react-zen';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { Badge } from '@/components/common/Badge';
 import { DataGrid } from '@/components/common/DataGrid';
 import { ErrorMessage } from '@/components/common/ErrorMessage';

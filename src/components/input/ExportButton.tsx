@@ -1,5 +1,5 @@
 import { Icon, LoadingButton, Tooltip, TooltipTrigger } from '@umami/react-zen';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams } from '@/lib/navigation';
 import { useState } from 'react';
 import { useApi, useMessages } from '@/components/hooks';
 import { useDateParameters } from '@/components/hooks/useDateParameters';

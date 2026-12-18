@@ -1,18 +1,22 @@
-import type { Metadata } from 'next';
-import { getPixel } from '@/queries/prisma';
+import { page, Title, useLoaderData, useParams } from '@putnami/web';
 import { PixelPage } from './PixelPage';
 
-export default async function ({ params }: { params: { pixelId: string } }) {
-  const { pixelId } = await params;
-  const pixel = await getPixel(pixelId);
+function PageContent() {
+  const { pixelId } = useParams();
+  const { exists } = useLoaderData<{ exists: boolean }>();
 
-  if (!pixel || pixel?.deletedAt) {
+  if (!exists) {
     return null;
   }
 
   return <PixelPage pixelId={pixelId} />;
 }
 
-export const metadata: Metadata = {
-  title: 'Pixel',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Pixel | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

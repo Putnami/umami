@@ -1,5 +1,6 @@
+import { clientEnv } from '@/lib/client-env';
 import { Alert, AlertTitle, Button, Column, Row } from '@umami/react-zen';
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/lib/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { useMessages } from '@/components/hooks';
 import { REPO_URL, VERSION_CHECK } from '@/lib/constants';
@@ -18,7 +19,7 @@ export function UpdateNotice({ user, config }) {
     !config?.updatesDisabled &&
     !config?.privateMode &&
     !pathname.includes('/share/') &&
-    !process.env.cloudMode &&
+    !clientEnv.cloudMode &&
     !dismissed;
 
   const updateCheck = useCallback(() => {

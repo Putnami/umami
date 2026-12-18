@@ -1,12 +1,17 @@
-import type { Metadata } from 'next';
+import { page, Title, useParams } from '@putnami/web';
 import { TeamSettingsPage } from './TeamSettingsPage';
 
-export default async function ({ params }: { params: Promise<{ teamId: string }> }) {
-  const { teamId } = await params;
+function PageContent() {
+  const { teamId } = useParams();
 
   return <TeamSettingsPage teamId={teamId} />;
 }
 
-export const metadata: Metadata = {
-  title: 'Teams',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Teams | Settings | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

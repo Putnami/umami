@@ -1,10 +1,15 @@
-import type { Metadata } from 'next';
+import { page, Title } from '@putnami/web';
 import { ProfilePage } from './ProfilePage';
 
-export default function () {
+function PageContent() {
   return <ProfilePage />;
 }
 
-export const metadata: Metadata = {
-  title: 'Profile',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Profile | Settings | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

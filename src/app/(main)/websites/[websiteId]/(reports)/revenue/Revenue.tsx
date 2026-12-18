@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import {
   Column,
   Grid,
@@ -45,7 +46,7 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
   const [sourceTab, setSourceTab] = useState<SourceTab>('referrer');
   const [locationTab, setLocationTab] = useState<LocationTab>('country');
   const [currency, setCurrency] = useState(
-    getItem(CURRENCY_CONFIG) || process.env.defaultCurrency || DEFAULT_CURRENCY,
+    getItem(CURRENCY_CONFIG) || clientEnv.defaultCurrency || DEFAULT_CURRENCY,
   );
   const {
     router,

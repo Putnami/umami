@@ -1,9 +1,11 @@
-import type { Metadata } from 'next';
+import { page, Title, useLoaderData } from '@putnami/web';
 import { LoginTwoFactorPage } from './LoginTwoFactorPage';
 import { LoginPageWrapper } from '@/app/login/LoginPage';
 
-export default async function () {
-  if (process.env.DISABLE_LOGIN || process.env.CLOUD_MODE) {
+function PageContent() {
+  const { disabled } = useLoaderData<{ disabled: boolean }>();
+
+  if (disabled) {
     return null;
   }
 
@@ -14,6 +16,11 @@ export default async function () {
   );
 }
 
-export const metadata: Metadata = {
-  title: 'Two-factor authentication',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Two-factor authentication | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

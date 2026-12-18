@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import {
   Button,
   Icon,
@@ -26,10 +27,10 @@ export function TeamsButton() {
   const selectedKeys = new Set([teamId || 'user']);
   const label = teamId ? team?.name : user.username;
 
-  const cloudMode = !!process.env.cloudMode;
+  const cloudMode = !!clientEnv.cloudMode;
 
   const getUrl = (url: string) => {
-    return cloudMode ? `${process.env.cloudUrl}${url}` : url;
+    return cloudMode ? `${clientEnv.cloudUrl}${url}` : url;
   };
 
   const handleNavigate = (url: string) => {

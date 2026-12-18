@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 type ApiUrlOptions = {
   apiUrl?: string;
   basePath?: string;
@@ -35,7 +36,7 @@ export function getApiUrl(url: string, options: ApiUrlOptions = {}) {
     return url;
   }
 
-  const { apiUrl = process.env.apiUrl || '', basePath = process.env.basePath || '' } = options;
+  const { apiUrl = clientEnv.apiUrl || '', basePath = clientEnv.basePath || '' } = options;
   const useApiUrl = apiUrl && !isAppRoute(url);
   const baseUrl = useApiUrl
     ? isAbsoluteUrl(apiUrl)

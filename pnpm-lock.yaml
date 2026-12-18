@@ -81,6 +81,12 @@ importers:
       '@prisma/extension-read-replicas':
         specifier: ^0.5.0
         version: 0.5.0(@prisma/client@7.10.1(prisma@7.10.1(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(typescript@6.0.3))
+      '@putnami/application':
+        specifier: 'catalog:'
+        version: 0.7.2-20261218165805-ea16836d9
+      '@putnami/web':
+        specifier: 'catalog:'
+        version: 0.7.2-20261218165805-ea16836d9
       '@svgr/cli':
         specifier: ^8.1.0
         version: 8.1.0(supports-color@10.2.2)(typescript@6.0.3)
@@ -237,6 +243,9 @@ importers:
       ua-parser-js:
         specifier: ^2.0.10
         version: 2.0.10
+      use-intl:
+        specifier: 4.14.9
+        version: 4.14.9(@types/react@19.3.0)(react@19.3.1)
       uuid:
         specifier: ^14.0.3
         version: 14.0.3

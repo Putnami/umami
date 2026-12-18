@@ -1,13 +1,12 @@
+import { layout, Outlet, useParams } from '@putnami/web';
 import { ShareProvider } from '@/app/share/ShareProvider';
 
-export default async function ({
-  params,
-  children,
-}: {
-  params: Promise<{ slug: string }>;
-  children: React.ReactNode;
-}) {
-  const { slug } = await params;
+export default layout().render(function ShareLayout() {
+  const { slug } = useParams();
 
-  return <ShareProvider slug={slug}>{children}</ShareProvider>;
-}
+  return (
+    <ShareProvider slug={slug}>
+      <Outlet />
+    </ShareProvider>
+  );
+});

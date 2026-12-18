@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import {
   Button,
   Column,
@@ -53,8 +54,8 @@ export function WebsiteReplaySettings({ websiteId }: { websiteId: string }) {
   ]);
 
   const recorderUrl = cloudMode
-    ? `${process.env.cloudUrl}/${RECORDER_NAME}`
-    : `${window?.location?.origin || ''}${process.env.basePath || ''}/${RECORDER_NAME}`;
+    ? `${clientEnv.cloudUrl}/${RECORDER_NAME}`
+    : `${window?.location?.origin || ''}${clientEnv.basePath || ''}/${RECORDER_NAME}`;
 
   const recorderCode = `<script defer src="${recorderUrl}" data-website-id="${websiteId}"></script>`;
   const sectionLabel = `${t(labels.replays)} & ${t(labels.heatmaps)}`;
@@ -127,7 +128,7 @@ export function WebsiteReplaySettings({ websiteId }: { websiteId: string }) {
         >
           <Button
             variant="primary"
-            onPress={() => window.open(`${process.env.cloudUrl}/settings/billing`, '_blank')}
+            onPress={() => window.open(`${clientEnv.cloudUrl}/settings/billing`, '_blank')}
           >
             {t(labels.upgrade)}
           </Button>

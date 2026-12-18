@@ -1,10 +1,15 @@
-import type { Metadata } from 'next';
+import { page, Title } from '@putnami/web';
 import { TeamsPage } from './TeamsPage';
 
-export default function () {
+function PageContent() {
   return <TeamsPage />;
 }
 
-export const metadata: Metadata = {
-  title: 'Teams',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Teams | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

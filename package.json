@@ -83,6 +83,8 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@prisma/extension-read-replicas": "^0.5.0",
+    "@putnami/application": "catalog:",
+    "@putnami/web": "catalog:",
     "@svgr/cli": "^8.1.0",
     "@tanstack/react-query": "^5.108.0",
     "@umami/api-client": "workspace:*",
@@ -135,6 +137,7 @@
     "serialize-error": "^13.1.0",
     "thenby": "^1.4.1",
     "ua-parser-js": "^2.0.10",
+    "use-intl": "4.14.9",
     "uuid": "^14.0.3",
     "zod": "^4.6.6",
     "zustand": "^5.1.0"

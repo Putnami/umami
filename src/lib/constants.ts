@@ -1,4 +1,5 @@
-export const CURRENT_VERSION = process.env.currentVersion;
+import { clientEnv } from '@/lib/client-env';
+export const CURRENT_VERSION = clientEnv.currentVersion;
 export const AUTH_TOKEN = 'umami.auth';
 export const LOCALE_CONFIG = 'umami.locale';
 export const TIMEZONE_CONFIG = 'umami.timezone';

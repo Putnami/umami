@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { httpGet } from '@/lib/fetch';
@@ -56,7 +57,7 @@ export interface GoogleAdsQueryError extends Error {
 // serves the dashboard on the same origin and authenticates the request with its session.
 function getQueryUrl() {
   const base =
-    process.env.cloudUrl || (typeof window !== 'undefined' ? window.location.origin : '');
+    clientEnv.cloudUrl || (typeof window !== 'undefined' ? window.location.origin : '');
 
   return `${base.replace(/\/+$/, '')}/api/integrations/google-ads/query`;
 }

@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import { Button, Column, Row } from '@umami/react-zen';
 import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
 import { useMessages } from '@/components/hooks';
@@ -11,7 +12,7 @@ export function LinksUpgradePlaceholder({ onClose }: { onClose?: () => void }) {
   const { t, labels, messages } = useMessages();
 
   const handleUpgrade = () => {
-    window.open(`${process.env.cloudUrl}/settings/billing`, '_blank');
+    window.open(`${clientEnv.cloudUrl}/settings/billing`, '_blank');
     onClose?.();
   };
 

@@ -1,5 +1,5 @@
 import { Grid, ListItem, Select } from '@umami/react-zen';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useEffect } from 'react';
 import { type AdsConnection, useAdsConnectionsQuery, useNavigation } from '@/components/hooks';
 

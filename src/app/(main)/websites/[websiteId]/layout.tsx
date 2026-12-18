@@ -1,34 +1,17 @@
-import type { Metadata } from 'next';
+import { layout, Outlet, useLoaderData, useParams } from '@putnami/web';
 import { WebsiteLayout } from '@/app/(main)/websites/[websiteId]/WebsiteLayout';
-import { getWebsite } from '@/queries/prisma';
 
-export default async function ({
-  children,
-  modal,
-  params,
-}: {
-  children: any;
-  modal: React.ReactNode;
-  params: Promise<{ websiteId: string }>;
-}) {
-  const { websiteId } = await params;
-  const website = await getWebsite(websiteId);
+export default layout().render(function WebsiteLayoutRoute() {
+  const { websiteId } = useParams();
+  const { exists } = useLoaderData<{ exists: boolean }>();
 
-  if (!website || website?.deletedAt) {
+  if (!exists) {
     return null;
   }
 
   return (
     <WebsiteLayout websiteId={websiteId}>
-      {children}
-      {modal}
+      <Outlet />
     </WebsiteLayout>
   );
-}
-
-export const metadata: Metadata = {
-  title: {
-    template: '%s | Umami',
-    default: 'Websites | Umami',
-  },
-};
+});

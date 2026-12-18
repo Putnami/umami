@@ -1,12 +1,17 @@
-import type { Metadata } from 'next';
+import { page, Title, useParams } from '@putnami/web';
 import { BoardDesignPage } from '../BoardEditPage';
 
-export default async function ({ params }: { params: Promise<{ boardId: string }> }) {
-  const { boardId } = await params;
+function PageContent() {
+  const { boardId } = useParams();
 
   return <BoardDesignPage boardId={boardId} />;
 }
 
-export const metadata: Metadata = {
-  title: 'Design Board',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Design Board | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

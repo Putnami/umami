@@ -1,7 +1,7 @@
 'use client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider, ZenProvider } from '@umami/react-zen';
-import { NextIntlClientProvider } from 'next-intl';
+import { IntlProvider } from 'use-intl';
 import { type ReactNode, useEffect } from 'react';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { useLocale } from '@/components/hooks';
@@ -29,13 +29,13 @@ function MessagesProvider({ children }) {
 
   return (
     // English until the chosen language's messages have loaded.
-    <NextIntlClientProvider
+    <IntlProvider
       locale={locale}
       messages={messages[locale] ?? messages['en-US']}
       onError={() => null}
     >
       {children}
-    </NextIntlClientProvider>
+    </IntlProvider>
   );
 }
 

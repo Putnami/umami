@@ -1,6 +1,6 @@
 'use client';
 import { Loading } from '@umami/react-zen';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from '@/lib/navigation';
 import { useEffect } from 'react';
 import { setClientAuthToken } from '@/lib/client';
 

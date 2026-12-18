@@ -1,18 +1,22 @@
-import type { Metadata } from 'next';
-import { getLink } from '@/queries/prisma';
+import { page, Title, useLoaderData, useParams } from '@putnami/web';
 import { LinkPage } from './LinkPage';
 
-export default async function ({ params }: { params: Promise<{ linkId: string }> }) {
-  const { linkId } = await params;
-  const link = await getLink(linkId);
+function PageContent() {
+  const { linkId } = useParams();
+  const { exists } = useLoaderData<{ exists: boolean }>();
 
-  if (!link || link?.deletedAt) {
+  if (!exists) {
     return null;
   }
 
   return <LinkPage linkId={linkId} />;
 }
 
-export const metadata: Metadata = {
-  title: 'Link',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Link | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

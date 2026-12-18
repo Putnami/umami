@@ -1,6 +1,6 @@
 'use client';
 import { Column, DataColumn, DataTable, Text } from '@umami/react-zen';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { Badge } from '@/components/common/Badge';
 import { DataGrid } from '@/components/common/DataGrid';
 import { DateDistance } from '@/components/common/DateDistance';

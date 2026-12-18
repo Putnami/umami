@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import { useEffect } from 'react';
 import { LOCALE_CONFIG } from '@/lib/constants';
 import { httpGet } from '@/lib/fetch';
@@ -34,7 +35,7 @@ export function useLocale() {
   const dateLocale = getDateLocale(locale);
 
   async function loadMessages(locale: string) {
-    const { data } = await httpGet(`${process.env.basePath || ''}/intl/messages/${locale}.json`);
+    const { data } = await httpGet(`${clientEnv.basePath || ''}/intl/messages/${locale}.json`);
 
     messages[locale] = withFallback(enUS, data);
   }

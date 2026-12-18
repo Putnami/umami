@@ -1,8 +1,9 @@
 'use client';
+import { page, Title } from '@putnami/web';
 import { useEffect } from 'react';
 import { useNavigation } from '@/components/hooks';
 
-export default function CreateBoardPage() {
+function CreateBoardPage() {
   const { router, renderUrl } = useNavigation();
 
   useEffect(() => {
@@ -11,3 +12,12 @@ export default function CreateBoardPage() {
 
   return null;
 }
+
+export default page().render(function CreateBoardPagePage() {
+  return (
+    <>
+      <Title>Umami</Title>
+      <CreateBoardPage />
+    </>
+  );
+});

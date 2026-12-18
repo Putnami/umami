@@ -1,17 +1,17 @@
-import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { page, Title, useParams } from '@putnami/web';
 import { BoardViewPage } from './BoardViewPage';
 
-export default async function ({ params }: { params: Promise<{ boardId: string }> }) {
-  const { boardId } = await params;
-
-  if (boardId === 'create') {
-    redirect('/boards');
-  }
+function PageContent() {
+  const { boardId } = useParams();
 
   return <BoardViewPage boardId={boardId} />;
 }
 
-export const metadata: Metadata = {
-  title: 'Board',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Board | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

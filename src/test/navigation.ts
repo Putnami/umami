@@ -34,7 +34,7 @@ export function resetTestNavigation() {
   });
 }
 
-vi.mock('next/navigation', () => ({
+vi.mock('@/lib/navigation', () => ({
   notFound: vi.fn(),
   redirect: vi.fn(),
   usePathname: () => testNavigation.pathname,

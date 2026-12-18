@@ -7,7 +7,7 @@ import { getItem } from '@/lib/storage';
 import { useRouter } from '@/lib/navigation';
 import { useEffect } from 'react';
 
-function RootPage() {
+export function RootPage() {
   const router = useRouter();
 
   useEffect(() => {

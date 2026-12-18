@@ -1,3 +1,5 @@
+/// <reference path="../../../../tracker/index.d.ts" />
+// The tracker's window.umami type: the root tsconfig includes it, the web project's does not.
 'use client';
 import { clientEnv } from '@/lib/client-env';
 import { Button, Column, Grid, Heading } from '@umami/react-zen';

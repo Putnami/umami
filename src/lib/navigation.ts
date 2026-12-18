@@ -15,8 +15,10 @@ export function useRouter() {
 
   return useMemo(
     () => ({
-      push: (href: string) => navigate(href),
-      replace: (href: string) => navigate(href, { replace: true }),
+      // The options of next/navigation (`scroll`) have no counterpart; they are ignored.
+      push: (href: string, _options?: { scroll?: boolean }) => navigate(href),
+      replace: (href: string, _options?: { scroll?: boolean }) =>
+        navigate(href, { replace: true }),
       back: () => window.history.back(),
       forward: () => window.history.forward(),
       refresh: () => navigate(`${window.location.pathname}${window.location.search}`, { replace: true }),

@@ -48,7 +48,7 @@ const lines = [
   'export const routes: Array<{ path: string; load: () => Promise<RouteModule>; methods: string[] }> = [',
   ...routes.map(
     route =>
-      `  { path: '${route.url}', load: () => import('${route.module}') as Promise<RouteModule>, methods: ${JSON.stringify(route.methods)} },`,
+      `  { path: '${route.url}', load: () => import('${route.module}') as unknown as Promise<RouteModule>, methods: ${JSON.stringify(route.methods)} },`,
   ),
   '];',
   '',

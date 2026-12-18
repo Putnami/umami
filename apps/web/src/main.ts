@@ -8,6 +8,8 @@ import {
   contentSecurityPolicy,
   headersMiddleware,
   redirectMiddleware,
+  TRACKER_SCRIPT,
+  trackerScriptNames,
 } from './server/umami-config';
 
 const securityHeaders = { contentSecurityPolicy, frameOptions: false } as const;
@@ -30,6 +32,13 @@ export const app = () =>
   application()
     .use(logger())
     .use(http({ securityHeaders, originGuard: false }))
-    .use(routeTable({ aliases, middleware: [headersMiddleware, redirectMiddleware] }))
+    .use(
+      routeTable({
+        aliases,
+        middleware: [headersMiddleware, redirectMiddleware],
+        // TRACKER_SCRIPT_NAME: alternative names of the tracker script.
+        rewrites: trackerScriptNames.map(name => [name, TRACKER_SCRIPT] as [string, string]),
+      }),
+    )
     .use(staticFiles())
     .use(react({ securityHeaders, csrf: false }));

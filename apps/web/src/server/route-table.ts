@@ -48,6 +48,8 @@ export interface RouteTableOptions {
   aliases?: Array<[string, string]>;
   /** Middleware run before every request, in order. */
   middleware?: HttpMiddleware[];
+  /** Paths answered by another path (a static file, for example): `[path, target path]`. */
+  rewrites?: Array<[string, string]>;
 }
 
 /**
@@ -61,6 +63,14 @@ class RouteTablePlugin implements Plugin {
     const http = await owner.ensurePlugin(HttpPlugin);
 
     for (const middleware of this.options.middleware ?? []) http.use(middleware);
+
+    const rewrites = new Map(this.options.rewrites ?? []);
+    if (rewrites.size) {
+      http.rewrite((_request, path) => {
+        const pathname = path.startsWith('/') ? path : `/${path}`;
+        return rewrites.get(pathname);
+      });
+    }
 
     const byPath = new Map(routes.map(route => [route.path, route]));
     const entries = [

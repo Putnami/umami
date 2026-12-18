@@ -1,0 +1,13 @@
+{
+  "$schema": "https://putnami.dev/schemas/putnami-workspace.json",
+  "name": "umami",
+  "extensions": ["@putnami/typescript"],
+  "registries": {
+    "npm": {
+      "scopes": {
+        "@putnami": "https://npm.putnami.dev"
+      }
+    }
+  },
+  "includes": ["packages/api-client", "packages/mcp", "apps/web"]
+}

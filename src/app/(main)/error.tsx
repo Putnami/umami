@@ -1,8 +1,8 @@
-'use client';
+import { error, useRouteError } from '@putnami/web';
 import { Button, Column, Text } from '@umami/react-zen';
 import { useMessages } from '@/components/hooks';
 
-export default function RouteError({ error, reset }: { error: unknown; reset: () => void }) {
+export function RouteError({ error, reset }: { error: unknown; reset: () => void }) {
   const { t, messages, labels } = useMessages();
   const digest = error instanceof Error ? (error as Error & { digest?: string }).digest : undefined;
 
@@ -21,3 +21,7 @@ export default function RouteError({ error, reset }: { error: unknown; reset: ()
     </Column>
   );
 }
+
+export default error().render(function RouteErrorPage() {
+  return <RouteError error={useRouteError()} reset={() => window.location.reload()} />;
+});

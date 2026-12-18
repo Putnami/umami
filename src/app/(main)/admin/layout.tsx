@@ -1,17 +1,15 @@
-import type { Metadata } from 'next';
+import { layout, Outlet } from '@putnami/web';
+import { clientEnv } from '@/lib/client-env';
 import { AdminLayout } from './AdminLayout';
 
-export default function ({ children }) {
-  if (process.env.cloudMode) {
+export default layout().render(function AdminLayoutRoute() {
+  if (clientEnv.cloudMode) {
     return null;
   }
 
-  return <AdminLayout>{children}</AdminLayout>;
-}
-
-export const metadata: Metadata = {
-  title: {
-    template: '%s | Admin | Umami',
-    default: 'Admin | Umami',
-  },
-};
+  return (
+    <AdminLayout>
+      <Outlet />
+    </AdminLayout>
+  );
+});

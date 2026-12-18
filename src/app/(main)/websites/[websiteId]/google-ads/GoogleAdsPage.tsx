@@ -2,8 +2,8 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Button, Column, Heading, Loading, Tab, TabList, TabPanel, Tabs } from '@umami/react-zen';
 import { differenceInCalendarDays, format } from 'date-fns';
-import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslations } from 'use-intl';
 import { WebsiteControls } from '@/app/(main)/websites/[websiteId]/WebsiteControls';
 import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
@@ -23,6 +23,7 @@ import {
 import { Megaphone } from '@/components/icons';
 import { MetricCard } from '@/components/metrics/MetricCard';
 import { MetricsBar } from '@/components/metrics/MetricsBar';
+import { clientEnv } from '@/lib/client-env';
 import { AdsConnectionSelect } from './AdsConnectionSelect';
 import {
   formatMetric,
@@ -36,7 +37,7 @@ import { GoogleAdsChart } from './GoogleAdsChart';
 import { GoogleAdsConversionsTable } from './GoogleAdsConversionsTable';
 import { GoogleAdsTable, type GoogleAdsTableFilter } from './GoogleAdsTable';
 
-const INTEGRATIONS_URL = `${process.env.cloudUrl || ''}/settings/integrations`;
+const INTEGRATIONS_URL = `${clientEnv.cloudUrl || ''}/settings/integrations`;
 
 // Cloud rejects longer ranges. Narrowing the range here instead would show a lower total
 // spend under a date filter that still says "All time".
@@ -84,7 +85,7 @@ function UpgradePlaceholder() {
       >
         <Button
           variant="primary"
-          onPress={() => window.open(`${process.env.cloudUrl}/settings/billing`, '_blank')}
+          onPress={() => window.open(`${clientEnv.cloudUrl}/settings/billing`, '_blank')}
         >
           {tm(labels.upgrade)}
         </Button>

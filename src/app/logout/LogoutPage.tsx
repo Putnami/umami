@@ -1,8 +1,9 @@
 'use client';
-import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { useApi } from '@/components/hooks';
 import { removeClientAuthToken } from '@/lib/client';
+import { clientEnv } from '@/lib/client-env';
+import { useRouter } from '@/lib/navigation';
 import { setUser } from '@/store/app';
 
 export function LogoutPage() {
@@ -19,7 +20,7 @@ export function LogoutPage() {
       } finally {
         removeClientAuthToken();
         setUser(null);
-        window.location.href = `${process.env.basePath || ''}/login`;
+        window.location.href = `${clientEnv.basePath || ''}/login`;
       }
     }
 

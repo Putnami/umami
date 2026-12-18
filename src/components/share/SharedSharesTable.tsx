@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { CopyButton } from '@/components/common/CopyButton';
 import { useConfig, useMessages, useMobile } from '@/components/hooks';
 import { ExternalLink } from '@/components/icons';
+import { clientEnv } from '@/lib/client-env';
 
 const desktopGridTemplateColumns = 'minmax(180px, 1fr) minmax(0, 2fr) auto';
 const rowBorder = '1px solid var(--zen-border)';
@@ -33,12 +34,12 @@ export function SharedSharesTable({
 
   const getUrl = (slug: string) => {
     if (cloudMode) {
-      return `${process.env.cloudUrl}/share/${slug}`;
+      return `${clientEnv.cloudUrl}/share/${slug}`;
     }
 
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
 
-    return `${origin}${process.env.basePath || ''}/share/${slug}`;
+    return `${origin}${clientEnv.basePath || ''}/share/${slug}`;
   };
 
   if (isMobile) {

@@ -1,16 +1,17 @@
-import type { Metadata } from 'next';
+import { page, Title, useParams } from '@putnami/web';
 import { SessionProfile } from '@/app/(main)/websites/[websiteId]/sessions/SessionProfile';
 
-export default async function ({
-  params,
-}: {
-  params: Promise<{ websiteId: string; sessionId: string }>;
-}) {
-  const { websiteId, sessionId } = await params;
+function PageContent() {
+  const { websiteId, sessionId } = useParams();
 
   return <SessionProfile websiteId={websiteId} sessionId={sessionId} />;
 }
 
-export const metadata: Metadata = {
-  title: 'Session',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Session | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

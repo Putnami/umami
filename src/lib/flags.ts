@@ -1,5 +1,3 @@
-import { evaluate, type flag } from 'flags/next';
-
 /**
  * Whether a flag key is listed in FEATURE_FLAGS, a comma-separated list of enabled flags,
  * e.g. `FEATURE_FLAGS=example,other`. Whitespace and case are ignored.
@@ -21,12 +19,12 @@ export function isFeatureEnabled(key: string): boolean {
  *
  * Every flag must have a `defaultValue` so the app keeps working if a flag cannot be evaluated.
  */
-export const flags: Record<string, ReturnType<typeof flag<boolean>>> = {};
+export const flags: Record<string, { defaultValue: boolean }> = {};
 
 export type FlagKey = keyof typeof flags;
 
 export type FlagValues = {
-  [K in FlagKey]: Awaited<ReturnType<(typeof flags)[K]>>;
+  [K in FlagKey]: (typeof flags)[K]['defaultValue'];
 };
 
 export function getDefaultFlagValues(): FlagValues {
@@ -36,15 +34,9 @@ export function getDefaultFlagValues(): FlagValues {
 }
 
 /**
- * Evaluates every flag for the current request, respecting Flags Explorer overrides.
- * Falls back to default values rather than failing the page, for example when an
- * override cookie is present but FLAGS_SECRET is not set.
+ * The flag values of a request: the defaults. Overrides from the Vercel Flags Explorer
+ * (flags/next) are not read since the app left Next.js.
  */
 export async function getFlagValues(): Promise<FlagValues> {
-  try {
-    return (await evaluate(flags)) as FlagValues;
-  } catch (error) {
-    console.error('Failed to evaluate feature flags, using defaults.', error);
-    return getDefaultFlagValues();
-  }
+  return getDefaultFlagValues();
 }

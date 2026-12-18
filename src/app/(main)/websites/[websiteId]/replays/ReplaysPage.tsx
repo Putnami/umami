@@ -7,6 +7,7 @@ import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
 import { Panel } from '@/components/common/Panel';
 import { useMessages, useSubscription, useWebsite } from '@/components/hooks';
 import { Video } from '@/components/icons';
+import { clientEnv } from '@/lib/client-env';
 import { getItem, setItem } from '@/lib/storage';
 import type { ReplaySource } from '@/store/replays';
 import { ReplayModal } from './ReplayModal';
@@ -16,7 +17,9 @@ import { SavedReplaysDataTable } from './SavedReplaysDataTable';
 const KEY_NAME = 'umami.replays.tab';
 
 export function ReplaysPage({ websiteId }: { websiteId: string }) {
-  const [tab, setTab] = useState<ReplaySource>(() => (getItem(KEY_NAME) === 'saved' ? 'saved' : 'replays'));
+  const [tab, setTab] = useState<ReplaySource>(() =>
+    getItem(KEY_NAME) === 'saved' ? 'saved' : 'replays',
+  );
   const website = useWebsite();
   const { t, labels, messages } = useMessages();
   const { hasFeature, cloudMode, isLoading } = useSubscription(website?.teamId);
@@ -42,7 +45,7 @@ export function ReplaysPage({ websiteId }: { websiteId: string }) {
           >
             <Button
               variant="primary"
-              onPress={() => window.open(`${process.env.cloudUrl}/settings/billing`, '_blank')}
+              onPress={() => window.open(`${clientEnv.cloudUrl}/settings/billing`, '_blank')}
             >
               {t(labels.upgrade)}
             </Button>

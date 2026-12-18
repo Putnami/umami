@@ -1,5 +1,5 @@
 import { DataColumn, DataTable, Row, Text } from '@umami/react-zen';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { Empty } from '@/components/common/Empty';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { TypeIcon } from '@/components/common/TypeIcon';

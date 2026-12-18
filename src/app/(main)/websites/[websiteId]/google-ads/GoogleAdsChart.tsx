@@ -1,7 +1,7 @@
 import { useTheme } from '@umami/react-zen';
 import { format } from 'date-fns';
-import { useTranslations } from 'next-intl';
 import { useCallback, useMemo } from 'react';
+import { useTranslations } from 'use-intl';
 import { BarChart } from '@/components/charts/BarChart';
 import type { GoogleAdsRow } from '@/components/hooks';
 import { useLocale } from '@/components/hooks';

@@ -1,10 +1,15 @@
-import type { Metadata } from 'next';
+import { page, Title } from '@putnami/web';
 import { DashboardEditPage } from '../DashboardEditPage';
 
-export default function () {
+function PageContent() {
   return <DashboardEditPage />;
 }
 
-export const metadata: Metadata = {
-  title: 'Edit Dashboard',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Edit Dashboard | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

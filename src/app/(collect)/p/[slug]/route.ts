@@ -1,6 +1,5 @@
 export const dynamic = 'force-dynamic';
 
-import { NextResponse } from 'next/server';
 import { POST } from '@/app/api/send/route';
 import type { Pixel } from '@/generated/prisma/client';
 import redis from '@/lib/redis';
@@ -61,7 +60,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
 
   await POST(req);
 
-  return new NextResponse(image, {
+  return new Response(image, {
     headers: {
       'Content-Type': 'image/gif',
       'Content-Length': image.length.toString(),

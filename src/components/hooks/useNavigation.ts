@@ -1,5 +1,5 @@
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useMemo } from 'react';
+import { usePathname, useRouter, useSearchParams } from '@/lib/navigation';
 import { buildPath } from '@/lib/url';
 
 export function useNavigation() {

@@ -14,6 +14,7 @@ import type { Key } from 'react';
 import { IconLabel } from '@/components/common/IconLabel';
 import { useLoginQuery, useMessages, useMobile, useNavigation } from '@/components/hooks';
 import { ChevronRight, User, Users } from '@/components/icons';
+import { clientEnv } from '@/lib/client-env';
 import { LAST_TEAM_CONFIG } from '@/lib/constants';
 import { removeItem } from '@/lib/storage';
 
@@ -26,10 +27,10 @@ export function TeamsButton() {
   const selectedKeys = new Set([teamId || 'user']);
   const label = teamId ? team?.name : user.username;
 
-  const cloudMode = !!process.env.cloudMode;
+  const cloudMode = !!clientEnv.cloudMode;
 
   const getUrl = (url: string) => {
-    return cloudMode ? `${process.env.cloudUrl}${url}` : url;
+    return cloudMode ? `${clientEnv.cloudUrl}${url}` : url;
   };
 
   const handleNavigate = (url: string) => {

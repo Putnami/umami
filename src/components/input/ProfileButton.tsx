@@ -13,6 +13,7 @@ import {
 import { Fragment } from 'react';
 import { useLoginQuery, useMessages, useNavigation } from '@/components/hooks';
 import { LockKeyhole, LogOut, UserCircle } from '@/components/icons';
+import { clientEnv } from '@/lib/client-env';
 
 export function ProfileButton() {
   const { t, labels } = useMessages();
@@ -27,7 +28,7 @@ export function ProfileButton() {
       icon: <UserCircle />,
     },
     user.isAdmin &&
-      !process.env.cloudMode && {
+      !clientEnv.cloudMode && {
         id: 'admin',
         label: t(labels.admin),
         path: '/admin',

@@ -1,7 +1,7 @@
 'use client';
 import { Column, Grid, ListItem, Loading, Select, useDebounce } from '@umami/react-zen';
-import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
+import { useTranslations } from 'use-intl';
 import { BarChart } from '@/components/charts/BarChart';
 import { ComboBox } from '@/components/common/ComboBox';
 import { Empty } from '@/components/common/Empty';

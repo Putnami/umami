@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import { hash } from '@/lib/crypto';
 import { getRandomChars } from '@/lib/generate';
 
@@ -53,7 +54,7 @@ function toPrefix(value: string) {
 // next.config.ts applies BASE_PATH and rewrites /teams/:teamId/:path* and a relative API_URL
 // onto the API routes. Undo those so the check sees the route that handles the request.
 function getRewrittenPath(pathname: string) {
-  const basePath = toPrefix(process.env.basePath || '');
+  const basePath = toPrefix(clientEnv.basePath || '');
   let path = pathname;
 
   if (basePath !== '/' && path.startsWith(`${basePath}/`)) {

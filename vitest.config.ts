@@ -14,6 +14,10 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      // The browser build of the Putnami router: its default entry is the Bun server's.
+      '@putnami/web': fileURLToPath(
+        new URL('./node_modules/@putnami/web/src/index.browser.js', import.meta.url),
+      ),
     },
   },
   test: {

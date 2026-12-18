@@ -14,7 +14,6 @@ import {
   TooltipTrigger,
   useTheme,
 } from '@umami/react-zen';
-import { useRouter } from 'next/navigation';
 import { useConfig, useLoginQuery, useMessages, useMobile } from '@/components/hooks';
 import {
   BookText,
@@ -30,7 +29,9 @@ import {
   UserCircle,
 } from '@/components/icons';
 import { LanguageMenu } from '@/components/input/LanguageMenu';
+import { clientEnv } from '@/lib/client-env';
 import { DOCS_URL } from '@/lib/constants';
+import { useRouter } from '@/lib/navigation';
 
 export interface UserButtonProps {
   showText?: boolean;
@@ -46,7 +47,7 @@ export function UserButton({ showText = true, onClose }: UserButtonProps) {
   const router = useRouter();
 
   const getUrl = (url: string) => {
-    return cloudMode ? `${process.env.cloudUrl}${url}` : url;
+    return cloudMode ? `${clientEnv.cloudUrl}${url}` : url;
   };
 
   const handleNavigate = (url: string, target?: string) => {

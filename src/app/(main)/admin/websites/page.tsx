@@ -1,9 +1,15 @@
-import type { Metadata } from 'next';
+import { page, Title } from '@putnami/web';
 import { AdminWebsitesPage } from './AdminWebsitesPage';
 
-export default function () {
+function PageContent() {
   return <AdminWebsitesPage />;
 }
-export const metadata: Metadata = {
-  title: 'Websites',
-};
+
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Websites | Admin | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

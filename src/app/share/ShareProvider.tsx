@@ -1,9 +1,9 @@
 'use client';
 import { Loading } from '@umami/react-zen';
-import { usePathname, useRouter } from 'next/navigation';
 import { createContext, type ReactNode, useEffect } from 'react';
 import { useShareTokenQuery } from '@/components/hooks';
 import { ENTITY_TYPE } from '@/lib/constants';
+import { usePathname, useRouter } from '@/lib/navigation';
 import type { ShareParameters, WhiteLabel } from '@/lib/types';
 import { setShareData, useApp } from '@/store/app';
 

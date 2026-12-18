@@ -1,12 +1,17 @@
-import type { Metadata } from 'next';
+import { page, Title, useParams } from '@putnami/web';
 import { RetentionPage } from './RetentionPage';
 
-export default async function ({ params }: { params: Promise<{ websiteId: string }> }) {
-  const { websiteId } = await params;
+function PageContent() {
+  const { websiteId } = useParams();
 
   return <RetentionPage websiteId={websiteId} />;
 }
 
-export const metadata: Metadata = {
-  title: 'Retention',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Retention | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

@@ -1,7 +1,7 @@
 'use client';
 import { Column, Dialog, Modal } from '@umami/react-zen';
-import { useRouter, useSearchParams } from 'next/navigation';
 import { ControlledDialog } from '@/components/common/ControlledDialog';
+import { useRouter, useSearchParams } from '@/lib/navigation';
 import { buildPath } from '@/lib/url';
 import styles from './SessionModal.module.css';
 import { SessionProfile } from './SessionProfile';

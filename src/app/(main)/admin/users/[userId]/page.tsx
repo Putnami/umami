@@ -1,12 +1,17 @@
-import type { Metadata } from 'next';
+import { page, Title, useParams } from '@putnami/web';
 import { UserPage } from './UserPage';
 
-export default async function ({ params }: { params: Promise<{ userId: string }> }) {
-  const { userId } = await params;
+function PageContent() {
+  const { userId } = useParams();
 
   return <UserPage userId={userId} />;
 }
 
-export const metadata: Metadata = {
-  title: 'User',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>User | Admin | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

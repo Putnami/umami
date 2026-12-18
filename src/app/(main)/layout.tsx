@@ -1,18 +1,13 @@
-import type { Metadata } from 'next';
+import { layout, Outlet } from '@putnami/web';
 import { Suspense } from 'react';
 import { App } from './App';
 
-export default function ({ children }) {
+export default layout().render(function MainLayout() {
   return (
     <Suspense>
-      <App>{children}</App>
+      <App>
+        <Outlet />
+      </App>
     </Suspense>
   );
-}
-
-export const metadata: Metadata = {
-  title: {
-    template: '%s | Umami',
-    default: 'Umami',
-  },
-};
+});

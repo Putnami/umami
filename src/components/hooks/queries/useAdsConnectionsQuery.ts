@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { clientEnv } from '@/lib/client-env';
 import { httpGet } from '@/lib/fetch';
 
 export interface AdsConnection {
@@ -15,8 +16,7 @@ export interface AdsConnection {
 
 // Like the reports, the connections are read from the Cloud app on the dashboard's origin.
 function getQueryUrl() {
-  const base =
-    process.env.cloudUrl || (typeof window !== 'undefined' ? window.location.origin : '');
+  const base = clientEnv.cloudUrl || (typeof window !== 'undefined' ? window.location.origin : '');
 
   return `${base.replace(/\/+$/, '')}/api/integrations/ads/connections`;
 }

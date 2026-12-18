@@ -2,6 +2,7 @@ import { Button, Column, Row } from '@umami/react-zen';
 import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
 import { useMessages } from '@/components/hooks';
 import { Link } from '@/components/icons';
+import { clientEnv } from '@/lib/client-env';
 
 /**
  * Pass onClose when shown in a dialog: the buttons move to a bottom-right footer with Cancel,
@@ -11,7 +12,7 @@ export function LinksUpgradePlaceholder({ onClose }: { onClose?: () => void }) {
   const { t, labels, messages } = useMessages();
 
   const handleUpgrade = () => {
-    window.open(`${process.env.cloudUrl}/settings/billing`, '_blank');
+    window.open(`${clientEnv.cloudUrl}/settings/billing`, '_blank');
     onClose?.();
   };
 

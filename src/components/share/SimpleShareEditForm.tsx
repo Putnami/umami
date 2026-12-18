@@ -12,6 +12,7 @@ import {
 import { useEffect, useState } from 'react';
 import { useApi, useConfig, useMessages, useModified } from '@/components/hooks';
 import { ThemeModeSelector } from '@/components/input/ThemeModeSelector';
+import { clientEnv } from '@/lib/client-env';
 
 export function SimpleShareEditForm({
   shareId,
@@ -33,7 +34,7 @@ export function SimpleShareEditForm({
   const [error, setError] = useState<any>(null);
 
   const getUrl = (slug: string) => {
-    return `${config?.cloudMode ? process.env.cloudUrl : window?.location.origin}${process.env.basePath || ''}/share/${slug}`;
+    return `${config?.cloudMode ? clientEnv.cloudUrl : window?.location.origin}${clientEnv.basePath || ''}/share/${slug}`;
   };
 
   useEffect(() => {

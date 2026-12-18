@@ -1,16 +1,21 @@
-import type { Metadata } from 'next';
+import { page, Title, useLoaderData } from '@putnami/web';
 import { LoginPage } from './LoginPage';
 
-export const dynamic = 'force-dynamic';
+function PageContent() {
+  const { disabled } = useLoaderData<{ disabled: boolean }>();
 
-export default async function () {
-  if (process.env.DISABLE_LOGIN || process.env.CLOUD_MODE) {
+  if (disabled) {
     return null;
   }
 
   return <LoginPage />;
 }
 
-export const metadata: Metadata = {
-  title: 'Login',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>Login | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

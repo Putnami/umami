@@ -1,3 +1,4 @@
+import { clientEnv } from '@/lib/client-env';
 import { httpPost } from '@/lib/fetch';
 import { useApi } from '../useApi';
 
@@ -9,7 +10,7 @@ interface TwoFactorVerifyParams {
 
 export function useTwoFactorVerifyMutation() {
   const { useMutation } = useApi();
-  const basePath = process.env.basePath || '';
+  const basePath = clientEnv.basePath || '';
 
   return useMutation({
     mutationFn: async ({ partialToken, token, backupCode }: TwoFactorVerifyParams) => {

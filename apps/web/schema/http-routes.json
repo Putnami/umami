@@ -1,0 +1,1986 @@
+{
+  "$schema": "https://putnami.dev/schemas/putnami-http-routes-v1.json",
+  "protocol": "putnami.http-routes.v1",
+  "routes": [
+    {
+      "match": "exact",
+      "path": "/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/admin/security",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/admin/teams",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/admin/teams/{teamId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/admin/users",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/admin/users/{userId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/admin/websites",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/admin/websites/{websiteId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/android-chrome-192x192.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/android-chrome-192x192.png"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/android-chrome-512x512.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/android-chrome-512x512.png"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/apple-touch-icon.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/apple-touch-icon.png"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/boards",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/boards/create",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/boards/{boardId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/boards/{boardId}/design",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/boards/{boardId}/edit",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/browserconfig.xml",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/browserconfig.xml"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/console/{websiteId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/dashboard",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/dashboard/edit",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/datamaps.world.json",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/datamaps.world.json"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/favicon-16x16.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/favicon-16x16.png"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/favicon-32x32.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/favicon-32x32.png"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/favicon.ico",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/favicon.ico"
+      }
+    },
+    {
+      "match": "prefix",
+      "path": "/images/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "static-mount",
+        "evidencePath": ".gen/public/images"
+      }
+    },
+    {
+      "match": "prefix",
+      "path": "/intl/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "static-mount",
+        "evidencePath": ".gen/public/intl"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/iso-3166-2.json",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/iso-3166-2.json"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/links",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/links/{linkId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/links/{linkId}/edit",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/login",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/login/two-factor",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/logout",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/mstile-150x150.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/mstile-150x150.png"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/openapi.json",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/openapi.json"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/pixels",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/pixels/{pixelId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/pixels/{pixelId}/edit",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "prefix",
+      "path": "/react-vendor/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "static-mount",
+        "evidencePath": ".gen/public/react-vendor"
+      }
+    },
+    {
+      "match": "prefix",
+      "path": "/react/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "static-mount",
+        "evidencePath": ".gen/public/react"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/recorder.js",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/recorder.js"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/robots.txt",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/robots.txt"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/safari-pinned-tab.svg",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/safari-pinned-tab.svg"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/script.js",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/script.js"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/settings/api-keys",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/settings/preferences",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/settings/profile",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/settings/security",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/settings/teams",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/settings/teams/{teamId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/settings/websites",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/settings/websites/{websiteId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/share/{slug}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/share/{slug}/{section}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/share/{slug}/{section}/{subsection}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/site.webmanifest",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": ".gen/public/site.webmanifest"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/sso",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/teams",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/admin/security",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/admin/teams",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/admin/teams/{teamId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/admin/users",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/admin/users/{userId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/admin/websites",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/admin/websites/{websiteId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/boards",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/boards/create",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/boards/{boardId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/boards/{boardId}/design",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/boards/{boardId}/edit",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/console/{websiteId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/dashboard",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/dashboard/edit",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/links",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/links/{linkId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/links/{linkId}/edit",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/pixels",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/pixels/{pixelId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/pixels/{pixelId}/edit",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/settings/api-keys",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/settings/preferences",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/settings/profile",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/settings/security",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/settings/teams",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/settings/teams/{teamId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/settings/websites",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/settings/websites/{websiteId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/teams",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/attribution",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/breakdown",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/cohorts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/compare",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/errors",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/errors/{issueId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/events",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/funnels",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/goals",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/google-ads",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/heatmaps",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/journeys",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/performance",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/realtime",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/replays",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/replays/{replayId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/retention",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/revenue",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/search-console",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/segments",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/sessions",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/sessions/{sessionId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/settings",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/teams/{teamId}/websites/{websiteId}/utm",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/websites",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/attribution",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/breakdown",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/cohorts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/compare",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/errors",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/errors/{issueId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/events",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/funnels",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/goals",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/google-ads",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/heatmaps",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/journeys",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/performance",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/realtime",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/replays",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/replays/{replayId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/retention",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/revenue",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/search-console",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/segments",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/sessions",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/sessions/{sessionId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/settings",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/websites/{websiteId}/utm",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/web",
+        "sourceKind": "file-route"
+      }
+    }
+  ]
+}

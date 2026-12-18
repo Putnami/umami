@@ -8,6 +8,7 @@ import {
   useMessages,
   useWebsiteMetricsQuery,
 } from '@/components/hooks';
+import { clientEnv } from '@/lib/client-env';
 import { getThemeColors } from '@/lib/colors';
 import { ISO_COUNTRIES, MAP_FILE } from '@/lib/constants';
 import { percentFilter } from '@/lib/filters';
@@ -80,7 +81,7 @@ export function WorldMap({ websiteId, data, ...props }: WorldMapProps) {
     >
       <ComposableMap projection="geoMercator">
         <ZoomableGroup zoom={0.8} minZoom={0.7} center={[0, 40]}>
-          <Geographies geography={`${process.env.basePath || ''}${MAP_FILE}`}>
+          <Geographies geography={`${clientEnv.basePath || ''}${MAP_FILE}`}>
             {({ geographies }) => {
               return geographies.map(geo => {
                 const code = ISO_COUNTRIES[geo.id];

@@ -1,12 +1,17 @@
-import type { Metadata } from 'next';
+import { page, Title, useParams } from '@putnami/web';
 import { UTMPage } from './UTMPage';
 
-export default async function ({ params }: { params: Promise<{ websiteId: string }> }) {
-  const { websiteId } = await params;
+function PageContent() {
+  const { websiteId } = useParams();
 
   return <UTMPage websiteId={websiteId} />;
 }
 
-export const metadata: Metadata = {
-  title: 'UTM Parameters',
-};
+export default page().render(function PageContentPage() {
+  return (
+    <>
+      <Title>UTM Parameters | Umami</Title>
+      <PageContent />
+    </>
+  );
+});

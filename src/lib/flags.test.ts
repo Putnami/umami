@@ -3,7 +3,7 @@ import { flags, getDefaultFlagValues, getFlagValues, isFeatureEnabled } from './
 
 describe('flags', () => {
   it('keys every flag by its own flag key', () => {
-    for (const [key, definition] of Object.entries(flags)) {
+    for (const key of Object.keys(flags)) {
       expect(key).toBeTruthy();
     }
   });

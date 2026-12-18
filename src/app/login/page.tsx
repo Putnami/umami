@@ -1,7 +1,6 @@
 import { page, Title, useLoaderData } from '@putnami/web';
 import { LoginPage } from './LoginPage';
 
-
 function PageContent() {
   const { disabled } = useLoaderData<{ disabled: boolean }>();
 

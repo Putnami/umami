@@ -1,16 +1,16 @@
 /// <reference path="../../../../tracker/index.d.ts" />
 // The tracker's window.umami type: the root tsconfig includes it, the web project's does not.
 'use client';
-import { clientEnv } from '@/lib/client-env';
 import { Button, Column, Grid, Heading } from '@umami/react-zen';
-import Script from '@/components/common/Script';
 import { WebsiteChart } from '@/app/(main)/websites/[websiteId]/WebsiteChart';
 import Link from '@/components/common/Link';
 import { PageBody } from '@/components/common/PageBody';
 import { PageHeader } from '@/components/common/PageHeader';
 import { Panel } from '@/components/common/Panel';
+import Script from '@/components/common/Script';
 import { useWebsiteQuery } from '@/components/hooks';
 import { EventsChart } from '@/components/metrics/EventsChart';
+import { clientEnv } from '@/lib/client-env';
 
 export function TestConsolePage({ websiteId }: { websiteId: string }) {
   const { data } = useWebsiteQuery(websiteId);
@@ -120,11 +120,7 @@ export function TestConsolePage({ websiteId }: { websiteId: string }) {
           data-cache="true"
           data-performance="true"
         />
-        <Script
-          async
-          data-website-id={websiteId}
-          src={`${clientEnv.basePath || ''}/recorder.js`}
-        />
+        <Script async data-website-id={websiteId} src={`${clientEnv.basePath || ''}/recorder.js`} />
         <Panel>
           <Grid columns="1fr 1fr 1fr" gap>
             <Column gap>

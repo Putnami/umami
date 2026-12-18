@@ -11,7 +11,10 @@ import { routes } from './routes.gen';
 /** A route handler module: one web-standard handler per exported HTTP method. */
 export type RouteModule = Record<
   string,
-  (request: Request, context: { params: Promise<Record<string, string>> }) => Promise<Response> | Response
+  (
+    request: Request,
+    context: { params: Promise<Record<string, string>> },
+  ) => Promise<Response> | Response
 >;
 
 /** Wraps a web `Response` so the HTTP server sends it as is (status, headers, body stream). */
@@ -71,8 +74,10 @@ class RouteTablePlugin implements Plugin {
 
     for (const [path, route] of entries) {
       for (const method of route.methods) {
-        http.route(method as never, path, async (ctx: HttpRequestContext) =>
-          callRoute((await route.load())[method], ctx),
+        http.route(
+          method as never,
+          path,
+          async (ctx: HttpRequestContext) => callRoute((await route.load())[method], ctx),
           // The API authenticates with bearer tokens, never with cookies.
           { csrfExempt: true },
         );

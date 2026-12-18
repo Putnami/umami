@@ -1,11 +1,10 @@
 'use client';
-import { clientEnv } from '@/lib/client-env';
 import { Column, Grid, Loading, Row, Text } from '@umami/react-zen';
-import Script from '@/components/common/Script';
 import { useEffect } from 'react';
 import { MobileNav } from '@/app/(main)/MobileNav';
 import { SideNav } from '@/app/(main)/SideNav';
 import { TopNav } from '@/app/(main)/TopNav';
+import Script from '@/components/common/Script';
 import {
   useConfig,
   useLoginQuery,
@@ -16,6 +15,7 @@ import {
 } from '@/components/hooks';
 import { PasswordChangeRequiredModal } from '@/components/modals/PasswordChangeRequiredModal';
 import { TwoFactorSetupModal } from '@/components/modals/TwoFactorSetupModal';
+import { clientEnv } from '@/lib/client-env';
 import { LAST_TEAM_CONFIG } from '@/lib/constants';
 import { removeItem, setItem } from '@/lib/storage';
 import { UpdateNotice } from './UpdateNotice';
@@ -93,7 +93,8 @@ export function App({ children }) {
             This team is temporarily unavailable.
           </Text>
           <Text color="muted">
-            This team&apos;s subscription payment is overdue. Please contact the team owner to restore access.
+            This team&apos;s subscription payment is overdue. Please contact the team owner to
+            restore access.
           </Text>
         </Column>
       </Grid>

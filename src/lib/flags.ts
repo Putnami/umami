@@ -1,4 +1,3 @@
-
 /**
  * Whether a flag key is listed in FEATURE_FLAGS, a comma-separated list of enabled flags,
  * e.g. `FEATURE_FLAGS=example,other`. Whitespace and case are ignored.

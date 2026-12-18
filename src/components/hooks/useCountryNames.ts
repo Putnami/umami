@@ -1,5 +1,5 @@
-import { clientEnv } from '@/lib/client-env';
 import { useEffect, useState } from 'react';
+import { clientEnv } from '@/lib/client-env';
 import { httpGet } from '@/lib/fetch';
 import enUS from '../../../public/intl/country/en-US.json';
 

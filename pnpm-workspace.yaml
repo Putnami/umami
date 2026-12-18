@@ -7,6 +7,7 @@ catalog:
   '@putnami/runtime': 0.7.2-20261218165805-ea16836d9
   '@putnami/ui': 0.7.2-20261218165805-ea16836d9
   '@putnami/web': 0.7.2-20261218165805-ea16836d9
+  supports-color: 10.2.2
 allowBuilds:
   '@parcel/watcher': false
   '@prisma/engines': true

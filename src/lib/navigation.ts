@@ -17,11 +17,11 @@ export function useRouter() {
     () => ({
       // The options of next/navigation (`scroll`) have no counterpart; they are ignored.
       push: (href: string, _options?: { scroll?: boolean }) => navigate(href),
-      replace: (href: string, _options?: { scroll?: boolean }) =>
-        navigate(href, { replace: true }),
+      replace: (href: string, _options?: { scroll?: boolean }) => navigate(href, { replace: true }),
       back: () => window.history.back(),
       forward: () => window.history.forward(),
-      refresh: () => navigate(`${window.location.pathname}${window.location.search}`, { replace: true }),
+      refresh: () =>
+        navigate(`${window.location.pathname}${window.location.search}`, { replace: true }),
       prefetch: (_href: string) => undefined,
     }),
     [navigate],

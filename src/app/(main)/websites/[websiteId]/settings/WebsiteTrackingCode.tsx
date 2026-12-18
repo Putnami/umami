@@ -1,6 +1,6 @@
-import { clientEnv } from '@/lib/client-env';
 import { Column, Label, Text, TextField } from '@umami/react-zen';
 import { useConfig, useMessages } from '@/components/hooks';
+import { clientEnv } from '@/lib/client-env';
 
 const SCRIPT_NAME = 'script.js';
 
@@ -24,9 +24,7 @@ export function WebsiteTrackingCode({
       return `${clientEnv.cloudUrl}/${scriptName}`;
     }
 
-    return `${hostUrl || window?.location?.origin || ''}${
-      clientEnv.basePath || ''
-    }/${scriptName}`;
+    return `${hostUrl || window?.location?.origin || ''}${clientEnv.basePath || ''}/${scriptName}`;
   };
 
   const url = trackerScriptName?.startsWith('http') ? trackerScriptName : getUrl(trackerScriptName);

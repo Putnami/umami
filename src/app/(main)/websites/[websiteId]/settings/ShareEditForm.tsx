@@ -1,4 +1,3 @@
-import { clientEnv } from '@/lib/client-env';
 import {
   Button,
   Checkbox,
@@ -17,6 +16,7 @@ import {
 import { useEffect, useState } from 'react';
 import { useApi, useConfig, useMessages, useModified } from '@/components/hooks';
 import { ThemeModeSelector } from '@/components/input/ThemeModeSelector';
+import { clientEnv } from '@/lib/client-env';
 import { SHARE_NAV_ITEMS } from './constants';
 
 export function ShareEditForm({

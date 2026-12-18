@@ -1,5 +1,5 @@
-import { Button, Column, Text } from '@umami/react-zen';
 import { error, useRouteError } from '@putnami/web';
+import { Button, Column, Text } from '@umami/react-zen';
 import { useMessages } from '@/components/hooks';
 
 export function RouteError({ error, reset }: { error: unknown; reset: () => void }) {

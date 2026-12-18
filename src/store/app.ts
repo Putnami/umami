@@ -1,5 +1,5 @@
-import { clientEnv } from '@/lib/client-env';
 import { create } from 'zustand';
+import { clientEnv } from '@/lib/client-env';
 import {
   DATE_RANGE_CONFIG,
   DEFAULT_DATE_RANGE_VALUE,

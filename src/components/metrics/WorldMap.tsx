@@ -1,4 +1,3 @@
-import { clientEnv } from '@/lib/client-env';
 import { Box, Column, type ColumnProps, FloatingTooltip, Text, useTheme } from '@umami/react-zen';
 import { colord } from 'colord';
 import { type CSSProperties, useMemo, useState } from 'react';
@@ -9,6 +8,7 @@ import {
   useMessages,
   useWebsiteMetricsQuery,
 } from '@/components/hooks';
+import { clientEnv } from '@/lib/client-env';
 import { getThemeColors } from '@/lib/colors';
 import { ISO_COUNTRIES, MAP_FILE } from '@/lib/constants';
 import { percentFilter } from '@/lib/filters';

@@ -1,6 +1,6 @@
 import { Grid, ListItem, Select } from '@umami/react-zen';
-import { useTranslations } from 'use-intl';
 import { useEffect } from 'react';
+import { useTranslations } from 'use-intl';
 import { type AdsConnection, useAdsConnectionsQuery, useNavigation } from '@/components/hooks';
 
 // Google shows customer IDs as 123-456-7890.

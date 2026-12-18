@@ -1,25 +1,31 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { createTestApp, type TestApp } from '@putnami/application/testing';
-import { react } from '@putnami/web';
+import { app } from '../src/main';
 
 describe('web', () => {
   let testApp: TestApp;
 
   // Without the Putnami CLI, the first run generates the pages: leave it room.
   beforeAll(async () => {
-    testApp = await createTestApp({ plugins: [react()] });
+    testApp = await createTestApp({ app });
   }, 120_000);
 
   afterAll(async () => {
     await testApp.stop();
   });
 
-  it('should render the home page', async () => {
-    const res = await testApp.fetch('/');
-    expect(res.status).toBe(200);
+  it('serves the heartbeat with the API headers', async () => {
+    const res = await testApp.fetch('/api/heartbeat');
 
-    // The heading of src/app/page.tsx: replace this check when you replace the page.
-    const html = await res.text();
-    expect(html).toContain('Welcome to Putnami');
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true });
+    expect(res.headers.get('access-control-allow-origin')).toBe('*');
+  });
+
+  it('keeps the redirects of the former next.config', async () => {
+    const res = await testApp.fetch('/settings?x=1', { redirect: 'manual' });
+
+    expect(res.status).toBe(307);
+    expect(res.headers.get('location')).toEndWith('/settings/preferences?x=1');
   });
 });

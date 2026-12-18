@@ -1,7 +1,7 @@
-import { clientEnv } from '@/lib/client-env';
 import { Row } from '@umami/react-zen';
 import type { ReactNode } from 'react';
 import { CircleHelp } from '@/components/icons';
+import { clientEnv } from '@/lib/client-env';
 
 export function TypeIcon({
   type,

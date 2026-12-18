@@ -1,5 +1,4 @@
 import { DataColumn, DataTable, Dialog, Icon, MenuItem, Modal, Row, Text } from '@umami/react-zen';
-import { useRouter } from '@/lib/navigation';
 import { useState } from 'react';
 import { ControlledDialog } from '@/components/common/ControlledDialog';
 import { DateDistance } from '@/components/common/DateDistance';
@@ -9,6 +8,7 @@ import { useMessages } from '@/components/hooks';
 import { Edit, Trash } from '@/components/icons';
 import { MenuButton } from '@/components/input/MenuButton';
 import { ROLES } from '@/lib/constants';
+import { useRouter } from '@/lib/navigation';
 import { TeamDeleteForm } from '../../teams/[teamId]/TeamDeleteForm';
 
 export function AdminTeamsTable({

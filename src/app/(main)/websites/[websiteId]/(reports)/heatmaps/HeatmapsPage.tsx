@@ -1,5 +1,4 @@
 'use client';
-import { clientEnv } from '@/lib/client-env';
 import { Button, Column, Loading, Row, SearchField } from '@umami/react-zen';
 import { useState } from 'react';
 import { WebsiteControls } from '@/app/(main)/websites/[websiteId]/WebsiteControls';
@@ -8,6 +7,7 @@ import { Panel } from '@/components/common/Panel';
 import { useMessages, useMobile, useSubscription, useWebsite } from '@/components/hooks';
 import { Flame } from '@/components/icons';
 import { FilterButtons } from '@/components/input/FilterButtons';
+import { clientEnv } from '@/lib/client-env';
 import type { HeatmapMode } from '@/queries/sql';
 import { Heatmap } from './Heatmap';
 

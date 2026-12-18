@@ -1,8 +1,8 @@
-import { clientEnv } from '@/lib/client-env';
 import { Button, Column, Row } from '@umami/react-zen';
 import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
 import { useMessages } from '@/components/hooks';
 import { Link } from '@/components/icons';
+import { clientEnv } from '@/lib/client-env';
 
 /**
  * Pass onClose when shown in a dialog: the buttons move to a bottom-right footer with Cancel,

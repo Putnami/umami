@@ -1,4 +1,3 @@
-import { clientEnv } from '@/lib/client-env';
 import {
   Column,
   Grid,
@@ -23,6 +22,7 @@ import {
   useRevenueStatsQuery,
 } from '@/components/hooks';
 import { CurrencySelect } from '@/components/input/CurrencySelect';
+import { clientEnv } from '@/lib/client-env';
 import { CURRENCY_CONFIG, DEFAULT_CURRENCY } from '@/lib/constants';
 import { getItem, setItem } from '@/lib/storage';
 import { SessionModal } from '../../sessions/SessionModal';

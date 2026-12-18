@@ -1,4 +1,3 @@
-import { clientEnv } from '@/lib/client-env';
 import {
   Button,
   Column,
@@ -16,6 +15,7 @@ import { useEffect, useState } from 'react';
 import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
 import { useMessages, useSubscription, useUpdateQuery, useWebsite } from '@/components/hooks';
 import { Video } from '@/components/icons';
+import { clientEnv } from '@/lib/client-env';
 import { getRecorderConfig, type RecorderConfig } from '@/lib/recorder';
 
 const RECORDER_NAME = 'recorder.js';

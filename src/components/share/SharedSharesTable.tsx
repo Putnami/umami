@@ -1,9 +1,9 @@
-import { clientEnv } from '@/lib/client-env';
 import { Button, Icon, Row, Text } from '@umami/react-zen';
 import type { CSSProperties, ReactNode } from 'react';
 import { CopyButton } from '@/components/common/CopyButton';
 import { useConfig, useMessages, useMobile } from '@/components/hooks';
 import { ExternalLink } from '@/components/icons';
+import { clientEnv } from '@/lib/client-env';
 
 const desktopGridTemplateColumns = 'minmax(180px, 1fr) minmax(0, 2fr) auto';
 const rowBorder = '1px solid var(--zen-border)';

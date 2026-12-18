@@ -1,4 +1,5 @@
 import { clientEnv } from '@/lib/client-env';
+
 type ApiUrlOptions = {
   apiUrl?: string;
   basePath?: string;

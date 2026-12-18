@@ -1,11 +1,11 @@
 'use client';
-import { clientEnv } from '@/lib/client-env';
 import { page, Title } from '@putnami/web';
-import { getClientAuthToken } from '@/lib/client';
-import { LAST_TEAM_CONFIG } from '@/lib/constants';
-import { getItem } from '@/lib/storage';
-import { useRouter } from '@/lib/navigation';
 import { useEffect } from 'react';
+import { getClientAuthToken } from '@/lib/client';
+import { clientEnv } from '@/lib/client-env';
+import { LAST_TEAM_CONFIG } from '@/lib/constants';
+import { useRouter } from '@/lib/navigation';
+import { getItem } from '@/lib/storage';
 
 export function RootPage() {
   const router = useRouter();

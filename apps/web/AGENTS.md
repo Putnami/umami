@@ -6,14 +6,14 @@ A Putnami TypeScript server-rendered React web app, run with Bun.
 
 One rule picks the command: inside a Putnami workspace (a parent holds `putnami.workspace.json`), run `putnami` (`./putnamiw` when the workspace root has it) and never `bun install`, `bun test` or `bun run build`; outside one, run the Bun scripts. `<p>` is this project's name in `putnami projects list`.
 
-| Step | In a workspace | Outside one |
-|---|---|---|
-| Install | `putnami install` | `bun install` |
-| Add a package | `putnami deps add <package> --projects <p>` | `bun add <package>` |
-| Serve, restart on a change under `src/` | `putnami serve <p>` | `bun dev` |
-| Test | `putnami test --projects <p>`: a throwaway Postgres, or the server `PUTNAMI_TEST_PG_URL=<url>` names, never `DATABASE_URL` | `bun test` |
-| Type-check | `putnami build --projects <p>` | `bun run typecheck` |
-| Production executable | `putnami build --projects <p> --types --compile` | `bun run build` |
+| Step                                    | In a workspace                                                                                                             | Outside one         |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| Install                                 | `putnami install`                                                                                                          | `bun install`       |
+| Add a package                           | `putnami deps add <package> --projects <p>`                                                                                | `bun add <package>` |
+| Serve, restart on a change under `src/` | `putnami serve <p>`                                                                                                        | `bun dev`           |
+| Test                                    | `putnami test --projects <p>`: a throwaway Postgres, or the server `PUTNAMI_TEST_PG_URL=<url>` names, never `DATABASE_URL` | `bun test`          |
+| Type-check                              | `putnami build --projects <p>`                                                                                             | `bun run typecheck` |
+| Production executable                   | `putnami build --projects <p> --types --compile`                                                                           | `bun run build`     |
 
 Bun runs code with a type error, tests included: type-check after each edit. The `tsconfig.json` chain adds `noImplicitOverride`, `noPropertyAccessFromIndexSignature` (read `process.env['NAME']`), `noImplicitReturns` and `noFallthroughCasesInSwitch` to `strict`; moved code can turn one off in this project's `tsconfig.json`.
 

@@ -1,4 +1,3 @@
-import { clientEnv } from '@/lib/client-env';
 import {
   Button,
   Icon,
@@ -15,6 +14,7 @@ import type { Key } from 'react';
 import { IconLabel } from '@/components/common/IconLabel';
 import { useLoginQuery, useMessages, useMobile, useNavigation } from '@/components/hooks';
 import { ChevronRight, User, Users } from '@/components/icons';
+import { clientEnv } from '@/lib/client-env';
 import { LAST_TEAM_CONFIG } from '@/lib/constants';
 import { removeItem } from '@/lib/storage';
 

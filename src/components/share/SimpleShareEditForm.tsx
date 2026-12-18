@@ -1,4 +1,3 @@
-import { clientEnv } from '@/lib/client-env';
 import {
   Button,
   Column,
@@ -13,6 +12,7 @@ import {
 import { useEffect, useState } from 'react';
 import { useApi, useConfig, useMessages, useModified } from '@/components/hooks';
 import { ThemeModeSelector } from '@/components/input/ThemeModeSelector';
+import { clientEnv } from '@/lib/client-env';
 
 export function SimpleShareEditForm({
   shareId,

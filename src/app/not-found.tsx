@@ -1,5 +1,5 @@
-import { Flexbox } from '@umami/react-zen';
 import { notFound } from '@putnami/web';
+import { Flexbox } from '@umami/react-zen';
 import { useMessages } from '@/components/hooks';
 
 export default notFound().render(function NotFoundPage() {

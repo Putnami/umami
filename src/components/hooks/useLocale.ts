@@ -1,5 +1,5 @@
-import { clientEnv } from '@/lib/client-env';
 import { useEffect } from 'react';
+import { clientEnv } from '@/lib/client-env';
 import { LOCALE_CONFIG } from '@/lib/constants';
 import { httpGet } from '@/lib/fetch';
 import { getDateLocale, getTextDirection } from '@/lib/lang';

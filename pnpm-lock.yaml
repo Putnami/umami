@@ -18,6 +18,9 @@ catalogs:
     '@putnami/web':
       specifier: 0.7.2-20261218165805-ea16836d9
       version: 0.7.2-20261218165805-ea16836d9
+    supports-color:
+      specifier: 10.2.2
+      version: 10.2.2
 
 overrides:
   '@babel/core@<7.29.6': 7.29.6
@@ -361,6 +364,9 @@ importers:
       react-dom:
         specifier: ^19.2.3
         version: 19.3.1(react@19.3.1)
+      supports-color:
+        specifier: 'catalog:'
+        version: 10.2.2
     devDependencies:
       '@types/bun':
         specifier: ^1.4.0

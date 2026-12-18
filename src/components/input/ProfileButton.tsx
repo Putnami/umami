@@ -1,4 +1,3 @@
-import { clientEnv } from '@/lib/client-env';
 import {
   Button,
   Icon,
@@ -14,6 +13,7 @@ import {
 import { Fragment } from 'react';
 import { useLoginQuery, useMessages, useNavigation } from '@/components/hooks';
 import { LockKeyhole, LogOut, UserCircle } from '@/components/icons';
+import { clientEnv } from '@/lib/client-env';
 
 export function ProfileButton() {
   const { t, labels } = useMessages();

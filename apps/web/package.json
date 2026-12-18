@@ -14,10 +14,11 @@
   "dependencies": {
     "@putnami/application": "catalog:",
     "@putnami/runtime": "catalog:",
-    "@putnami/web": "catalog:",
     "@putnami/ui": "catalog:",
+    "@putnami/web": "catalog:",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "supports-color": "catalog:"
   },
   "devDependencies": {
     "@types/bun": "^1.4.0",

@@ -1,6 +1,6 @@
 import { page, Title, useLoaderData } from '@putnami/web';
-import { LoginTwoFactorPage } from './LoginTwoFactorPage';
 import { LoginPageWrapper } from '@/app/login/LoginPage';
+import { LoginTwoFactorPage } from './LoginTwoFactorPage';
 
 function PageContent() {
   const { disabled } = useLoaderData<{ disabled: boolean }>();

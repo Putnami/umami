@@ -1,9 +1,9 @@
-import { clientEnv } from '@/lib/client-env';
 import { Alert, AlertTitle, Button, Column, Row } from '@umami/react-zen';
-import { usePathname } from '@/lib/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { useMessages } from '@/components/hooks';
+import { clientEnv } from '@/lib/client-env';
 import { REPO_URL, VERSION_CHECK } from '@/lib/constants';
+import { usePathname } from '@/lib/navigation';
 import { setItem } from '@/lib/storage';
 import { checkVersion, useVersion } from '@/store/version';
 

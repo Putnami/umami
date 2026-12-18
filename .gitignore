@@ -67,3 +67,4 @@ yarn-error.log*
 # Putnami
 .putnami/
 .gen/
+!apps/web/conf/.env.yaml

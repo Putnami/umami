@@ -221,3 +221,26 @@
 - After: `apps/web/src/serve.ts` calls `getAppSecret()` before `bootstrapServe(app)`.
 - Kind: mechanical
 - Cost: included in M10
+
+## M22: `TRACKER_SCRIPT_NAME` rewrites → `HttpPlugin.rewrite()` to the static file
+- Files: `next.config.ts`
+- Before: `{ source: '/stats.js', destination: '/script.js' }` for each name, with the
+  tracker's headers.
+- After: `routeTable({ rewrites: trackerScriptNames.map(name => [name, '/script.js']) })`,
+  registered with `http.rewrite()`; `headersMiddleware` adds the tracker headers by the
+  client's path.
+- Kind: mechanical
+- Cost: 2 turns, 4 minutes
+- Notes: a rewrite works here because the target is a static file, not a page, so no client
+  route has to match.
+
+## M23: Next.js build and start scripts → `putnami` commands
+- Files: `package.json`
+- Before: `"dev": "next dev --turbo"`, `"build:app": "next build --turbo"`, `"start": "next start"`
+- After: `"dev": "putnami serve web"`, `"build:app": "putnami build --projects web --types --compile"`,
+  `"start"`: the compiled executable, started from `apps/web` with `NODE_ENV=production`.
+- Kind: mechanical
+- Cost: 1 turn, 2 minutes
+- Notes: the tracker and recorder builds run before `build:app`, which copies `public/`.
+  Umami's Next.js build ignored type errors (`typescript.ignoreBuildErrors`); `--types` does
+  not, and three pre-existing errors needed a fix (F20).

@@ -198,3 +198,39 @@ friction, written when it happened. Times are UTC, on 2026-12-18.
 - Workaround: `!apps/web/conf/.env.yaml` in `.gitignore`.
 - Suggested fix: a name that does not collide with the common secrets pattern, or a warning
   from `putnami` when a configuration file it reads is git-ignored.
+
+## F18: the task cache replays results for files outside the project
+- When: 17:35 (turn ~150)
+- Category: tooling
+- What happened: `putnami build --projects web --types --compile` printed the same type
+  errors, at the same line numbers, after `src/app/(main)/console/[websiteId]/TestConsolePage.tsx`
+  had changed: the cache key does not cover the scan root outside `apps/web`, so the cached
+  failure was replayed. `--no-cache` showed the real result.
+- Cost: 3 turns, 5 minutes
+- Workaround: `--no-cache` for builds after a change outside the project.
+- Suggested fix: count the scan roots and the files the build reads as task inputs.
+
+## F19: the library transpile refuses a lazy `require()` inside a dependency's `try`
+- When: 17:41 (turn ~165)
+- Category: tooling
+- What happened: `putnami lint,test,build --projects web` failed at `build~transpile` with
+  "Transpile emitted a lazy chunk load: serve-355a1a87.js calls import.meta.require(...)": the
+  `debug` package's optional `try { require('supports-color') } catch {}`, bundled because the
+  web project does not list `supports-color`. The compiled executable built and ran fine.
+  The message advises replacing the `require()` in "the source", which is a dependency's.
+- Cost: 2 turns, 4 minutes
+- Workaround: `putnami deps add supports-color@10.2.2 --projects web`, so it stays external.
+- Suggested fix: say which package the `require()` comes from and suggest adding it as a
+  dependency; or skip a `require()` guarded by `try`.
+
+## F20: the type-check of the web project ignores `include` entries outside it
+- When: 17:37 (turn ~157)
+- Category: tooling
+- What happened: `build~types` reported `Property 'umami' does not exist on type 'Window'`
+  in a page under `src/app`, although `apps/web/tsconfig.json` included
+  `../../src/tracker/index.d.ts`, which declares it (the root `tsc` has no error). A
+  triple-slash reference in the page fixed it; it must come before the `'use client'`
+  directive, or TypeScript ignores it.
+- Cost: 3 turns, 5 minutes
+- Workaround: `/// <reference path="../../../../tracker/index.d.ts" />` at the top of the page.
+- Suggested fix: document how the types task builds its program from `tsconfig.json`.

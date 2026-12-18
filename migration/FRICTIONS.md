@@ -114,3 +114,87 @@ friction, written when it happened. Times are UTC, on 2026-12-18.
 - Workaround: `csrfExempt: true` on each route, `react({ csrf: false })`,
   `http({ originGuard: false })`.
 - Suggested fix: none needed; the defaults are safe, and the options are documented.
+
+## F11: no way to give the browser build public settings
+- When: 17:21 (turn ~85)
+- Category: missing-feature
+- What happened: Next.js inlined the `env` block of `next.config.ts` (`process.env.cloudMode`,
+  `basePath`, `currentVersion`, ... read in 39 client files, some at module scope). The
+  Putnami client build defines only `process.env.NODE_ENV`, and `putnami.json` offers no
+  `define`; the generate step flags such reads (`web.client-env-read`) and advises loaders,
+  which cannot serve a module-scope read.
+- Cost: 4 turns, 10 minutes
+- Workaround: `src/lib/client-env.ts` reads the values from the server environment on the
+  server and, in the browser, from the root layout's loader data in the hydration payload
+  (`__staticRouterHydrationData`), which the page embeds before any bundle runs. A codemod
+  replaced `process.env.<name>` with `clientEnv.<name>` in the 39 files.
+- Suggested fix: a documented way to expose public values to the client, at build time
+  (`define` / `PUBLIC_*`) or at run time (a documented global, or a hook usable outside
+  components).
+
+## F12: a pnpm-added dependency was linked to a missing directory
+- When: 17:23 (turn ~92)
+- Category: tooling
+- What happened: after `pnpm add -w use-intl@4.14.9` (with Putnami's workspace install in the
+  loop), the lockfile importer pointed at `4.14.9` without its peer suffix, and
+  `node_modules/use-intl` was a dangling link; the client build failed with
+  `Could not resolve: "use-intl"`. `pnpm install --force` did not repair it.
+- Cost: 3 turns, 4 minutes
+- Workaround: set the importer's version to `4.14.9(@types/react@19.3.0)(react@19.3.1)` in
+  `pnpm-lock.yaml` by hand.
+- Suggested fix: unclear whether pnpm 12 or `putnami install` wrote it; worth a check.
+
+## F13: pages outside the project resolve `@putnami/web` to its server entry
+- When: 17:24 (turn ~95)
+- Category: error-message
+- What happened: with `scanRoots` pointing at the workspace's `src/app`, the client build
+  failed with `Browser build cannot import Node.js builtin: "async_hooks"` inside
+  `@putnami/runtime` and `@putnami/application`. The page files import `@putnami/web`, which
+  the root package did not depend on; resolution fell back to a path that served the server
+  build. The errors named only framework files, not the importing page.
+- Cost: 3 turns, 6 minutes
+- Workaround: the root package depends on `@putnami/web` and `@putnami/application` too.
+- Suggested fix: when a scan root lies outside the project, check that `@putnami/web`
+  resolves from it, and say so; name the first application file in the import chain.
+
+## F14: `punycode` resolves to Bun's browser polyfill
+- When: 17:25 (turn ~97)
+- Category: environment
+- What happened: `import { toUnicode } from 'punycode'` failed the client build with
+  `Browser polyfill for module "node:punycode" doesn't have a matching export named
+  "toUnicode"`; webpack used the npm package of the same name, which the app depends on.
+- Cost: 1 turn, 2 minutes
+- Workaround: `import { toUnicode } from 'punycode/'`.
+- Suggested fix: prefer an installed package over a builtin polyfill of the same name.
+
+## F15: the dev server does not watch scan roots outside the project
+- When: 17:25 (turn ~98)
+- Category: tooling
+- What happened: after editing `src/lib/format.ts` (outside `apps/web`), `putnami serve web`
+  kept the failed build; it rebuilt only on a restart.
+- Cost: 1 turn, 2 minutes
+- Workaround: restart the server after each change outside `apps/web`.
+- Suggested fix: watch the scan roots and the files the build reads.
+
+## F16: an optional catch-all page fails the route inventory with an index, not a file
+- When: 17:26 (turn ~100)
+- Category: error-message
+- What happened: `share/[slug]/[[...path]]/page.tsx` failed the build with
+  `routes[53].path: wildcards, catch-alls ... are unsupported`. The routing guide lists
+  `[[...param]]` as supported; the inventory refuses it unless `.static({ paths })` bounds
+  it. The message gave an index into a generated file, not the page.
+- Cost: 2 turns, 3 minutes
+- Workaround: three pages at `share/[slug]`, `share/[slug]/[section]` and
+  `share/[slug]/[section]/[subsection]`, the depths the share page reads.
+- Suggested fix: name the page file in the diagnostic, and say in the routing guide that a
+  dynamic catch-all page cannot be served.
+
+## F17: the repository's `.gitignore` hides `conf/.env.yaml`
+- When: 17:28 (turn ~104)
+- Category: convention
+- What happened: Umami ignores `.env.*`, so Putnami's committed configuration file
+  `apps/web/conf/.env.yaml` (the `scanRoots` setting) was left out of the commit.
+- Cost: 1 turn, 1 minute
+- Workaround: `!apps/web/conf/.env.yaml` in `.gitignore`.
+- Suggested fix: a name that does not collide with the common secrets pattern, or a warning
+  from `putnami` when a configuration file it reads is git-ignored.

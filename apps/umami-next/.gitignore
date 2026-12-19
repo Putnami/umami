@@ -1,0 +1,17 @@
+# Paths relative to this app, moved from the repository root's .gitignore.
+/coverage
+/playwright-report
+/test-results
+next-env.d.ts
+/.next
+/out
+/build
+/public/script.js
+/public/recorder.js
+/public/openapi.json
+/geo
+/dist
+/generated
+/src/generated
+/tests/api/.runtime
+.env

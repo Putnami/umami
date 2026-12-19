@@ -1,0 +1,7 @@
+{
+  "$schema": "https://putnami.dev/schemas/putnami-workspace.json",
+  "name": "umami",
+  "extensions": ["@putnami/next"],
+  "includes": ["apps/umami-next"],
+  "agentArtifacts": ["extension:@putnami/next"]
+}

@@ -26,3 +26,19 @@ One entry per friction, written when it happened. Turn numbers are approximate
 - Cost: 4 turns, 5 minutes.
 - Workaround: the assertion uses `expect.objectContaining`; a new spec, `tests/api/saved-report-views.spec.ts`, covers the six views. Both are part of the oracle commit.
 - Suggested fix: none for Putnami.
+
+## F4: `putnami init --from next` resolves the extension on `latest`, not on the CLI's canary channel
+- When: 18:36 UTC (turn ~40)
+- Category: tooling
+- What happened: after `putnami upgrade --global --channel canary` (CLI `0.7.2-20261219120029-c50acfb7f`), `putnami init --from next` failed: `@putnami/next: download @putnami/next at latest for linux/amd64: HTTP 404 ... channel=latest`. `putnami help init` says the default channel is "PUTNAMI_CHANNEL, then the channel the CLI was installed from, then latest"; the CLI was upgraded from canary, but the install channel was not taken. It left a half-written workspace (`putnami.workspace.json`, `AGENTS.md`, `.gitattributes`, a `.gitignore` edit).
+- Cost: 1 turn, 1 minute.
+- Workaround: `putnami init --from next --channel canary --force`.
+- Suggested fix: record the channel on `upgrade --global --channel`, so that later commands default to it; or name `--channel canary` in the 404 message, since the extension exists only there.
+
+## F5: adoption refuses a Next.js app at the root of a pnpm workspace
+- When: 18:37 UTC (turn ~41)
+- Category: missing-feature
+- What happened: `putnami init --from next --channel canary --force` installed `@putnami/next` and the skill, then stopped: "the Next.js app at the workspace root is also the root of a pnpm workspace (pnpm-workspace.yaml names packages), so moving it would move its members inside it: move the app under a directory of its own by hand, then run putnami projects sync". Umami's root is both the app and the workspace of `packages/api-client` and `packages/mcp`. The message is clear and names the next step; the move itself is left to the user.
+- Cost: see the next entries; the move is about 10 turns.
+- Workaround: move the app by hand to `apps/umami-next/`, keep `packages/`, the pnpm workspace files and the lockfile at the root, then `putnami projects sync`.
+- Suggested fix: let the adoption move only the app's files (everything but the workspace's member directories and the package manager's workspace files), and write the root `package.json` the workspace then needs.

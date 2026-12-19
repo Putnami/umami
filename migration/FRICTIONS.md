@@ -42,3 +42,59 @@ One entry per friction, written when it happened. Turn numbers are approximate
 - Cost: see the next entries; the move is about 10 turns.
 - Workaround: move the app by hand to `apps/umami-next/`, keep `packages/`, the pnpm workspace files and the lockfile at the root, then `putnami projects sync`.
 - Suggested fix: let the adoption move only the app's files (everything but the workspace's member directories and the package manager's workspace files), and write the root `package.json` the workspace then needs.
+
+## F6: `putnami projects create --template typescript-web` fails until `@putnami/typescript` is installed, and leaves the files behind
+- When: 18:42 UTC (turn ~60)
+- Category: tooling
+- What happened: in the workspace `init --from next` made, which declares only `@putnami/next`, `putnami projects create web --template typescript-web --path apps/web` installed the template (`typescript-web@0.7.1`, from latest, not canary) and wrote the project's files, then stopped: "set up project web: no loaded extension provides project-setup; extension @putnami/typescript is not installed". `putnami upgrade --channel canary` then installed `@putnami/typescript` but failed on "workspace lock has no exact "bun" pin: run `putnami install`".
+- Cost: 3 turns, 3 minutes.
+- Workaround: `putnami upgrade --channel canary`, `putnami install` (installs Bun 1.4.5), then `putnami projects create ... --force`.
+- Suggested fix: a template that names its language extension should install it before writing files, on the workspace's channel; the skill's step 3 could name the extension.
+
+## F7: `putnami install` does not add the pnpm catalog entries the new project needs, contrary to the skill
+- When: 18:44 UTC (turn ~63)
+- Category: tooling
+- What happened: the skill (`references/tooling.md`) says "`putnami install` lists the new project where the package manager reads its members ... and adds the `@putnami/*` entries its `catalog:` dependencies need". It failed instead: "project web (apps/web) depends on @putnami/application through catalog:, and pnpm-workspace.yaml declares no catalog entry for it" (and the same for `runtime`, `ui`, `web`). The framework packages exist on npm only at `0.7.1` (no canary build), while the CLI and extensions are `0.7.2-20261219120029-c50acfb7f`.
+- Cost: 2 turns, 3 minutes.
+- Workaround: a `catalog:` block in `pnpm-workspace.yaml` pinning the four packages to `0.7.1`.
+- Suggested fix: write the catalog entries, as documented, with the version that matches the installed extensions.
+
+## F8: `migrate` leaves a route's tests and contract behind, and misses imports of moved routes
+- When: 18:47 UTC (turn ~80)
+- Category: tooling
+- What happened: after migrating the 147 `/api` routes in a loop (`putnami next migrate <file> --to apps/web --apply`, 4 minutes), the Next.js app still held 37 `route.test.ts` (Vitest unit tests that import `./route`), 147 `contract.ts`/`contract.generated.ts` (OpenAPI contracts the build reads) and the schema modules beside them. Three kinds of import were not rewritten: `api/batch/route.ts` imported the moved send route through a relative path into the Next.js app (`../../../../umami-next/src/app/api/send/route`, a file `migrate` had just moved away); `/p/[slug]` and `/q/[slug]` kept `import { POST } from '@/app/api/send/route'`; `lib/mcp/dispatch.ts`, copied, kept 40 dynamic `import('@/app/api/.../route')`. Callers of another route's handler also need the function, not the endpoint object `migrate` exports under the old name.
+- Cost: 4 turns, 6 minutes.
+- Workaround: every handler function is exported (`export async function handleGET`), the callers import `handlePOST` from `@/api/send/route`, and the MCP dispatcher calls `handle<METHOD>` of `@/api/...`. The tests and contracts stay in the Next.js app for now.
+- Suggested fix: move a route's co-located files with it (or list them as left by hand), and rewrite imports of a moved route module, static and dynamic, to its new path and its `handle<METHOD>` export.
+
+## F9: the build imports every route module, so a module-level database client fails it
+- When: 18:50 UTC (turn ~85)
+- Category: missing-feature
+- What happened: `putnami build --projects web` failed in `build~generate`: "inspect typed API route module src/routes/mcp/route.ts: DATABASE_URL is not set." Umami's `lib/prisma.ts` creates the Prisma client at import. Setting `DATABASE_URL` in the shell did not help: the hook does not see it.
+- Cost: 3 turns, 4 minutes.
+- Workaround: the client in `lib/prisma.ts` is created on first use, behind a `Proxy` (a comment names the gap).
+- Suggested fix: read route types without executing the modules (from the TypeScript program), or document that route modules must be free of import-time I/O and name the variable the hook can read.
+
+## F10: the codemods target a framework release that is not published: every route answered `{}`
+- When: 18:52 UTC (turn ~90)
+- Category: tooling
+- What happened: `migrate` turns each handler into `endpoint().handle((ctx) => handleGET(ctx.req))`, which relies on the endpoint sending a returned Fetch `Response` as is. The canary `@putnami/application` does (its `AI.md`: "An `HttpResponse` or `Response`: sent as is"), but the only published framework release on npm is `0.7.1` (no canary build; the `catalog:` of F7 had to name it), whose endpoint serializes the `Response` object as JSON: every route answered `200 {}`. Nothing warned: the build passed.
+- Cost: 6 turns, 8 minutes (finding the cause, checking both `AI.md`, writing the adapter).
+- Workaround: `lib/server/fetch-handler.ts` converts a `Response` to an `HttpResponse`; a script wrapped the 163 endpoints in `fetchHandler(...)`.
+- Suggested fix: publish the framework packages on the channel the extension comes from, or make the extension check the installed framework version and emit code it supports.
+
+## F11: the skill says `next.config` rewrites have no counterpart, but `http().rewrite()` exists; several `api()` roots cover routes outside `/api`
+- When: 18:51 UTC (turn ~88)
+- Category: doc
+- What happened: `references/mapping.md` lists "the `rewrites` ... of next.config" under "No counterpart" and `references/services.md` says to "call the target". `@putnami/application` 0.7.1 has `http().rewrite((req, path) => newPath)`, which Umami's `/telemetry.js`, `COLLECT_API_ENDPOINT`, `API_URL` and tracker-name rewrites map onto directly. Likewise the plan lists `/p/:slug`, `/q/:slug` and `/mcp` as "No counterpart" because `api({ prefix: '/api' })` would serve them under `/api`, while a second `api({ scanPath })` without prefix serves them at their URL (found in `doc/file-based-routing.md`).
+- Cost: 2 turns, 3 minutes (reading the framework's `.d.ts` and docs).
+- Workaround: `http().rewrite(rewritePath)` and `api({ scanPath: resolve(import.meta.dir, 'routes') })` in `main.ts`.
+- Suggested fix: map `rewrites` to `http().rewrite()` in the skill, and let the plan propose a second scan root for routes outside `/api`.
+
+## F12: no way to serve both apps under one origin while routes move
+- When: 18:51 UTC (turn ~88)
+- Category: missing-feature
+- What happened: the skill says the app "keeps working throughout", but a moved route leaves the Next.js app, so neither app alone serves the whole URL space between the first `migrate` and the last; the skill does not say how the oracle should reach a half-migrated app.
+- Cost: 2 turns, 4 minutes.
+- Workaround: `lib/server/next-bridge.ts`, a temporary middleware of the Putnami app that forwards to the Next.js app (`NEXT_BRIDGE_URL`) any non-API request no Putnami route serves. The oracle runs against the Putnami app throughout.
+- Suggested fix: ship that bridge with `@putnami/next` (a dev and test middleware, removed by the Finish step).

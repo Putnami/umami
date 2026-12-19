@@ -1,7 +1,7 @@
-import { page, useLoaderData, useParams } from '@putnami/web';
+import { page, useLoaderData, useParams, Title } from '@putnami/web';
 import { LinkEditPage } from '@/lib/main/links/[linkId]/edit/LinkEditPage';
 
-export default page().render(() => {
+function PageContent() {
   const { linkId } = useParams<{ linkId: string }>();
   const { exists } = useLoaderData<{ exists: boolean }>();
 
@@ -10,8 +10,12 @@ export default page().render(() => {
   }
 
   return <LinkEditPage linkId={linkId} />;
-});
+}
 
-export const metadata = {
-  title: 'Edit Link',
-};
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Edit Link | Umami'}</Title>
+    <PageContent />
+  </>
+));

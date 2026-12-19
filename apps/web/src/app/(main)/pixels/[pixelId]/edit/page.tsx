@@ -1,7 +1,7 @@
-import { page, useLoaderData, useParams } from '@putnami/web';
+import { page, useLoaderData, useParams, Title } from '@putnami/web';
 import { PixelEditPage } from '@/lib/main/pixels/[pixelId]/edit/PixelEditPage';
 
-export default page().render(() => {
+function PageContent() {
   const { pixelId } = useParams<{ pixelId: string }>();
   const { exists } = useLoaderData<{ exists: boolean }>();
 
@@ -10,8 +10,12 @@ export default page().render(() => {
   }
 
   return <PixelEditPage pixelId={pixelId} />;
-});
+}
 
-export const metadata = {
-  title: 'Edit Pixel',
-};
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Edit Pixel | Umami'}</Title>
+    <PageContent />
+  </>
+));

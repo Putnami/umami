@@ -1,8 +1,8 @@
 import { LoginTwoFactorPage } from '../../../lib/login/two-factor/LoginTwoFactorPage';
 import { LoginPageWrapper } from '@/lib/login/LoginPage';
-import { page, useLoaderData } from '@putnami/web';
+import { page, useLoaderData, Title } from '@putnami/web';
 
-export default page().render(() => {
+function PageContent() {
   const { disabled } = useLoaderData<{ disabled: boolean }>();
 
   if (disabled) {
@@ -14,8 +14,12 @@ export default page().render(() => {
       <LoginTwoFactorPage />
     </LoginPageWrapper>
   );
-});
+}
 
-export const metadata = {
-  title: 'Two-factor authentication',
-};
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Two-factor authentication | Umami'}</Title>
+    <PageContent />
+  </>
+));

@@ -1,8 +1,8 @@
-import { page, useParams } from '@putnami/web';
+import { page, useParams, Title } from '@putnami/web';
 import { redirect } from '@/lib/next/navigation';
 import { BoardViewPage } from '../../../../lib/main/boards/[boardId]/BoardViewPage';
 
-export default page().render(() => {
+function PageContent() {
   const { boardId } = useParams<{ boardId: string }>();
 
   if (boardId === 'create') {
@@ -10,8 +10,12 @@ export default page().render(() => {
   }
 
   return <BoardViewPage boardId={boardId} />;
-});
+}
 
-export const metadata = {
-  title: 'Board',
-};
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Board | Umami'}</Title>
+    <PageContent />
+  </>
+));

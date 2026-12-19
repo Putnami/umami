@@ -1,12 +1,16 @@
-import { page, useParams } from '@putnami/web';
+import { page, useParams, Title } from '@putnami/web';
 import { WebsitesSettingsPage } from '../../../../lib/main/settings/websites/WebsitesSettingsPage';
 
-export default page().render(() => {
+function PageContent() {
   const { teamId } = useParams<{ teamId: string }>();
 
   return <WebsitesSettingsPage teamId={teamId} />;
-});
+}
 
-export const metadata = {
-  title: 'Websites',
-};
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Websites | Settings | Umami'}</Title>
+    <PageContent />
+  </>
+));

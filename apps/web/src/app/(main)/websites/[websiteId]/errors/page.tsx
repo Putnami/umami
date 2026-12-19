@@ -1,8 +1,15 @@
-import { page, useParams } from '@putnami/web';
+import { page, useParams, Title } from '@putnami/web';
 import { ErrorsPage } from '../../../../../lib/main/websites/[websiteId]/errors/ErrorsPage';
 
-export default page().render(function Page() {
+function PageContent() {
   const { websiteId } = useParams<{ websiteId: string }>();
   return <ErrorsPage websiteId={websiteId} />;
-});
-export const metadata = { title: 'Errors' };
+}
+
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Errors | Umami'}</Title>
+    <PageContent />
+  </>
+));

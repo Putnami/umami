@@ -1,7 +1,7 @@
-import { page, useLoaderData } from '@putnami/web';
+import { page, useLoaderData, Title } from '@putnami/web';
 import { LogoutPage } from '../../lib/logout/LogoutPage';
 
-export default page().render(() => {
+function PageContent() {
   const { disabled } = useLoaderData<{ disabled: boolean }>();
 
   if (disabled) {
@@ -9,8 +9,12 @@ export default page().render(() => {
   }
 
   return <LogoutPage />;
-});
+}
 
-export const metadata = {
-  title: 'Logout',
-};
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Logout | Umami'}</Title>
+    <PageContent />
+  </>
+));

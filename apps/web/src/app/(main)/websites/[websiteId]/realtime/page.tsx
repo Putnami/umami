@@ -1,12 +1,16 @@
-import { page, useParams } from '@putnami/web';
+import { page, useParams, Title } from '@putnami/web';
 import { RealtimePage } from '../../../../../lib/main/websites/[websiteId]/realtime/RealtimePage';
 
-export default page().render(() => {
+function PageContent() {
   const { websiteId } = useParams<{ websiteId: string }>();
 
   return <RealtimePage websiteId={websiteId} />;
-});
+}
 
-export const metadata = {
-  title: 'Real-time',
-};
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Real-time | Umami'}</Title>
+    <PageContent />
+  </>
+));

@@ -1,12 +1,16 @@
-import { page, useParams } from '@putnami/web';
+import { page, useParams, Title } from '@putnami/web';
 import { ReplayPlayback } from '../../../../../../lib/main/websites/[websiteId]/replays/[replayId]/ReplayPlayback';
 
-export default page().render(() => {
+function PageContent() {
   const { websiteId, replayId } = useParams<{ websiteId: string; replayId: string }>();
 
   return <ReplayPlayback websiteId={websiteId} replayId={replayId} />;
-});
+}
 
-export const metadata = {
-  title: 'Session Replay',
-};
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Session Replay | Umami'}</Title>
+    <PageContent />
+  </>
+));

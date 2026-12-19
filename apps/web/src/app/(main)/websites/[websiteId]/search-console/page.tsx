@@ -1,8 +1,8 @@
-import { page, useParams } from '@putnami/web';
+import { page, useParams, Title } from '@putnami/web';
 import { notFound } from '@/lib/next/navigation';
 import { SearchConsolePage } from '../../../../../lib/main/websites/[websiteId]/search-console/SearchConsolePage';
 
-export default page().render(function Page() {
+function PageContent() {
   // Google Search Console is a Cloud integration.
   if (!process.env.cloudMode) {
     notFound();
@@ -11,8 +11,12 @@ export default page().render(function Page() {
   const { websiteId } = useParams<{ websiteId: string }>();
 
   return <SearchConsolePage websiteId={websiteId} />;
-});
+}
 
-export const metadata = {
-  title: 'Searches',
-};
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Searches | Umami'}</Title>
+    <PageContent />
+  </>
+));

@@ -1,8 +1,10 @@
-import { page } from '@putnami/web';
+import { page, Title } from '@putnami/web';
 import { ProfilePage } from '../../../../lib/main/settings/profile/ProfilePage';
 
-export default page().render(() => <ProfilePage />);
-
-export const metadata = {
-  title: 'Profile',
-};
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Profile | Settings | Umami'}</Title>
+    <ProfilePage />
+  </>
+));

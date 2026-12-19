@@ -54,8 +54,10 @@ as is), **manual fix** (the tool did it, a hand edit was needed after), or
 - Handled: **plan/migrate** for 60; **manual fix** for 6: the 5 async server pages that read Prisma (links, pixels, the test console) get a `loader.ts`, and the login pages read `DISABLE_LOGIN` and `CLOUD_MODE` through a loader (the page rendered on the client too, where those names are undefined).
 - Notes: `migrate` moved the co-located components to `src/lib/<segment path>/` and rewrote their imports, often as long relative paths.
 
-## M9: `metadata` / `generateMetadata` (63 files) → not ported
-- Handled: **not covered**. `migrate` lists them; the type import of `next` is removed and the `metadata` object kept as is, unused. The document title is "Umami" on every page (the root layout's `<Title>`), where Next.js rendered "<page> | Umami".
+## M9: `metadata` / `generateMetadata` (63 files) → `<Title>` of `@putnami/web` in each page
+- Before: `export const metadata: Metadata = { title: 'Login' };` beside the page; the layouts set the template `%s | Umami` (`%s | Admin | Umami`, `%s | Settings | Umami`).
+- After: `export default page().render(() => (<><Title>{'Login | Umami'}</Title><PageContent /></>));`, the template applied at the time of the change.
+- Handled: **not covered** (`migrate` lists each one). Done in the Finish step by a script over the two page shapes the codemod writes; the root layout's `<Title>Umami</Title>` is the default.
 
 ## M10: the root layout → `layout().render()` with `layout.loader.ts`
 - Before: an async server component: `await connection(); const config = getConfig(); const flags = await getFlagValues();`, `<html>`, `<head>` links, `next/font/google` Inter, `<FlagValues>` of the Flags SDK.

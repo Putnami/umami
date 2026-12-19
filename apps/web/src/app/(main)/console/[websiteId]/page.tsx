@@ -1,7 +1,7 @@
-import { page, useLoaderData, useParams } from '@putnami/web';
+import { page, useLoaderData, useParams, Title } from '@putnami/web';
 import { TestConsolePage } from '@/lib/main/console/[websiteId]/TestConsolePage';
 
-export default page().render(() => {
+function PageContent() {
   const { websiteId } = useParams<{ websiteId: string }>();
   const { enabled } = useLoaderData<{ enabled: boolean }>();
 
@@ -10,8 +10,12 @@ export default page().render(() => {
   }
 
   return <TestConsolePage websiteId={websiteId} />;
-});
+}
 
-export const metadata = {
-  title: 'Test Console',
-};
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Test Console | Umami'}</Title>
+    <PageContent />
+  </>
+));

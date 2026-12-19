@@ -1,12 +1,16 @@
-import { page, useParams } from '@putnami/web';
+import { page, useParams, Title } from '@putnami/web';
 import { ComparePage } from '../../../../../lib/main/websites/[websiteId]/compare/ComparePage';
 
-export default page().render(() => {
+function PageContent() {
   const { websiteId } = useParams<{ websiteId: string }>();
 
   return <ComparePage websiteId={websiteId} />;
-});
+}
 
-export const metadata = {
-  title: 'Compare',
-};
+// The title of the former `metadata` export, in the template of the Next.js layout.
+export default page().render(() => (
+  <>
+    <Title>{'Compare | Umami'}</Title>
+    <PageContent />
+  </>
+));

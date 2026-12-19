@@ -1,0 +1,12 @@
+# Prisma client, generated from prisma/schema.prisma
+/src/generated
+.env
+/public/script.js
+/public/recorder.js
+/public/openapi.json
+/geo
+/generated
+/coverage
+/playwright-report
+/test-results
+/tests/api/.runtime

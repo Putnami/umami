@@ -1,0 +1,128 @@
+import { endpoint } from '@putnami/application';
+import { fetchHandler } from '@/lib/server/fetch-handler';
+import z from 'zod';
+import { parseRequest } from '@/lib/request';
+import { badRequest, json, notFound, ok, serverError, unauthorized } from '@/lib/response';
+import { anyObjectParam } from '@/lib/schema';
+import { canDeleteEntity, canUpdateEntity, canViewEntity } from '@/permissions';
+import { deleteShare, getShare, updateShare } from '@/queries/prisma';
+
+export async function handleGET(
+  request: Request,
+  { params }: { params: Promise<{ shareId: string }> },
+) {
+  const { auth, error } = await parseRequest(request);
+
+  if (error) {
+    return error();
+  }
+
+  const { shareId } = await params;
+
+  const share = await getShare(shareId);
+
+  if (!share) {
+    return notFound();
+  }
+
+  if (!(await canViewEntity(auth, share.entityId))) {
+    return unauthorized();
+  }
+
+  return json(share);
+}
+
+export async function handlePOST(
+  request: Request,
+  { params }: { params: Promise<{ shareId: string }> },
+) {
+  const schema = z.object({
+    name: z.string().max(200),
+    slug: z.string().max(100),
+    parameters: anyObjectParam,
+  });
+
+  const { auth, body, error } = await parseRequest(request, schema);
+
+  if (error) {
+    return error();
+  }
+
+  const { shareId } = await params;
+  const { name, slug, parameters } = body;
+
+  const share = await getShare(shareId);
+
+  if (!share) {
+    return notFound();
+  }
+
+  if (!(await canUpdateEntity(auth, share.entityId))) {
+    return unauthorized();
+  }
+
+  try {
+    const result = await updateShare(shareId, {
+      name,
+      slug,
+      parameters,
+    } as any);
+
+    return json(result);
+  } catch (e: any) {
+    if (e.message.toLowerCase().includes('unique constraint') && e.message.includes('slug')) {
+      return badRequest({ message: 'That slug is already taken.' });
+    }
+
+    return serverError(e);
+  }
+}
+
+export async function handleDELETE(
+  request: Request,
+  { params }: { params: Promise<{ shareId: string }> },
+) {
+  const { auth, error } = await parseRequest(request);
+
+  if (error) {
+    return error();
+  }
+
+  const { shareId } = await params;
+
+  const share = await getShare(shareId);
+
+  if (!share) {
+    return notFound();
+  }
+
+  if (!(await canDeleteEntity(auth, share.entityId))) {
+    return unauthorized();
+  }
+
+  await deleteShare(shareId);
+
+  return ok();
+}
+
+export const GET = endpoint().handle(
+  fetchHandler(ctx =>
+    handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleGET
+    >[1]),
+  ),
+);
+export const POST = endpoint().handle(
+  fetchHandler(ctx =>
+    handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handlePOST
+    >[1]),
+  ),
+);
+export const DELETE = endpoint().handle(
+  fetchHandler(ctx =>
+    handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleDELETE
+    >[1]),
+  ),
+);

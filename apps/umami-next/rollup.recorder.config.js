@@ -7,7 +7,7 @@ import terser from '@rollup/plugin-terser';
 export default {
   input: 'src/recorder/index.js',
   output: {
-    file: 'public/recorder.js',
+    file: '../web/public/recorder.js',
     format: 'iife',
   },
   plugins: [

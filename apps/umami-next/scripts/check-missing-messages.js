@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const messagesDir = join(__dirname, '..', 'public', 'intl', 'messages');
+const messagesDir = join(__dirname, '..', '..', 'web', 'public', 'intl', 'messages');
 const sourcePath = join(messagesDir, 'en-US.json');
 const removeExtraKeys = process.argv.includes('--remove-extra-keys');
 const help = process.argv.includes('--help') || process.argv.includes('-h');

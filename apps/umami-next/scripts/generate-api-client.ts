@@ -15,7 +15,7 @@ import openapiTS, { astToString } from 'openapi-typescript';
 
 const execFileAsync = promisify(execFile);
 const projectRoot = process.cwd();
-const specFile = path.join(projectRoot, 'public', 'openapi.json');
+const specFile = path.join(projectRoot, '..', 'web', 'public', 'openapi.json');
 const outputDir = path.join(projectRoot, '..', '..', 'packages', 'api-client', 'src', 'generated');
 const check = process.argv.includes('--check');
 

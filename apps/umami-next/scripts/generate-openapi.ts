@@ -5,7 +5,7 @@ import { buildOpenApiDocument } from '@/openapi/document';
 import { serializeOpenApiDocument } from '@/openapi/serialize';
 
 const projectRoot = process.cwd();
-const outputFile = path.join(projectRoot, 'public', 'openapi.json');
+const outputFile = path.join(projectRoot, '..', 'web', 'public', 'openapi.json');
 const { document, coverage } = await buildOpenApiDocument('all', projectRoot);
 
 await mkdir(path.dirname(outputFile), { recursive: true });

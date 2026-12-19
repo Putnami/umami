@@ -1,4 +1,6 @@
-import { toUnicode } from 'punycode';
+// Bun's browser build resolves the bare 'punycode' to its Node builtin polyfill, which lacks
+// toUnicode; the npm package's file is what Next.js bundled.
+import { toUnicode } from 'punycode/punycode.js';
 import { DEFAULT_CURRENCY } from './constants';
 
 export function parseTime(val: number) {

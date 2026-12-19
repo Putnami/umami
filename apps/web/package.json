@@ -49,7 +49,6 @@
     "lucide-react": "^1.74.0",
     "maxmind": "^5.1.0",
     "motion": "^14.14.0",
-    "next-intl": "4.14.9",
     "node-fetch": "^3.2.8",
     "otplib": "^13.6.0",
     "papaparse": "^5.7.1",
@@ -70,6 +69,7 @@
     "serialize-error": "^13.1.0",
     "thenby": "^1.4.1",
     "ua-parser-js": "^2.0.10",
+    "use-intl": "4.14.9",
     "uuid": "^14.0.3",
     "zod": "^4.6.6",
     "zustand": "^5.1.0"

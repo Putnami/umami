@@ -6,7 +6,7 @@ import { getOperationKey } from '@/openapi/operation';
 import { serializeOpenApiDocument } from '@/openapi/serialize';
 
 const projectRoot = process.cwd();
-const outputFile = path.join(projectRoot, 'public', 'openapi.json');
+const outputFile = path.join(projectRoot, '..', 'web', 'public', 'openapi.json');
 const requireExplicit =
   process.argv.includes('--explicit') || process.env.OPENAPI_REQUIRE_EXPLICIT === '1';
 const verbose = process.argv.includes('--verbose');

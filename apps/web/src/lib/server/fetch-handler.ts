@@ -11,7 +11,8 @@ export function toHttpResponse(response: Response): HttpResponse {
   response.headers.forEach((value, key) => {
     if (key !== 'set-cookie') headers.push([key, value]);
   });
-  for (const cookie of response.headers.getSetCookie?.() ?? []) headers.push(['set-cookie', cookie]);
+  for (const cookie of response.headers.getSetCookie?.() ?? [])
+    headers.push(['set-cookie', cookie]);
   return new HttpResponse(response.body ?? undefined, {
     status: response.status,
     statusText: response.statusText,

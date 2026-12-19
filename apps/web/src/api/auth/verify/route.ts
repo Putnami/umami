@@ -17,4 +17,4 @@ export async function handlePOST(request: Request) {
   return json({ ...auth.user, passwordChangeRequired: !!auth.passwordChangeRequired, teams });
 }
 
-export const POST = endpoint().handle(fetchHandler((ctx) => handlePOST(ctx.req)));
+export const POST = endpoint().handle(fetchHandler(ctx => handlePOST(ctx.req)));

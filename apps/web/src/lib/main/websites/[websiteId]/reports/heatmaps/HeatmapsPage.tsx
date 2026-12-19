@@ -42,7 +42,12 @@ export function HeatmapsPage({ websiteId }: { websiteId: string }) {
           >
             <Button
               variant="primary"
-              onPress={() => window.open(`${(typeof process === "undefined" ? undefined : process.env.cloudUrl)}/settings/billing`, '_blank')}
+              onPress={() =>
+                window.open(
+                  `${typeof process === 'undefined' ? undefined : process.env.cloudUrl}/settings/billing`,
+                  '_blank',
+                )
+              }
             >
               {t(labels.upgrade)}
             </Button>

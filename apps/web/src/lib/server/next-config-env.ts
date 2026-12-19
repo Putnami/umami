@@ -1,4 +1,4 @@
-import pkg from '../../../../umami-next/package.json' with { type: 'json' };
+import pkg from '../../../package.json' with { type: 'json' };
 
 /**
  * The `env` block of the former next.config.ts: Next.js inlined these names into server and

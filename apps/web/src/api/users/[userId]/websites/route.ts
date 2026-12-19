@@ -6,7 +6,10 @@ import { json, unauthorized } from '@/lib/response';
 import { pagingParams, searchParams, sortingParams } from '@/lib/schema';
 import { getAllUserWebsitesIncludingTeamAccess, getUserWebsites } from '@/queries/prisma/website';
 
-export async function handleGET(request: Request, { params }: { params: Promise<{ userId: string }> }) {
+export async function handleGET(
+  request: Request,
+  { params }: { params: Promise<{ userId: string }> },
+) {
   const schema = z.object({
     ...pagingParams,
     ...searchParams,
@@ -35,4 +38,10 @@ export async function handleGET(request: Request, { params }: { params: Promise<
   return json(await getUserWebsites(userId, filters));
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1])));
+export const GET = endpoint().handle(
+  fetchHandler(ctx =>
+    handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleGET
+    >[1]),
+  ),
+);

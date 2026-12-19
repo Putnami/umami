@@ -102,7 +102,7 @@ async function getRequestBodySize(request: Request): Promise<number | null> {
   }
 }
 
-function handleOPTIONS() {
+export function handleOPTIONS() {
   return corsPreflight();
 }
 
@@ -269,4 +269,4 @@ export async function handlePOST(request: Request) {
 }
 
 export const OPTIONS = endpoint().handle(fetchHandler(() => handleOPTIONS()));
-export const POST = endpoint().handle(fetchHandler((ctx) => handlePOST(ctx.req)));
+export const POST = endpoint().handle(fetchHandler(ctx => handlePOST(ctx.req)));

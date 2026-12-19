@@ -84,9 +84,7 @@ async function clickhouseQuery(
   const hasEventFilters =
     EVENT_COLUMNS.some(item => Object.keys(filters).includes(item)) ||
     !!filters.eventPropertyFilters?.length;
-  const bounceQuery = excludeBounce
-    ? '0'
-    : 'sumIf(1, t.c = 1 and t.has_custom_event = 0)';
+  const bounceQuery = excludeBounce ? '0' : 'sumIf(1, t.c = 1 and t.has_custom_event = 0)';
 
   if (hasEventFilters) {
     sql = `

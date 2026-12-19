@@ -1,7 +1,7 @@
 import { page, useLoaderData, useParams } from '@putnami/web';
 import { LinkPage } from '@/lib/main/links/[linkId]/LinkPage';
 
-export default page().render(function () {
+export default page().render(() => {
   const { linkId } = useParams<{ linkId: string }>();
   const { exists } = useLoaderData<{ exists: boolean }>();
 

@@ -118,7 +118,10 @@ async function filterBoardEntityIdsForShare(
   };
 }
 
-export async function handleGET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
+export async function handleGET(
+  _request: Request,
+  { params }: { params: Promise<{ slug: string }> },
+) {
   const { slug } = await params;
 
   const share = await getShareByCode(slug);
@@ -180,4 +183,10 @@ export async function handleGET(_request: Request, { params }: { params: Promise
   return json(data);
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1])));
+export const GET = endpoint().handle(
+  fetchHandler(ctx =>
+    handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleGET
+    >[1]),
+  ),
+);

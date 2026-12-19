@@ -51,7 +51,7 @@ export function App({ children }) {
 
   useEffect(() => {
     if (isBillingPastDue && (!teamId || isOwner)) {
-      window.location.href = `${(typeof process === "undefined" ? undefined : process.env.cloudUrl)}/settings/billing`;
+      window.location.href = `${typeof process === 'undefined' ? undefined : process.env.cloudUrl}/settings/billing`;
     }
   }, [isBillingPastDue, isOwner, teamId]);
 
@@ -61,8 +61,8 @@ export function App({ children }) {
 
   if (error) {
     window.location.href = config.cloudMode
-      ? `${(typeof process === "undefined" ? undefined : process.env.cloudUrl)}/login`
-      : `${(typeof process === "undefined" ? undefined : process.env.basePath) || ''}/login`;
+      ? `${typeof process === 'undefined' ? undefined : process.env.cloudUrl}/login`
+      : `${(typeof process === 'undefined' ? undefined : process.env.basePath) || ''}/login`;
     return null;
   }
 
@@ -92,7 +92,8 @@ export function App({ children }) {
             This team is temporarily unavailable.
           </Text>
           <Text color="muted">
-            This team&apos;s subscription payment is overdue. Please contact the team owner to restore access.
+            This team&apos;s subscription payment is overdue. Please contact the team owner to
+            restore access.
           </Text>
         </Column>
       </Grid>
@@ -125,24 +126,26 @@ export function App({ children }) {
       {passwordChangeRequired && !needsTwoFactorSetup && <PasswordChangeRequiredModal />}
       <UpdateNotice user={user} config={config} />
       {process.env.NODE_ENV === 'production' && !pathname.includes('/share/') && (
-        <Script src={`${(typeof process === "undefined" ? undefined : process.env.basePath) || ''}/telemetry.js`} />
+        <Script
+          src={`${(typeof process === 'undefined' ? undefined : process.env.basePath) || ''}/telemetry.js`}
+        />
       )}
-      {(typeof process === "undefined" ? undefined : process.env.selfTrack) && (
+      {(typeof process === 'undefined' ? undefined : process.env.selfTrack) && (
         <Script
           async
-          data-website-id={(typeof process === "undefined" ? undefined : process.env.selfTrack)}
-          src={`${(typeof process === "undefined" ? undefined : process.env.basePath) || ''}/script.js`}
+          data-website-id={typeof process === 'undefined' ? undefined : process.env.selfTrack}
+          src={`${(typeof process === 'undefined' ? undefined : process.env.basePath) || ''}/script.js`}
           data-cache="true"
           data-performance="true"
           data-errors="true"
         />
       )}
-      {(typeof process === "undefined" ? undefined : process.env.selfRecord) && (
+      {(typeof process === 'undefined' ? undefined : process.env.selfRecord) && (
         <Script
           async
-          data-website-id={(typeof process === "undefined" ? undefined : process.env.selfRecord)}
+          data-website-id={typeof process === 'undefined' ? undefined : process.env.selfRecord}
           data-sample-rate="1"
-          src={`${(typeof process === "undefined" ? undefined : process.env.basePath) || ''}/recorder.js`}
+          src={`${(typeof process === 'undefined' ? undefined : process.env.basePath) || ''}/recorder.js`}
         />
       )}
     </Grid>

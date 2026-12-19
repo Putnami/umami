@@ -1,4 +1,3 @@
-
 import { endpoint } from '@putnami/application';
 import { fetchHandler } from '@/lib/server/fetch-handler';
 import { handlePOST as POST } from '@/api/send/route';
@@ -9,7 +8,10 @@ import { findPixel } from '@/queries/prisma';
 
 const image = Buffer.from('R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw', 'base64');
 
-export async function handleGET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
+export async function handleGET(
+  request: Request,
+  { params }: { params: Promise<{ slug: string }> },
+) {
   const { slug } = await params;
 
   let pixel: Pixel;
@@ -72,4 +74,10 @@ export async function handleGET(request: Request, { params }: { params: Promise<
   });
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1])));
+export const GET = endpoint().handle(
+  fetchHandler(ctx =>
+    handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleGET
+    >[1]),
+  ),
+);

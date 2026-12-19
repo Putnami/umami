@@ -96,7 +96,7 @@ export async function getErrorIssues(scope: ErrorScope, filters: ErrorQuery) {
     data: rows
       .filter(row => byId.has(row.id))
       .map(row => ({
-        ...byId.get(row.id),
+        ...(byId.get(row.id) as object),
         ...row,
         occurrences: Number(row.occurrences),
         visits: Number(row.visits),

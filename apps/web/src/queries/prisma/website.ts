@@ -397,7 +397,9 @@ export async function attachShareIdToWebsites(
     },
   });
 
-  const shareByWebsiteId = new Map(shares.map(share => [share.entityId, share.slug]));
+  const shareByWebsiteId = new Map<string, string>(
+    shares.map(share => [share.entityId, share.slug] as [string, string]),
+  );
 
   return {
     ...websites,

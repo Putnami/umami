@@ -51,12 +51,7 @@ function BoardShareDialogContent({
         />
       )}
       {hasShares && <Text>{t(messages.shareUrl)}</Text>}
-      {!showCreateForm &&
-        (hasShares ? (
-          <BoardSharesTable data={shares} />
-        ) : (
-          <Empty />
-        ))}
+      {!showCreateForm && (hasShares ? <BoardSharesTable data={shares} /> : <Empty />)}
     </Column>
   );
 }

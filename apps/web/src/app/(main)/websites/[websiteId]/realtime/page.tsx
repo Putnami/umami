@@ -1,7 +1,7 @@
 import { page, useParams } from '@putnami/web';
 import { RealtimePage } from '../../../../../lib/main/websites/[websiteId]/realtime/RealtimePage';
 
-export default page().render(function () {
+export default page().render(() => {
   const { websiteId } = useParams<{ websiteId: string }>();
 
   return <RealtimePage websiteId={websiteId} />;

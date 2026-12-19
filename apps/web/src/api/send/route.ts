@@ -330,4 +330,4 @@ export async function handlePOST(request: Request) {
   }
 }
 
-export const POST = endpoint().handle(fetchHandler((ctx) => handlePOST(ctx.req)));
+export const POST = endpoint().handle(fetchHandler(ctx => handlePOST(ctx.req)));

@@ -5,7 +5,10 @@ import { parseRequest } from '@/lib/request';
 import { notFound, ok } from '@/lib/response';
 import { deleteApiKey } from '@/queries/prisma/apiKey';
 
-export async function handleDELETE(request: Request, { params }: { params: Promise<{ keyId: string }> }) {
+export async function handleDELETE(
+  request: Request,
+  { params }: { params: Promise<{ keyId: string }> },
+) {
   const { auth, error } = await parseRequest(request);
 
   if (error) {
@@ -27,4 +30,10 @@ export async function handleDELETE(request: Request, { params }: { params: Promi
   return ok();
 }
 
-export const DELETE = endpoint().handle(fetchHandler((ctx) => handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleDELETE>[1])));
+export const DELETE = endpoint().handle(
+  fetchHandler(ctx =>
+    handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleDELETE
+    >[1]),
+  ),
+);

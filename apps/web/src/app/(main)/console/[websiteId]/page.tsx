@@ -1,7 +1,7 @@
 import { page, useLoaderData, useParams } from '@putnami/web';
 import { TestConsolePage } from '@/lib/main/console/[websiteId]/TestConsolePage';
 
-export default page().render(function () {
+export default page().render(() => {
   const { websiteId } = useParams<{ websiteId: string }>();
   const { enabled } = useLoaderData<{ enabled: boolean }>();
 

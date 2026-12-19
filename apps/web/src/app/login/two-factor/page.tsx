@@ -2,7 +2,7 @@ import { LoginTwoFactorPage } from '../../../lib/login/two-factor/LoginTwoFactor
 import { LoginPageWrapper } from '@/lib/login/LoginPage';
 import { page, useLoaderData } from '@putnami/web';
 
-export default page().render(function () {
+export default page().render(() => {
   const { disabled } = useLoaderData<{ disabled: boolean }>();
 
   if (disabled) {

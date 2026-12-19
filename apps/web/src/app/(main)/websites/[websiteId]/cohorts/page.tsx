@@ -1,7 +1,7 @@
 import { page, useParams } from '@putnami/web';
 import { CohortsPage } from '../../../../../lib/main/websites/[websiteId]/cohorts/CohortsPage';
 
-export default page().render(function () {
+export default page().render(() => {
   const { websiteId } = useParams<{ websiteId: string }>();
 
   return <CohortsPage websiteId={websiteId} />;

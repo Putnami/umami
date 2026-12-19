@@ -66,11 +66,7 @@ export function SessionProfile({
               style={{ position: 'absolute', top: 0, right: 0, zIndex: 1 }}
             >
               {showDeleteButton && (
-                <SessionDeleteButton
-                  websiteId={websiteId}
-                  sessionId={sessionId}
-                  onSave={onClose}
-                />
+                <SessionDeleteButton websiteId={websiteId} sessionId={sessionId} onSave={onClose} />
               )}
               <Button onPress={onClose} variant="quiet">
                 <Icon>

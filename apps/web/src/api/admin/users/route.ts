@@ -48,4 +48,4 @@ export async function handleGET(request: Request) {
   return json(users);
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req)));
+export const GET = endpoint().handle(fetchHandler(ctx => handleGET(ctx.req)));

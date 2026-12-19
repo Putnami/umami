@@ -12,12 +12,15 @@ export async function handleGET(
   request: Request,
   { params }: { params: Promise<{ websiteId: string }> },
 ) {
-  const schema = withPeriodDateRange({
-    startAt: z.coerce.number().optional(),
-    endAt: z.coerce.number().optional(),
-    ...searchParams,
-    ...pagingParams,
-  }, false);
+  const schema = withPeriodDateRange(
+    {
+      startAt: z.coerce.number().optional(),
+      endAt: z.coerce.number().optional(),
+      ...searchParams,
+      ...pagingParams,
+    },
+    false,
+  );
 
   const { auth, query, error } = await parseRequest(request, schema);
 
@@ -72,5 +75,17 @@ export async function handlePOST(
   return json(result);
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1])));
-export const POST = endpoint().handle(fetchHandler((ctx) => handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handlePOST>[1])));
+export const GET = endpoint().handle(
+  fetchHandler(ctx =>
+    handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleGET
+    >[1]),
+  ),
+);
+export const POST = endpoint().handle(
+  fetchHandler(ctx =>
+    handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handlePOST
+    >[1]),
+  ),
+);

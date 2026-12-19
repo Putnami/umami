@@ -51,4 +51,4 @@ export async function handleGET(request: Request) {
   return Response.json({ ...subscription, isOwner }, { headers });
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req)));
+export const GET = endpoint().handle(fetchHandler(ctx => handleGET(ctx.req)));

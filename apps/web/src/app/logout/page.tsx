@@ -1,8 +1,7 @@
 import { page, useLoaderData } from '@putnami/web';
 import { LogoutPage } from '../../lib/logout/LogoutPage';
 
-
-export default page().render(function () {
+export default page().render(() => {
   const { disabled } = useLoaderData<{ disabled: boolean }>();
 
   if (disabled) {

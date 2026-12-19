@@ -7,7 +7,10 @@ import { pagingParams, searchParams, sortingParams } from '@/lib/schema';
 import { canViewTeam } from '@/permissions';
 import { getTeamBoards } from '@/queries/prisma';
 
-export async function handleGET(request: Request, { params }: { params: Promise<{ teamId: string }> }) {
+export async function handleGET(
+  request: Request,
+  { params }: { params: Promise<{ teamId: string }> },
+) {
   const schema = z.object({
     ...pagingParams,
     ...searchParams,
@@ -31,4 +34,10 @@ export async function handleGET(request: Request, { params }: { params: Promise<
   return json(boards);
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1])));
+export const GET = endpoint().handle(
+  fetchHandler(ctx =>
+    handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleGET
+    >[1]),
+  ),
+);

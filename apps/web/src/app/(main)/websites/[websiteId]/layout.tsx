@@ -1,7 +1,7 @@
 import { layout, Outlet, useLoaderData, useParams } from '@putnami/web';
 import { WebsiteLayout } from '@/lib/main/websites/[websiteId]/WebsiteLayout';
 
-export default layout().render(function () {
+export default layout().render(() => {
   const { websiteId } = useParams<{ websiteId: string }>();
   const { exists } = useLoaderData<{ exists: boolean }>();
 

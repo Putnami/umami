@@ -96,5 +96,5 @@ export async function handlePOST(request: Request) {
   return json(team);
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req)));
-export const POST = endpoint().handle(fetchHandler((ctx) => handlePOST(ctx.req)));
+export const GET = endpoint().handle(fetchHandler(ctx => handleGET(ctx.req)));
+export const POST = endpoint().handle(fetchHandler(ctx => handlePOST(ctx.req)));

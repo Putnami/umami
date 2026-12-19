@@ -1,7 +1,7 @@
 import { page, useParams } from '@putnami/web';
 import { FunnelsPage } from '../../../../../../lib/main/websites/[websiteId]/reports/funnels/FunnelsPage';
 
-export default page().render(function () {
+export default page().render(() => {
   const { websiteId } = useParams<{ websiteId: string }>();
 
   return <FunnelsPage websiteId={websiteId} />;

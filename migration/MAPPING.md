@@ -92,3 +92,27 @@ as is), **manual fix** (the tool did it, a hand edit was needed after), or
 
 ## M18: `public/` → `apps/web/public` with `staticFiles()`
 - Handled: **not covered** (F18). The rollup tracker and recorder builds and the scripts that write `openapi.json` and the intl files now write to `apps/web/public`.
+
+## M19: the rest of the Next.js app (the Finish step) → moved into `apps/web`, then the app deleted
+- Files: 491 files moved (`git mv`) into the project: the co-located components `migrate` had not needed (`src/app/(main)/X` → `src/lib/main/X`), the contracts and tests of the API routes (`src/app/api/X` → `src/api/X`), and the modules no page or route imported; then the Prisma schema and migrations, the scripts, the rollup configs, the tests, the Playwright and Vitest configs, the Docker files. 752 files that the project already held as copies were deleted with the app.
+- Handled: **manual fix**. The skill's step 7 says to delete the Next.js files; the app also held everything else the build needs, which `migrate` copies only when a ported file imports it.
+- Notes: imports through the old paths (`@/app/(main)/...`, `@/app/api/...`) were rewritten by one `sed`; `next.config.ts`, `postcss.config.js`, `netlify.toml`, `vercel.json`, `src/instrumentation.ts`, `src/i18n/request.ts` and `scripts/start-env.js` were deleted.
+
+## M20: `src/instrumentation.ts` `register()` → a call in `src/serve.ts` before `bootstrapServe`
+- Handled: **not covered** (the plan does not list it). It checks the app secret at runtime.
+
+## M21: the OpenAPI generator's route discovery (`src/openapi/discover.ts`) → `src/api`, `handle<METHOD>`
+- Before: it walked `src/app/api` for `route.ts` and `contract.ts`, and analyzed the exported `GET` function.
+- After: it walks `src/api`, skips the legacy report routes (outside the published contract, as when they lived under `(compat)`), and analyzes `handleGET` when present. The generated `openapi.json` is identical to the Next.js one but for the `x-umami-source` paths.
+- Handled: **not covered** (app-specific tooling that reads the Next.js layout).
+
+## M22: the Flags SDK (`flags`, `flags/next`, `FlagValues`, `.well-known/vercel/flags`) → default values
+- Handled: **not covered**. No flag is declared; `getFlagValues()` returns the defaults and the `flags` package (which pulled `next` as a peer) is removed.
+
+## M23: the app's Vitest unit tests (193 files, 1538 tests) → `putnami test --projects web` (Vitest)
+- Before: route tests call `GET(request, { params })`.
+- After: they import `handleGET as GET`; `src/test/setup.ts` stubs the Bun-only Putnami entry points (F21); two tests of Next.js-specific component props (the root page component, `error.tsx`'s `reset`) and one of the `next.config` rewrites (`next/experimental/testing/server`) are deleted.
+- Handled: **not covered**.
+
+## M24: Docker image, `docker-compose.yml`, `scripts/start-docker.sh` → not migrated
+- Handled: **not covered**. The `Dockerfile` still builds the Next.js standalone output and will not build. The compiled executable (`putnami build --types --compile`) is what it should ship, after `build:assets:docker` and with `start:checks` before start.

@@ -113,14 +113,14 @@ export function TestConsolePage({ websiteId }: { websiteId: string }) {
         <Script
           async
           data-website-id={websiteId}
-          src={`${(typeof process === "undefined" ? undefined : process.env.basePath) || ''}/script.js`}
+          src={`${(typeof process === 'undefined' ? undefined : process.env.basePath) || ''}/script.js`}
           data-cache="true"
           data-performance="true"
         />
         <Script
           async
           data-website-id={websiteId}
-          src={`${(typeof process === "undefined" ? undefined : process.env.basePath) || ''}/recorder.js`}
+          src={`${(typeof process === 'undefined' ? undefined : process.env.basePath) || ''}/recorder.js`}
         />
         <Panel>
           <Grid columns="1fr 1fr 1fr" gap>

@@ -1,4 +1,4 @@
-import { endpoint } from "@putnami/application";
+import { endpoint } from '@putnami/application';
 import { fetchHandler } from '@/lib/server/fetch-handler';
 
 export async function handleGET() {

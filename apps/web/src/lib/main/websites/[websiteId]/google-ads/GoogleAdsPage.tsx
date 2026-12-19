@@ -36,7 +36,7 @@ import { GoogleAdsChart } from './GoogleAdsChart';
 import { GoogleAdsConversionsTable } from './GoogleAdsConversionsTable';
 import { GoogleAdsTable, type GoogleAdsTableFilter } from './GoogleAdsTable';
 
-const INTEGRATIONS_URL = `${(typeof process === "undefined" ? undefined : process.env.cloudUrl) || ''}/settings/integrations`;
+const INTEGRATIONS_URL = `${(typeof process === 'undefined' ? undefined : process.env.cloudUrl) || ''}/settings/integrations`;
 
 // Cloud rejects longer ranges. Narrowing the range here instead would show a lower total
 // spend under a date filter that still says "All time".
@@ -84,7 +84,12 @@ function UpgradePlaceholder() {
       >
         <Button
           variant="primary"
-          onPress={() => window.open(`${(typeof process === "undefined" ? undefined : process.env.cloudUrl)}/settings/billing`, '_blank')}
+          onPress={() =>
+            window.open(
+              `${typeof process === 'undefined' ? undefined : process.env.cloudUrl}/settings/billing`,
+              '_blank',
+            )
+          }
         >
           {tm(labels.upgrade)}
         </Button>

@@ -28,4 +28,4 @@ export async function handleGET(request: Request) {
   return json(await getUserWebsites(auth.user.id, filters));
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req)));
+export const GET = endpoint().handle(fetchHandler(ctx => handleGET(ctx.req)));

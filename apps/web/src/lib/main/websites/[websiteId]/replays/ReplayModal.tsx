@@ -14,7 +14,13 @@ export interface ReplayModalProps extends ModalProps {
   replaySource?: ReplaySource;
 }
 
-export function ReplayModal({ websiteId, replayId, replaySource, className, ...props }: ReplayModalProps) {
+export function ReplayModal({
+  websiteId,
+  replayId,
+  replaySource,
+  className,
+  ...props
+}: ReplayModalProps) {
   const {
     router,
     query: { replay },

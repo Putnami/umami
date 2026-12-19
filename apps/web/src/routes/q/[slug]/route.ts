@@ -1,4 +1,3 @@
-
 import { endpoint } from '@putnami/application';
 import { fetchHandler } from '@/lib/server/fetch-handler';
 import { handlePOST as POST } from '@/api/send/route';
@@ -8,7 +7,10 @@ import { notFound } from '@/lib/response';
 import { isValidUrl } from '@/lib/url';
 import { findLink } from '@/queries/prisma';
 
-export async function handleGET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
+export async function handleGET(
+  request: Request,
+  { params }: { params: Promise<{ slug: string }> },
+) {
   const { slug } = await params;
 
   let link: Link;
@@ -68,4 +70,10 @@ export async function handleGET(request: Request, { params }: { params: Promise<
   return Response.redirect(link.url, 307);
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1])));
+export const GET = endpoint().handle(
+  fetchHandler(ctx =>
+    handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleGET
+    >[1]),
+  ),
+);

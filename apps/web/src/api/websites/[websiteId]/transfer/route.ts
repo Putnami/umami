@@ -51,4 +51,10 @@ export async function handlePOST(
   return badRequest();
 }
 
-export const POST = endpoint().handle(fetchHandler((ctx) => handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handlePOST>[1])));
+export const POST = endpoint().handle(
+  fetchHandler(ctx =>
+    handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handlePOST
+    >[1]),
+  ),
+);

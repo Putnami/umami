@@ -146,3 +146,67 @@ One entry per friction, written when it happened. Turn numbers are approximate
 - Cost: 2 turns, 3 minutes.
 - Workaround: `public/` moved to `apps/web` (the tracker and recorder builds now write there) and `staticFiles()` added to `main.ts`.
 - Suggested fix: name `staticFiles()` in the skill's step for `public/`, or enable it in `react()` when the project has a `public/` folder.
+
+## F19: the plan misses a route in a hidden directory and the Docker image's middleware
+- When: 19:22 UTC (turn ~205)
+- Category: tooling
+- What happened: moving the rest of the Next.js app showed two Next.js constructs `putnami next plan` never listed: `src/app/.well-known/vercel/flags/route.ts` (the Vercel Flags Explorer endpoint; the scan skips dot directories) and `docker/proxy.ts`, a Next.js middleware the `Dockerfile` copies into `src/` at image build (`COPY docker/proxy.ts ./src`), which applies `COLLECT_API_ENDPOINT`, `TRACKER_SCRIPT_NAME`, `TRACKER_SCRIPT_URL`, `DISABLE_LOGIN` and the CSP at runtime.
+- Cost: 2 turns, 4 minutes.
+- Workaround: the Flags route is dropped (Vercel-only); the middleware's behaviors not yet in `lib/server/next-config.ts` (the external tracker script and the 403 on `/login` when login is disabled) were added there.
+- Suggested fix: scan dot directories under `app/`, and flag a `middleware.ts`/`proxy.ts` anywhere a build script or Dockerfile copies one from.
+
+## F20: Next.js ignored type errors; the Putnami build does not
+- When: 19:08 UTC (turn ~162), then 19:30 UTC (turn ~225)
+- Category: convention
+- What happened: `next.config.ts` set `typescript.ignoreBuildErrors: true`; `putnami build` type-checks. 15 errors surfaced: `window.umami` (declared in `src/tracker/index.d.ts`, which Next's `**/*.ts` include picked up), a `useParams()` result spread into a component with required props, and two inferences in `queries/` once the Prisma client was regenerated in the project.
+- Cost: 3 turns, 4 minutes.
+- Workaround: the declaration files copied into the project, one cast in a page and two in queries.
+- Suggested fix: the skill could tell to read `typescript.ignoreBuildErrors` in the inventory and plan for the errors it hid.
+
+## F21: Vitest on Node cannot import a module that imports `@putnami/application` or `@putnami/web`
+- When: 19:31 UTC (turn ~228)
+- Category: missing-feature
+- What happened: the app's 193 Vitest files moved with the code. 42 failed at import: "Cannot destructure property 'Glob' of 'globalThis.Bun' as it is undefined" (and `'file'` for `@putnami/web`): the route modules import the endpoint builder, the components the router's `Link`. Running Vitest under Bun (`bun --bun x vitest run`) worked, but `putnami test` picks Vitest from the `test` script and runs it on Node.
+- Cost: 6 turns, 10 minutes (including the route tests, which now call `handleGET` and friends).
+- Workaround: `src/test/setup.ts` stubs `endpoint()` and `HttpResponse` of `@putnami/application` and `Link` and the router hooks of `@putnami/web`.
+- Suggested fix: make the package entry points importable outside Bun (fail only when a Bun API is used), or let `putnami test --runner vitest` run Vitest on Bun.
+
+## F22: lint's skip guard flags a conditional skip, and `lint --fix` rewrites test files
+- When: 19:36 UTC (turn ~240)
+- Category: tooling
+- What happened: `putnami lint` failed on `tests/api/sessions.spec.ts:269`: "`test.skip` skips unconditionally", but the line is `test.skip(seed.db === 'clickhouse', 'Session deletion requires relational storage')`, Playwright's conditional form. `putnami lint` (fix by default) also reformatted an oracle file.
+- Cost: 3 turns, 4 minutes.
+- Workaround: `"options": { "@putnami/typescript:lint": { "skip-guard": false } }` in `apps/web/putnami.json`; the oracle file I wrote unformatted is excluded from Biome so that it stays unchanged; the five SVG assets the repository's Biome already rejected before the migration are excluded too.
+- Suggested fix: recognize `test.skip(condition, reason)` as guarded.
+
+## F23: the workspace adopts the pnpm library packages, and a workspace-wide run then fails on them
+- When: 19:33 UTC (turn ~233)
+- Category: tooling
+- What happened: after the Next.js app was deleted, `putnami projects sync` added `packages/api-client` and `packages/mcp` (tsup-built libraries) to `includes`. Without a `putnami.json` they broke the web build ("capabilityPackages[0] is incomplete or malformed"); with a minimal one the web project builds, but a workspace-wide `putnami lint,test,build` fails in their `build~transpile`: "Multiple files share the same output path: dist/index.js from input dist/index.js, from input dist/index.cjs" (the entries come from `package.json` `exports`, which point to tsup's output). `main`/`exports` in `putnami.json` and `compiler: tsc` did not help.
+- Cost: 6 turns, 9 minutes.
+- Workaround: the packages keep a minimal `putnami.json` and are built by their own scripts (`pnpm run build:packages`); the check is `putnami lint,test,build --projects web`, which passes.
+- Suggested fix: let a project delegate its build to its `package.json` script (as `@putnami/next` did for the Next.js app), and never take a build output as an entry.
+
+## F24: the compiled executable crashed at startup in zod; `putnami serve` did not
+- When: 19:40 UTC (turn ~250)
+- Category: missing-feature
+- What happened: `putnami build --projects web --types --compile` succeeded, but the executable exited at startup: "TypeError: undefined is not a constructor (evaluating 'new ZodLazy({ type: "lazy", getter })')", from `@modelcontextprotocol/core` (through `@umami/mcp`), evaluated at import by the `/mcp` route. The bundle initializes zod's modules out of order; the unbundled dev server runs.
+- Cost: 3 turns, 5 minutes.
+- Workaround: the `/mcp` route imports `@umami/mcp` on its first request.
+- Suggested fix: run the compiled executable's startup in the build (a smoke start), so that the build fails rather than the deployment.
+
+## F25: removing the Next.js extension leaves it declared and indexed
+- When: 19:26 UTC (turn ~215)
+- Category: tooling
+- What happened: `putnami extensions remove @putnami/next` printed "Note: update putnami.workspace.json extensions field manually"; every later command warned "1 provider(s) recorded in workspace-index.json did not resolve for this run (@putnami/next)" until `.putnami/workspace-index.json` was deleted and synced again.
+- Cost: 2 turns, 2 minutes.
+- Workaround: the workspace file edited by hand, the index rebuilt.
+- Suggested fix: `extensions remove` should update the workspace file and the index.
+
+## F26: no place for the steps that must run before `putnami build`
+- When: 19:28 UTC (turn ~220)
+- Category: doc
+- What happened: Umami's `build` script ran, before `next build`, the Prisma client generation, the tracker and recorder builds (rollup), the OpenAPI document and the packages; the type-check of `putnami build` needs the generated Prisma client. The skill covers database migrations (a `migrate()` hook or the start command) but not generation steps.
+- Cost: 1 turn, 2 minutes.
+- Workaround: a `build:assets` script, run before `putnami build`, and `start:checks` (database check, tracker name) before starting the executable.
+- Suggested fix: document how a project declares a pre-build command whose outputs the build reads (or a `generate` hook for it).

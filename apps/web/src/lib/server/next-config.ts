@@ -15,6 +15,9 @@ const forceSSL = process.env.FORCE_SSL || '';
 const collectApiEndpoint = process.env.COLLECT_API_ENDPOINT || '';
 const trackerScriptName = process.env.TRACKER_SCRIPT_NAME || '';
 const apiUrl = process.env.API_URL || '';
+const trackerScriptURL = process.env.TRACKER_SCRIPT_URL || '';
+const cloudMode = process.env.CLOUD_MODE || '';
+const loginDisabled = process.env.DISABLE_LOGIN || '';
 
 function normalizePath(url: string) {
   return `/${url.replace(/^\/+|\/+$/g, '')}`;
@@ -111,6 +114,26 @@ export const nextConfigMiddleware: HttpMiddleware = async (ctx, next) => {
       status: 307,
       headers: { ...extra, Location: `${location}${url.search}` },
     });
+  }
+
+  // The Docker image's Next.js middleware (docker/proxy.ts) refused the login page when login
+  // is disabled; one runtime now serves every deployment, so this applies everywhere.
+  if (loginDisabled && path === '/login') {
+    return new HttpResponse('Access denied', { status: 403, headers: extra });
+  }
+
+  // Rewrites to an external tracker script (TRACKER_SCRIPT_URL, or the cloud script in cloud
+  // mode), which Next.js proxied.
+  const externalScript =
+    path === TRACKER_SCRIPT
+      ? trackerScriptURL || (isProd && cloudMode ? 'https://cloud.umami.is/script.js' : '')
+      : '';
+  if (externalScript) {
+    const upstream = await fetch(externalScript);
+    const headers: Record<string, string> = { ...extra, ...trackerHeaders };
+    const type = upstream.headers.get('content-type');
+    if (type) headers['Content-Type'] = type;
+    return new HttpResponse(await upstream.arrayBuffer(), { status: upstream.status, headers });
   }
 
   // Next.js answered a CORS preflight on any API path with 204 and the API headers.

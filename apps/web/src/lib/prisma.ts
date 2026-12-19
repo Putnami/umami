@@ -749,7 +749,7 @@ async function executeRawQuery(
     return `$${params.length}${type ?? ''}`;
   });
 
-  const queryClient = getRawQueryClient(client, {
+  const queryClient = getRawQueryClient(resolveClient(), {
     useReplica: !!process.env.DATABASE_REPLICA_URL,
     write,
   });
@@ -775,20 +775,20 @@ async function pagedQuery<T>(model: string, criteria: T, filters?: QueryFilters)
 
   // Independent queries; run concurrently (mirrors pagedRawQuery).
   const [data, count] = await Promise.all([
-    client[model].findMany({
-    ...criteria,
-    ...{
-      ...(size > 0 && { take: +size, skip: +size * (+page - 1) }),
-      ...(orderBy && {
-        orderBy: [
-          {
-            [orderBy]: sortDescending ? 'desc' : 'asc',
-          },
-        ],
-      }),
-    },
-  }),
-    client[model].count({ where: (criteria as any).where }),
+    resolveClient()[model].findMany({
+      ...criteria,
+      ...{
+        ...(size > 0 && { take: +size, skip: +size * (+page - 1) }),
+        ...(orderBy && {
+          orderBy: [
+            {
+              [orderBy]: sortDescending ? 'desc' : 'asc',
+            },
+          ],
+        }),
+      },
+    }),
+    resolveClient()[model].count({ where: (criteria as any).where }),
   ]);
 
   return { data, count, page: +page, pageSize: size, orderBy, search };
@@ -862,7 +862,7 @@ function getSearchParameters(query: string, filters: Record<string, any>[]) {
 }
 
 function transaction(input: any, options?: any) {
-  return client.$transaction(input, options);
+  return resolveClient().$transaction(input, options);
 }
 
 export function getSchema() {
@@ -934,16 +934,11 @@ function getClient() {
 // configured, so the client is created on first use instead of at import.
 let instance: ReturnType<typeof getClient>;
 const resolveClient = () => (instance ??= globalThis[PRISMA] || getClient());
-const client = new Proxy({} as ReturnType<typeof getClient>, {
-  get(_target, property) {
-    const target = resolveClient();
-    const value = target[property];
-    return typeof value === 'function' ? value.bind(target) : value;
-  },
-});
 
 export default {
-  client,
+  get client() {
+    return resolveClient();
+  },
   transaction,
   getAddIntervalQuery,
   getCastColumnQuery,

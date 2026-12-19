@@ -1,7 +1,7 @@
 import { page, useParams } from '@putnami/web';
 import { UTMPage } from '../../../../../../lib/main/websites/[websiteId]/reports/utm/UTMPage';
 
-export default page().render(function () {
+export default page().render(() => {
   const { websiteId } = useParams<{ websiteId: string }>();
 
   return <UTMPage websiteId={websiteId} />;

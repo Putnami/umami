@@ -1,7 +1,7 @@
 import { page, useLoaderData, useParams } from '@putnami/web';
 import { PixelEditPage } from '@/lib/main/pixels/[pixelId]/edit/PixelEditPage';
 
-export default page().render(function () {
+export default page().render(() => {
   const { pixelId } = useParams<{ pixelId: string }>();
   const { exists } = useLoaderData<{ exists: boolean }>();
 

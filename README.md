@@ -40,7 +40,8 @@ pnpm install
 
 ### Configure Umami
 
-Create an `.env` file with the following:
+The application lives in `apps/web`, a [Putnami](https://putnami.dev) TypeScript project.
+Create an `apps/web/.env` file with the following:
 
 ```bash
 DATABASE_URL=connection-url
@@ -56,20 +57,25 @@ postgresql://username:mypassword@localhost:5432/mydb
 ### Build the Application
 
 ```bash
-pnpm run build
+cd apps/web
+pnpm run build:assets          # Prisma client, tracker, recorder, OpenAPI document, packages
+pnpm run check:db              # creates or migrates the tables
+putnami build --projects web --types --compile
 ```
 
-The build step will create tables in your database if you are installing for the first time. It will also create a login user with username **admin** and password **umami**. You will be required to change this password after signing in.
+The database check will create tables in your database if you are installing for the first time. It will also create a login user with username **admin** and password **umami**. You will be required to change this password after signing in.
 
 ### Start the Application
 
 ```bash
-pnpm run start
+cd apps/web
+pnpm run start:checks          # database check and tracker script name
+../../.putnami/out/apps/web/~build/compile/serve.bundled-linux-x64
 ```
 
-By default, this will launch the application on `http://localhost:3000`. You will need to either [proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/) requests from your web server or change the [port](https://nextjs.org/docs/api-reference/cli#production) to serve the application directly.
-
-To bind to the `HOSTNAME` and `PORT` set in your `.env` file, start with `pnpm run start:env` instead.
+Start the executable from `apps/web` (with the environment of `.env` exported), or serve the
+project in development with `putnami serve --projects web`. It listens on `PORT`, `3000` by
+default.
 
 ---
 

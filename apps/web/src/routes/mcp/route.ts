@@ -2,7 +2,6 @@ import { endpoint } from '@putnami/application';
 import { fetchHandler } from '@/lib/server/fetch-handler';
 import { UmamiClient } from '@umami/api-client';
 import type { CreateUmamiMcpHttpHandlerOptions, McpLogger } from '@umami/mcp';
-import { createUmamiMcpHttpHandler } from '@umami/mcp';
 import debug from 'debug';
 import { uuid } from '@/lib/crypto';
 import { getBaseUrl } from '@/lib/get-base-url';
@@ -22,23 +21,31 @@ const logger: McpLogger = {
  * Request path: MCP client → bearer token → @umami/mcp → @umami/api-client → in-process API
  * route handlers → existing user/team authorization. MCP never touches storage directly.
  */
-const handler = createUmamiMcpHttpHandler({
-  logger,
-  onerror: error => log('handler error: %s', error?.message),
-  createClient: (authInfo, ctx) => {
-    const baseUrl = getBaseUrl(ctx.requestInfo?.headers).toString().replace(/\/+$/, '');
-    const basePath = (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
+// Putnami gap: in the compiled executable, evaluating @umami/mcp (and the zod copy of its MCP SDK)
+// at startup throws "undefined is not a constructor (evaluating 'new ZodLazy(...)')": Bun's
+// bundle initializes zod's modules out of order. Loading it on the first request avoids it.
+let handlerPromise: Promise<{ fetch: (request: Request, init: any) => Promise<Response> }>;
 
-    // @umami/mcp resolves its declared api-client dependency independently.
-    // Both copies use the same public client API, but TypeScript treats their
-    // private fetch implementation fields as incompatible.
-    return new UmamiClient({
-      baseUrl: `${baseUrl}${basePath}/api`,
-      token: authInfo.token,
-      fetch: createInProcessFetch(),
-    }) as unknown as Awaited<ReturnType<CreateUmamiMcpHttpHandlerOptions['createClient']>>;
-  },
-});
+const getHandler = () =>
+  (handlerPromise ??= import('@umami/mcp').then(({ createUmamiMcpHttpHandler }) =>
+    createUmamiMcpHttpHandler({
+      logger,
+      onerror: error => log('handler error: %s', error?.message),
+      createClient: (authInfo, ctx) => {
+        const baseUrl = getBaseUrl(ctx.requestInfo?.headers).toString().replace(/\/+$/, '');
+        const basePath = (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
+
+        // @umami/mcp resolves its declared api-client dependency independently.
+        // Both copies use the same public client API, but TypeScript treats their
+        // private fetch implementation fields as incompatible.
+        return new UmamiClient({
+          baseUrl: `${baseUrl}${basePath}/api`,
+          token: authInfo.token,
+          fetch: createInProcessFetch(),
+        }) as unknown as Awaited<ReturnType<CreateUmamiMcpHttpHandlerOptions['createClient']>>;
+      },
+    }),
+  ));
 
 async function handle(request: Request) {
   if (process.env.MCP_ENABLED !== '1') {
@@ -54,10 +61,10 @@ async function handle(request: Request) {
   const requestId = uuid();
   const authInfo = { ...auth.authInfo, extra: { ...auth.authInfo.extra, requestId } };
 
-  return handler.fetch(request, { authInfo });
+  return (await getHandler()).fetch(request, { authInfo });
 }
 
-function handleOPTIONS() {
+export function handleOPTIONS() {
   return new Response(null, {
     status: 204,
     headers: {
@@ -82,6 +89,6 @@ export async function handleDELETE(request: Request) {
 }
 
 export const OPTIONS = endpoint().handle(fetchHandler(() => handleOPTIONS()));
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req)));
-export const POST = endpoint().handle(fetchHandler((ctx) => handlePOST(ctx.req)));
-export const DELETE = endpoint().handle(fetchHandler((ctx) => handleDELETE(ctx.req)));
+export const GET = endpoint().handle(fetchHandler(ctx => handleGET(ctx.req)));
+export const POST = endpoint().handle(fetchHandler(ctx => handlePOST(ctx.req)));
+export const DELETE = endpoint().handle(fetchHandler(ctx => handleDELETE(ctx.req)));

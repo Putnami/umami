@@ -6,5 +6,10 @@
   "extensions": ["@putnami/typescript"],
   "exports": {
     "./serve": "./src/serve.ts"
+  },
+  "options": {
+    "@putnami/typescript:lint": {
+      "skip-guard": false
+    }
   }
 }

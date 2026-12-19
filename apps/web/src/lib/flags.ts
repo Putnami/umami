@@ -1,4 +1,8 @@
-import { evaluate, type flag } from 'flags/next';
+/**
+ * A flag definition. The Flags SDK (`flags/next`) evaluated these through Next.js request APIs and
+ * its Flags Explorer; without Next.js a flag takes its default value.
+ */
+type FlagDefinition<T> = { key?: string; defaultValue: T; decide?: () => T | Promise<T> };
 
 /**
  * Whether a flag key is listed in FEATURE_FLAGS, a comma-separated list of enabled flags,
@@ -21,12 +25,12 @@ export function isFeatureEnabled(key: string): boolean {
  *
  * Every flag must have a `defaultValue` so the app keeps working if a flag cannot be evaluated.
  */
-export const flags: Record<string, ReturnType<typeof flag<boolean>>> = {};
+export const flags: Record<string, FlagDefinition<boolean>> = {};
 
 export type FlagKey = keyof typeof flags;
 
 export type FlagValues = {
-  [K in FlagKey]: Awaited<ReturnType<(typeof flags)[K]>>;
+  [K in FlagKey]: (typeof flags)[K]['defaultValue'];
 };
 
 export function getDefaultFlagValues(): FlagValues {
@@ -41,10 +45,5 @@ export function getDefaultFlagValues(): FlagValues {
  * override cookie is present but FLAGS_SECRET is not set.
  */
 export async function getFlagValues(): Promise<FlagValues> {
-  try {
-    return (await evaluate(flags)) as FlagValues;
-  } catch (error) {
-    console.error('Failed to evaluate feature flags, using defaults.', error);
-    return getDefaultFlagValues();
-  }
+  return getDefaultFlagValues();
 }

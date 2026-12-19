@@ -6,7 +6,10 @@ import { badRequest, json, ok, serverError, unauthorized } from '@/lib/response'
 import { canDeletePixel, canUpdatePixel, canViewPixel } from '@/permissions';
 import { deletePixel, getPixel, updatePixel } from '@/queries/prisma';
 
-export async function handleGET(request: Request, { params }: { params: Promise<{ pixelId: string }> }) {
+export async function handleGET(
+  request: Request,
+  { params }: { params: Promise<{ pixelId: string }> },
+) {
   const { auth, error } = await parseRequest(request);
 
   if (error) {
@@ -24,7 +27,10 @@ export async function handleGET(request: Request, { params }: { params: Promise<
   return json(pixel);
 }
 
-export async function handlePOST(request: Request, { params }: { params: Promise<{ pixelId: string }> }) {
+export async function handlePOST(
+  request: Request,
+  { params }: { params: Promise<{ pixelId: string }> },
+) {
   const schema = z.object({
     name: z.string().max(100).optional(),
     slug: z.string().min(8).max(100).optional(),
@@ -77,6 +83,24 @@ export async function handleDELETE(
   return ok();
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1])));
-export const POST = endpoint().handle(fetchHandler((ctx) => handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handlePOST>[1])));
-export const DELETE = endpoint().handle(fetchHandler((ctx) => handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleDELETE>[1])));
+export const GET = endpoint().handle(
+  fetchHandler(ctx =>
+    handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleGET
+    >[1]),
+  ),
+);
+export const POST = endpoint().handle(
+  fetchHandler(ctx =>
+    handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handlePOST
+    >[1]),
+  ),
+);
+export const DELETE = endpoint().handle(
+  fetchHandler(ctx =>
+    handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleDELETE
+    >[1]),
+  ),
+);

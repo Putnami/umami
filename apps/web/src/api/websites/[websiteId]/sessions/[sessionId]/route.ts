@@ -88,5 +88,17 @@ export async function handleDELETE(
   return ok();
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1])));
-export const DELETE = endpoint().handle(fetchHandler((ctx) => handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleDELETE>[1])));
+export const GET = endpoint().handle(
+  fetchHandler(ctx =>
+    handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleGET
+    >[1]),
+  ),
+);
+export const DELETE = endpoint().handle(
+  fetchHandler(ctx =>
+    handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleDELETE
+    >[1]),
+  ),
+);

@@ -9,15 +9,23 @@ import { getWebsiteListCharts } from '@/queries/sql';
 import { endpoint } from '@putnami/application';
 import { fetchHandler } from '@/lib/server/fetch-handler';
 
-const schema = withPeriodDateRange({
-  ids: z
-    .string()
-    .transform(value => value.split(',').map(item => item.trim()).filter(Boolean))
-    .pipe(z.array(z.uuid()).min(1).max(20)),
-  startAt: z.coerce.number().int().optional(),
-  endAt: z.coerce.number().int().optional(),
-  timezone: timezoneParam.optional(),
-}, false);
+const schema = withPeriodDateRange(
+  {
+    ids: z
+      .string()
+      .transform(value =>
+        value
+          .split(',')
+          .map(item => item.trim())
+          .filter(Boolean),
+      )
+      .pipe(z.array(z.uuid()).min(1).max(20)),
+    startAt: z.coerce.number().int().optional(),
+    endAt: z.coerce.number().int().optional(),
+    timezone: timezoneParam.optional(),
+  },
+  false,
+);
 
 export async function handleGET(request: Request) {
   const { auth, query, error } = await parseRequest(request, schema);
@@ -48,4 +56,4 @@ export async function handleGET(request: Request) {
   return json({ data });
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req)));
+export const GET = endpoint().handle(fetchHandler(ctx => handleGET(ctx.req)));

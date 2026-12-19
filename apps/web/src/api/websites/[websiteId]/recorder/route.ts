@@ -5,7 +5,7 @@ import { getRecorderConfig } from '@/lib/recorder';
 import { parseRequest } from '@/lib/request';
 import { getWebsite } from '@/queries/prisma';
 
-function handleOPTIONS() {
+export function handleOPTIONS() {
   return corsPreflight();
 }
 
@@ -49,4 +49,10 @@ export async function handleGET(
 }
 
 export const OPTIONS = endpoint().handle(fetchHandler(() => handleOPTIONS()));
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1])));
+export const GET = endpoint().handle(
+  fetchHandler(ctx =>
+    handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleGET
+    >[1]),
+  ),
+);

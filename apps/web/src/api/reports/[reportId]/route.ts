@@ -6,7 +6,10 @@ import { reportSchema } from '@/lib/schema';
 import { canDeleteReport, canUpdateReport, canViewReport } from '@/permissions';
 import { deleteReport, getReport, updateReport } from '@/queries/prisma';
 
-export async function handleGET(request: Request, { params }: { params: Promise<{ reportId: string }> }) {
+export async function handleGET(
+  request: Request,
+  { params }: { params: Promise<{ reportId: string }> },
+) {
   const { auth, error } = await parseRequest(request);
 
   if (error) {
@@ -89,6 +92,24 @@ export async function handleDELETE(
   return ok();
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1])));
-export const POST = endpoint().handle(fetchHandler((ctx) => handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handlePOST>[1])));
-export const DELETE = endpoint().handle(fetchHandler((ctx) => handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleDELETE>[1])));
+export const GET = endpoint().handle(
+  fetchHandler(ctx =>
+    handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleGET
+    >[1]),
+  ),
+);
+export const POST = endpoint().handle(
+  fetchHandler(ctx =>
+    handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handlePOST
+    >[1]),
+  ),
+);
+export const DELETE = endpoint().handle(
+  fetchHandler(ctx =>
+    handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleDELETE
+    >[1]),
+  ),
+);

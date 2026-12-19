@@ -30,5 +30,17 @@ export async function handlePATCH(request: Request, context: Context) {
   return json({ ok: true });
 }
 
-export const GET = endpoint().handle(fetchHandler((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1])));
-export const PATCH = endpoint().handle(fetchHandler((ctx) => handlePATCH(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handlePATCH>[1])));
+export const GET = endpoint().handle(
+  fetchHandler(ctx =>
+    handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handleGET
+    >[1]),
+  ),
+);
+export const PATCH = endpoint().handle(
+  fetchHandler(ctx =>
+    handlePATCH(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+      typeof handlePATCH
+    >[1]),
+  ),
+);

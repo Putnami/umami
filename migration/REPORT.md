@@ -79,9 +79,9 @@ All runs against the final commit, unless stated.
 | `putnami lint,test,build --projects web` green | 19:38 |
 | Oracle fully green on the compiled executable | 19:41 |
 | Page titles, duplicate cleanup, oracle re-run on the executable | 19:57 |
-| End (report) | 20:05 |
+| End (report) | 20:02 |
 
-About 1 hour 40 minutes of wall time and roughly 300 tool calls (turns), inside the 4-hour
+About 95 minutes of wall time and roughly 300 tool calls (turns), inside the 4-hour
 budget. Commits, in order: oracle; adoption and move; route handlers; pages; frictions and
 mapping; removal of the Next.js app; titles; duplicate cleanup; report.
 
@@ -207,7 +207,7 @@ with Putnami's installed docs only, one day earlier, with canary framework packa
 
 | | First run (docs only) | This run (`init --from next`, `plan`, `migrate`, skill) |
 |---|---|---|
-| Wall time | about 62 minutes | about 100 minutes |
+| Wall time | about 62 minutes | about 95 minutes |
 | Turns (tool calls) | about 190 | about 300 |
 | Frictions logged | 20 | 27 |
 | Constructs in `MAPPING.md` | 23 | 24 (2 handled by the tools as is, 6 after a manual fix, 16 not covered) |
@@ -277,7 +277,7 @@ way and loaded route modules lazily from the start, which avoided F24.
 
 The tooling made the bulk of the port cheap and uniform: 163 route handlers and 72 pages
 moved in 6 minutes of command time, with a plan that listed every construct it could not map.
-It did not make the migration cheaper overall: this run took about 60% more time and turns
+It did not make the migration cheaper overall: this run took about 50% more time and 60% more turns
 than the docs-only run. The costs went to three places the first run did not have:
 
 1. **The layout the tooling imposes**: moving the app out of the root by hand (F5), running two

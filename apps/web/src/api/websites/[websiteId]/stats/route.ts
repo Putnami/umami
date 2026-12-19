@@ -5,7 +5,7 @@ import { getQueryFilters, parseRequest } from '@/lib/request';
 import { json, unauthorized } from '@/lib/response';
 import { canViewWebsiteSection } from '@/permissions';
 import { getWebsiteStats } from '@/queries/sql';
-import { analyticsQuerySchema } from '@/lib/api/websites/[websiteId]/analytics-schema';
+import { analyticsQuerySchema } from '@/api/websites/[websiteId]/analytics-schema';
 
 export async function handleGET(
   request: Request,

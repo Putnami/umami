@@ -56,39 +56,39 @@ vi.mock('@/lib/main/pixels/[pixelId]/PixelPage', () => ({
   PixelPage: () => <div>pixel page</div>,
 }));
 
-vi.mock('@/lib/main/websites/[websiteId]/(reports)/attribution/AttributionPage', () => ({
+vi.mock('@/lib/main/websites/[websiteId]/reports/attribution/AttributionPage', () => ({
   AttributionPage: () => <div>attribution page</div>,
 }));
 
-vi.mock('@/lib/main/websites/[websiteId]/(reports)/breakdown/BreakdownPage', () => ({
+vi.mock('@/lib/main/websites/[websiteId]/reports/breakdown/BreakdownPage', () => ({
   BreakdownPage: () => <div>breakdown page</div>,
 }));
 
-vi.mock('@/lib/main/websites/[websiteId]/(reports)/funnels/FunnelsPage', () => ({
+vi.mock('@/lib/main/websites/[websiteId]/reports/funnels/FunnelsPage', () => ({
   FunnelsPage: () => <div>funnels page</div>,
 }));
 
-vi.mock('@/lib/main/websites/[websiteId]/(reports)/goals/GoalsPage', () => ({
+vi.mock('@/lib/main/websites/[websiteId]/reports/goals/GoalsPage', () => ({
   GoalsPage: () => <div>goals page</div>,
 }));
 
-vi.mock('@/lib/main/websites/[websiteId]/(reports)/journeys/JourneysPage', () => ({
+vi.mock('@/lib/main/websites/[websiteId]/reports/journeys/JourneysPage', () => ({
   JourneysPage: () => <div>journeys page</div>,
 }));
 
-vi.mock('@/lib/main/websites/[websiteId]/(reports)/performance/PerformancePage', () => ({
+vi.mock('@/lib/main/websites/[websiteId]/reports/performance/PerformancePage', () => ({
   PerformancePage: () => <div>performance page</div>,
 }));
 
-vi.mock('@/lib/main/websites/[websiteId]/(reports)/retention/RetentionPage', () => ({
+vi.mock('@/lib/main/websites/[websiteId]/reports/retention/RetentionPage', () => ({
   RetentionPage: () => <div>retention page</div>,
 }));
 
-vi.mock('@/lib/main/websites/[websiteId]/(reports)/revenue/RevenuePage', () => ({
+vi.mock('@/lib/main/websites/[websiteId]/reports/revenue/RevenuePage', () => ({
   RevenuePage: () => <div>revenue page</div>,
 }));
 
-vi.mock('@/lib/main/websites/[websiteId]/(reports)/utm/UTMPage', () => ({
+vi.mock('@/lib/main/websites/[websiteId]/reports/utm/UTMPage', () => ({
   UTMPage: () => <div>utm page</div>,
 }));
 

@@ -210,3 +210,11 @@ One entry per friction, written when it happened. Turn numbers are approximate
 - Cost: 1 turn, 2 minutes.
 - Workaround: a `build:assets` script, run before `putnami build`, and `start:checks` (database check, tracker name) before starting the executable.
 - Suggested fix: document how a project declares a pre-build command whose outputs the build reads (or a `generate` hook for it).
+
+## F27: `migrate` leaves duplicate copies that the Finish step has to reconcile
+- When: 19:53 UTC (turn ~285)
+- Category: tooling
+- What happened: counting the diff showed three sets of duplicates: the components of the `(reports)` route group were copied to `src/lib/main/websites/[websiteId]/reports/` (the group's parentheses dropped), so moving the rest of the app brought a second copy under `(reports)/`; five JSON files of `public/` were copied to `src/public/`, and the hooks importing them rewritten to that copy, while the real `public/` folder moved to the project; the schema modules beside the routes were copied to `src/lib/api/` while their contracts and tests, moved by hand, imported the originals.
+- Cost: 3 turns, 5 minutes.
+- Workaround: one copy kept of each (the `reports/` components, the project's `public/`, the schemas beside their routes) and the imports rewritten.
+- Suggested fix: keep a moved module's path relative to its route when the route moves, never copy files under `public/`, and say in the Finish step which copies to reconcile.

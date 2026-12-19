@@ -13,7 +13,7 @@ import { json, serviceUnavailable, unauthorized } from '@/lib/response';
 import { getTwoFactorConfigurationError, isTwoFactorConfigured } from '@/lib/two-factor/crypto';
 import { getTwoFactorRequiredReason } from '@/lib/two-factor/policy';
 import { getAllUserTeams, getUserByUsername } from '@/queries/prisma';
-import { loginRequestSchema } from '@/lib/api/auth/login/schema';
+import { loginRequestSchema } from '@/api/auth/login/schema';
 
 export async function handlePOST(request: Request) {
   const { body, error } = await parseRequest(request, loginRequestSchema, { skipAuth: true });

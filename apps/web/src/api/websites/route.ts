@@ -10,10 +10,7 @@ import { getCloudWebsiteLimit } from '@/lib/subscription';
 import { canCreateTeamWebsite, canCreateWebsite } from '@/permissions';
 import { createShare, createWebsite, getTeamWebsiteCount, getWebsiteCount } from '@/queries/prisma';
 import { getAllUserWebsitesIncludingTeamAccess, getUserWebsites } from '@/queries/prisma/website';
-import {
-  createWebsiteRequestSchema,
-  listWebsitesQuerySchema,
-} from '@/lib/api/websites/request-schema';
+import { createWebsiteRequestSchema, listWebsitesQuerySchema } from '@/api/websites/request-schema';
 
 export async function handleGET(request: Request) {
   const { auth, query, error } = await parseRequest(request, listWebsitesQuerySchema);

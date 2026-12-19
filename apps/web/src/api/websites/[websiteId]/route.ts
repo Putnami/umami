@@ -15,7 +15,7 @@ import {
   getWebsite,
   updateWebsite,
 } from '@/queries/prisma';
-import { updateWebsiteRequestSchema } from '@/lib/api/websites/request-schema';
+import { updateWebsiteRequestSchema } from '@/api/websites/request-schema';
 
 export async function handleGET(
   request: Request,

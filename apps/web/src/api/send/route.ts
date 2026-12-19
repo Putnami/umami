@@ -20,7 +20,7 @@ import {
   tryClaimAnonymousSession,
   updateSession,
 } from '@/queries/sql';
-import { collectionSchema } from '@/lib/api/send/request-schema';
+import { collectionSchema } from '@/api/send/request-schema';
 
 export async function handlePOST(request: Request) {
   try {

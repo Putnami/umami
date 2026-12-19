@@ -98,3 +98,51 @@ One entry per friction, written when it happened. Turn numbers are approximate
 - Cost: 2 turns, 4 minutes.
 - Workaround: `lib/server/next-bridge.ts`, a temporary middleware of the Putnami app that forwards to the Next.js app (`NEXT_BRIDGE_URL`) any non-API request no Putnami route serves. The oracle runs against the Putnami app throughout.
 - Suggested fix: ship that bridge with `@putnami/next` (a dev and test middleware, removed by the Finish step).
+
+## F13: pnpm links a new dependency to a directory it never creates
+- When: 19:04 UTC (turn ~150)
+- Category: environment
+- What happened: after adding `use-intl` (`4.14.9`, already in the lockfile as a dependency of `next-intl`) to `apps/web/package.json`, `putnami install` succeeded but the build failed: "/home/user/umami/apps/web declares use-intl, which no node_modules from the project up to the workspace root holds". pnpm 12 wrote the importer entry without its peer suffix (`version: 4.14.9` instead of `4.14.9(@types/react@19.3.0)(react@19.3.1)`) and linked `apps/web/node_modules/use-intl` to a store directory that does not exist. `pnpm install --force`, `pnpm remove`/`add` and a clean `node_modules` did not change it.
+- Cost: 7 turns, 6 minutes.
+- Workaround: the importer entry in `pnpm-lock.yaml` edited by hand to the peer-suffixed version, then `pnpm install --frozen-lockfile`.
+- Suggested fix: none for Putnami beyond its message, which was accurate and named the package; the cause is pnpm's.
+
+## F14: the client bundle resolves `punycode` to Bun's Node polyfill
+- When: 19:06 UTC (turn ~158)
+- Category: missing-feature
+- What happened: "Browser polyfill for module "node:punycode" doesn't have a matching export named "toUnicode"" at `lib/format.ts`: `import { toUnicode } from 'punycode'` names the npm package (a direct dependency), which Next.js bundled; Bun's browser build takes the builtin polyfill instead.
+- Cost: 1 turn, 2 minutes.
+- Workaround: `import { toUnicode } from 'punycode/punycode.js'`.
+- Suggested fix: prefer an installed package over a builtin polyfill when the project declares it.
+
+## F15: the build rejects an optional catch-all page, which the routing doc describes
+- When: 19:07 UTC (turn ~160)
+- Category: missing-feature
+- What happened: `share/[slug]/[[...path]]/page.tsx` failed the build: "HTTP route inventory validation failed: [http_routes.unsupported_pattern] routes[198].path: wildcards, catch-alls, ... are unsupported". `doc/file-based-routing.md` of `@putnami/web` documents `[[...param]]`, and adds lower down that catch-alls without a finite `paths()` registry "produce an actionable build diagnostic"; the diagnostic names a route index, not the file. `putnami next plan` maps the page without a warning.
+- Cost: 2 turns, 3 minutes.
+- Workaround: one page per depth the share page reads (`share/[slug]`, `share/[slug]/[section]`, `share/[slug]/[section]/[sub]`).
+- Suggested fix: serve dynamic catch-alls (the router supports them), or name the file in the diagnostic and flag the page in the plan.
+
+## F16: a route group layout at the root replaces the root layout instead of nesting in it
+- When: 19:10 UTC (turn ~170)
+- Category: missing-feature
+- What happened: every page answered 500 "No QueryClient set": the generated application registered `.reactLayout('/', root)` and `.reactLayout('/', (main)/layout)`, and every page, `/login` included, rendered under the `(main)` layout alone, without the root layout's providers. The skill says route group layouts "nest in the root layout and wrap only the group's pages, as in Next.js".
+- Cost: 4 turns, 6 minutes (reading the generated `.gen/src/app/.react-application.gen.tsx`).
+- Workaround: `(main)/layout.tsx` deleted; the root layout wraps the pages of the group in the App shell, by path (a comment names the gap).
+- Suggested fix: nest a group layout in the layout above it, and wrap only the group's pages.
+
+## F17: module-level `process.env` reads run before any module of the app can define them
+- When: 19:13 UTC (turn ~180)
+- Category: missing-feature
+- What happened: the browser threw "process is not defined" at hydration. `migrate` guards the reads it finds in pages (`typeof process === "undefined" ? undefined : ...`), but Umami reads the `env` names of `next.config.ts` (`basePath`, `cloudMode`, `currentVersion`, ...) at module level in 40 shared modules, which Next.js inlined. A module imported first by the root layout to define `process.env` ran too late: the bundle hoists the shared modules before it.
+- Cost: 3 turns, 5 minutes.
+- Workaround: the root layout renders a classic inline script that defines `window.process.env` with those values before the deferred client modules run (the app's own CSP allows inline scripts).
+- Suggested fix: a build option to define `process.env.<name>` in the client bundle, as Next.js's `env` and Bun's `define` do; the skill's guard rule does not cover module-level reads in shared modules.
+
+## F18: static files are not served without `staticFiles()`, and a symlinked `public/` is ignored
+- When: 19:12 UTC (turn ~175)
+- Category: doc
+- What happened: with `react()` alone, `/script.js`, `/favicon.ico` and `/openapi.json` answered 404; a `public` symlink to the Next.js app's folder was not staged either. The typescript-web template and the skill do not mention `staticFiles()`.
+- Cost: 2 turns, 3 minutes.
+- Workaround: `public/` moved to `apps/web` (the tracker and recorder builds now write there) and `staticFiles()` added to `main.ts`.
+- Suggested fix: name `staticFiles()` in the skill's step for `public/`, or enable it in `react()` when the project has a `public/` folder.

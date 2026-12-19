@@ -46,3 +46,49 @@ as is), **manual fix** (the tool did it, a hand edit was needed after), or
 ## M7: a module-level Prisma client → created on first use
 - Files: `lib/prisma.ts`.
 - Handled: **not covered** (F9). A three-line `Proxy`; the rest of the module is unchanged.
+
+## M8: pages (`page.tsx`, 66) → `page().render()` of `@putnami/web`
+- Files: 66 pages, most of them a client component that reads `params`.
+- Before: `export default async function ({ params }) { const { websiteId } = await params; return <WebsitePage websiteId={websiteId} />; }`
+- After: `export default page().render(function () { const { websiteId } = useParams<{ websiteId: string }>(); return <WebsitePage websiteId={websiteId} />; });`
+- Handled: **plan/migrate** for 60; **manual fix** for 6: the 5 async server pages that read Prisma (links, pixels, the test console) get a `loader.ts`, and the login pages read `DISABLE_LOGIN` and `CLOUD_MODE` through a loader (the page rendered on the client too, where those names are undefined).
+- Notes: `migrate` moved the co-located components to `src/lib/<segment path>/` and rewrote their imports, often as long relative paths.
+
+## M9: `metadata` / `generateMetadata` (63 files) → not ported
+- Handled: **not covered**. `migrate` lists them; the type import of `next` is removed and the `metadata` object kept as is, unused. The document title is "Umami" on every page (the root layout's `<Title>`), where Next.js rendered "<page> | Umami".
+
+## M10: the root layout → `layout().render()` with `layout.loader.ts`
+- Before: an async server component: `await connection(); const config = getConfig(); const flags = await getFlagValues();`, `<html>`, `<head>` links, `next/font/google` Inter, `<FlagValues>` of the Flags SDK.
+- After: `layout.loader.ts` returns the config, the default flag values and the client env; the layout renders `<Lang>`, `<Title>`, `<Meta>`, the client env script (M14) and the providers.
+- Handled: **not covered** (listed). Dropped: the Inter font (the `--font-inter` variable is unset; the UI falls back to the system sans-serif), the icon `<link>`s other than the default `/favicon.ico`, and the Flags SDK evaluation and toolbar script (`flags/next` needs Next.js request APIs; no flag is declared).
+
+## M11: route group and nested layouts (5) → `layout().render()` with `<Outlet />`
+- Files: `(main)/layout.tsx`, `(main)/admin/layout.tsx`, `(main)/settings/layout.tsx`, `(main)/websites/[websiteId]/layout.tsx` (async, reads Prisma), `share/[slug]/layout.tsx` (async, reads `params`).
+- Handled: **not covered** (listed; the codemod copies them unchanged). The website layout's read goes to `layout.loader.ts`. `(main)/layout.tsx` is folded into the root layout (F16).
+
+## M12: `error.tsx`, `not-found.tsx`, the root `page.tsx`
+- Handled: **plan/migrate** for `not-found.tsx` and `page.tsx`; **manual fix** for `error.tsx` (`error().render()`, `useRouteError()`, and `reset()` becomes a reload).
+
+## M13: `next/navigation` (21 files) and `next/link` (1) → `lib/next/navigation.ts` and `components/common/Link.tsx`
+- Before: `import { usePathname, useRouter, useSearchParams } from 'next/navigation';`
+- After: `import { ... } from '@/lib/next/navigation';` — `useRouter()` (`push`, `replace`, `back`, `refresh` → `useRevalidator()`), `usePathname()`, `useSearchParams()`, `useParams()`, `notFound()`, `redirect()` over `useNavigate()`, `useLocation()` and `useParams()` of `@putnami/web`. The app's `Link` wrapper maps `href` to `to`.
+- Handled: **manual fix**: `migrate` turned `next/link` into the router's `Link` but kept `href`; the navigation module and the import rewrite (one `sed`) are by hand.
+- Notes: Umami calls `history.pushState` nowhere itself, so the gap of `references/gaps.md` did not apply.
+
+## M14: client `process.env` reads of the `env` block (40 modules) → an inline script that defines them
+- Handled: **manual fix** (F17). `migrate` guarded 9 reads in pages; the shared modules read at load time.
+
+## M15: `next-intl` (14 files) → `use-intl`
+- Before: `import { NextIntlClientProvider, useTranslations } from 'next-intl';`
+- After: `import { IntlProvider, useTranslations } from 'use-intl';` — the framework-free library `next-intl` wraps, same version.
+- Handled: **not covered** (the plan does not name `next-intl`). `src/i18n/request.ts` (`next-intl/server`) is not used by the client provider and is dropped.
+
+## M16: the `/teams/:teamId/:path*` → `/:path*` page rewrite → re-exported pages under `(main)/teams/[teamId]`
+- Files: 51 pages, layouts and loaders, each one line: `export { default } from '@/app/(main)/websites/page';`
+- Handled: **not covered**. `http().rewrite()` would route the server request, but the client router matches the browser URL, so each team URL needs a route of its own.
+
+## M17: parallel and intercepting routes (`@modal`, `(.)sessions/[sessionId]`, `default.tsx`) → dropped
+- Handled: **not covered** (listed under "No counterpart"). The session modal the oracle pins opens from the `?session=` query parameter and still works; only the soft-navigation interception is gone.
+
+## M18: `public/` → `apps/web/public` with `staticFiles()`
+- Handled: **not covered** (F18). The rollup tracker and recorder builds and the scripts that write `openapi.json` and the intl files now write to `apps/web/public`.

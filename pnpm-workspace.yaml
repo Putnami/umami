@@ -62,3 +62,4 @@ catalog:
   '@putnami/runtime': 0.8.0-20261221123246-15900aa5a
   '@putnami/ui': 0.8.0-20261221123246-15900aa5a
   '@putnami/web': 0.8.0-20261221123246-15900aa5a
+  punycode: 2.3.1

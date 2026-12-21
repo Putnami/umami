@@ -145,3 +145,77 @@ happened.
 - Suggested fix: a smoke start of the compiled executable at the end of `--compile`, or a
   bundling mode that keeps ESM init order when a module is reached both statically and
   through `import()`.
+
+## F11: The page codemod is shallow; layouts are copied unchanged
+- When: 2026-12-21 13:33 UTC (turn ~85)
+- Category: tooling
+- What happened: `putnami next migrate` on the 66 pages and 6 layouts (a loop, 3.5 minutes)
+  wrapped each page in `page().render()` and turned `params` into `useParams()`, but left
+  `export const metadata` and `import type { Metadata } from 'next'` (63 files), `export const
+  dynamic`, `next/navigation` imports (21 files), `redirect()` and server reads (`process.env`,
+  Prisma) inside the render of async pages (5 pages), and copied the six layouts as they were
+  (`children`, `async`, `params`, `next/font`, `next/headers`). It listed each of them as left by
+  hand.
+- Cost: ~10 turns, ~20 minutes.
+- Workaround: a script for the mechanical parts (titles through a `withTitle()` wrapper, the
+  import rewrites), loaders for the five server pages, the six layouts by hand.
+- Suggested fix: `metadata.title` → `<Title>` composed with the layouts' title templates, and
+  `next/navigation` → a generated navigation module, are mechanical enough for the codemod.
+
+## F12: `putnami install` served a stale result and left the lockfile inconsistent
+- When: 2026-12-21 13:39 UTC (turn ~95)
+- Category: tooling
+- What happened: after `migrate` added ten packages to `apps/web/package.json`, `putnami install`
+  reported success without installing them (a cache hit); `putnami build` then failed with
+  `/home/user/umami/apps/web declares @umami/react-zen, ... which no node_modules from the
+  project up to the workspace root holds`. `putnami install --no-cache` wrote importer entries
+  without the peer suffix (`version: 0.255.0` instead of `0.255.0(@date-fns/tz@1.5.0)...`) into
+  `pnpm-lock.yaml`, so pnpm linked `apps/web/node_modules` to directories that do not exist.
+- Cost: 5 turns, ~8 minutes.
+- Workaround: `pnpm install --fix-lockfile`.
+- Suggested fix: key the install task on the members' manifests, and let pnpm resolve the
+  importer's peer suffixes.
+
+## F13: Bun resolves `punycode` to its `node:punycode` polyfill in the client bundle
+- When: 2026-12-21 13:41 UTC (turn ~99)
+- Category: missing-feature
+- What happened: `React build failed: Browser polyfill for module "node:punycode" doesn't have a
+  matching export named "toUnicode"`. `src/lib/format.ts` imports the npm package `punycode`,
+  which Next.js's bundler resolved to the package.
+- Cost: 1 turn.
+- Workaround: `import { toUnicode } from 'punycode/'` (the package's documented spelling for this
+  case), and `punycode` added to the project.
+- Suggested fix: prefer an installed package over a builtin polyfill for a bare specifier, as
+  webpack and Turbopack do, or name the workaround in the error.
+
+## F14: CSS `url()` with an absolute path fails the client build
+- When: 2026-12-21 13:40 UTC (turn ~97)
+- Category: convention
+- What happened: the `@font-face` rules that replace `next/font/google` pointed at
+  `/fonts/inter/*.woff2` under `public/`; the build failed with `Could not resolve:
+  "/fonts/inter/7c52e903be9475d0.woff2"`.
+- Cost: 1 turn.
+- Workaround: the fonts sit beside the stylesheet and are referenced relatively.
+- Suggested fix: leave absolute `url()`s to the static folder, as other CSS bundlers do.
+
+## F15: The zod init-order crash returns once pages load lazily
+- When: 2026-12-21 13:44 UTC (turn ~103)
+- Category: missing-feature
+- What happened: same `new ZodLazy` crash as F10 at the start of the executable, now through
+  `@umami/mcp` (a workspace package bundling the MCP SDK) once pages, which the router loads with
+  `import()`, also imported zod.
+- Cost: 2 turns.
+- Workaround: `src/routes/mcp/route.ts` imports `@umami/mcp` on the first MCP request.
+- Suggested fix: see F10.
+
+## F16: A rewrite does not reach the page router
+- When: 2026-12-21 13:49 UTC (turn ~110)
+- Category: missing-feature
+- What happened: `http().rewrite()` serves `/telemetry.js` from an API route, but
+  `/teams/:teamId/websites` → `/websites` answered 404: the React router (server and client)
+  matches the browser URL, not the rewritten one. Next.js rewrites keep the URL and render the
+  destination page; Umami uses this for every team-scoped page.
+- Cost: 3 turns, ~6 minutes.
+- Workaround: 55 generated one-line pages under `(main)/teams/[teamId]/` that re-export the page,
+  layout and loader of the same path.
+- Suggested fix: let `react()` take rewrites (or route aliases) that the client router knows too.

@@ -190,10 +190,8 @@ export function nextRewrites(): RequestRewrite[] {
     /^\/api\/websites\/[^/]+\/reports$/.test(path) ? `/compat${path}` : undefined,
   );
   rewrites.push((_req, path) => (path === '/telemetry.js' ? '/api/scripts/telemetry' : undefined));
-  rewrites.push((_req, path) => {
-    const match = /^\/teams\/[^/]+(\/.*)$/.exec(path);
-    return match ? match[1] : undefined;
-  });
+  // `/teams/:teamId/:path*` → `/:path*` is served by the pages under (main)/teams/[teamId]/,
+  // which re-export the pages: a rewrite does not reach the page router.
 
   return rewrites;
 }

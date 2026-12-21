@@ -1,7 +1,6 @@
 import { endpoint } from '@putnami/application';
 import { UmamiClient } from '@umami/api-client';
 import type { CreateUmamiMcpHttpHandlerOptions, McpLogger } from '@umami/mcp';
-import { createUmamiMcpHttpHandler } from '@umami/mcp';
 import debug from 'debug';
 import { uuid } from '@/lib/crypto';
 import { getBaseUrl } from '@/lib/get-base-url';
@@ -21,7 +20,14 @@ const logger: McpLogger = {
  * Request path: MCP client → bearer token → @umami/mcp → @umami/api-client → in-process API
  * route handlers → existing user/team authorization. MCP never touches storage directly.
  */
-const handler = createUmamiMcpHttpHandler({
+// Loaded on the first request: in the compiled executable, Bun's bundler initializes zod after the
+// MCP SDK uses it when both load at start (a current gap of the build).
+let handler: ReturnType<typeof import('@umami/mcp').createUmamiMcpHttpHandler>;
+
+async function getHandler() {
+  const { createUmamiMcpHttpHandler } = await import('@umami/mcp');
+
+  handler ??= createUmamiMcpHttpHandler({
   logger,
   onerror: error => log('handler error: %s', error?.message),
   createClient: (authInfo, ctx) => {
@@ -37,7 +43,10 @@ const handler = createUmamiMcpHttpHandler({
       fetch: createInProcessFetch(),
     }) as unknown as Awaited<ReturnType<CreateUmamiMcpHttpHandlerOptions['createClient']>>;
   },
-});
+  });
+
+  return handler;
+}
 
 async function handle(request: Request) {
   if (process.env.MCP_ENABLED !== '1') {
@@ -53,7 +62,7 @@ async function handle(request: Request) {
   const requestId = uuid();
   const authInfo = { ...auth.authInfo, extra: { ...auth.authInfo.extra, requestId } };
 
-  return handler.fetch(request, { authInfo });
+  return (await getHandler()).fetch(request, { authInfo });
 }
 
 export function handleOPTIONS() {

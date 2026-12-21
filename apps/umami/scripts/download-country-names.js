@@ -5,8 +5,8 @@ import https from 'node:https';
 import path from 'node:path';
 import chalk from 'chalk';
 
-const src = path.resolve(process.cwd(), 'public/intl/messages');
-const dest = path.resolve(process.cwd(), 'public/intl/country');
+const src = path.resolve(process.cwd(), '../web/public/intl/messages');
+const dest = path.resolve(process.cwd(), '../web/public/intl/country');
 const files = fs.readdirSync(src);
 
 const getUrl = locale =>

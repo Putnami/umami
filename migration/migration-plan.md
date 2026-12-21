@@ -329,10 +329,6 @@ A route handler or a page moves: it leaves the Next.js app, with the files besid
 | shared | `apps/umami/src/app/(main)/websites/WebsitesPage.tsx` |  | `apps/web/src/app/(main)/websites/WebsitesPage.tsx` | mapping.md | no |
 | shared | `apps/umami/src/app/(main)/websites/WebsiteSparkline.tsx` |  | `apps/web/src/app/(main)/websites/WebsiteSparkline.tsx` | mapping.md | no |
 | shared | `apps/umami/src/app/(main)/websites/WebsitesTable.tsx` |  | `apps/web/src/app/(main)/websites/WebsitesTable.tsx` | mapping.md | no |
-| shared | `apps/umami/src/app/api/auth/login/schema.ts` |  | `apps/web/src/api/auth/login/schema.ts` | mapping.md | no |
-| shared | `apps/umami/src/app/api/send/request-schema.ts` |  | `apps/web/src/api/send/request-schema.ts` | mapping.md | no |
-| shared | `apps/umami/src/app/api/websites/[websiteId]/analytics-schema.ts` |  | `apps/web/src/api/websites/[websiteId]/analytics-schema.ts` | mapping.md | no |
-| shared | `apps/umami/src/app/api/websites/request-schema.ts` |  | `apps/web/src/api/websites/request-schema.ts` | mapping.md | no |
 | shared | `apps/umami/src/app/login/LoginForm.tsx` |  | `apps/web/src/app/login/LoginForm.tsx` | mapping.md | no |
 | shared | `apps/umami/src/app/login/LoginPage.tsx` |  | `apps/web/src/app/login/LoginPage.tsx` | mapping.md | no |
 | shared | `apps/umami/src/app/login/two-factor/LoginTwoFactorPage.tsx` |  | `apps/web/src/app/login/two-factor/LoginTwoFactorPage.tsx` | mapping.md | no |
@@ -625,388 +621,177 @@ A route handler or a page moves: it leaves the Next.js app, with the files besid
 | shared | `apps/umami/src/components/svg/Target.tsx` |  | `apps/web/src/components/svg/Target.tsx` | mapping.md | no |
 | shared | `apps/umami/src/components/svg/Visitor.tsx` |  | `apps/web/src/components/svg/Visitor.tsx` | mapping.md | no |
 | shared | `apps/umami/src/components/svg/Website.tsx` |  | `apps/web/src/components/svg/Website.tsx` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/client.ts` |  | `apps/web/src/generated/prisma/client.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/commonInputTypes.ts` |  | `apps/web/src/generated/prisma/commonInputTypes.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/enums.ts` |  | `apps/web/src/generated/prisma/enums.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/internal/class.ts` |  | `apps/web/src/generated/prisma/internal/class.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/internal/prismaNamespace.ts` |  | `apps/web/src/generated/prisma/internal/prismaNamespace.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models.ts` |  | `apps/web/src/generated/prisma/models.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/Annotation.ts` |  | `apps/web/src/generated/prisma/models/Annotation.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/ApiKey.ts` |  | `apps/web/src/generated/prisma/models/ApiKey.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/AppSetting.ts` |  | `apps/web/src/generated/prisma/models/AppSetting.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/Board.ts` |  | `apps/web/src/generated/prisma/models/Board.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/ErrorEvent.ts` |  | `apps/web/src/generated/prisma/models/ErrorEvent.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/ErrorIssue.ts` |  | `apps/web/src/generated/prisma/models/ErrorIssue.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/ErrorRateLimit.ts` |  | `apps/web/src/generated/prisma/models/ErrorRateLimit.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/EventData.ts` |  | `apps/web/src/generated/prisma/models/EventData.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/HeatmapEvent.ts` |  | `apps/web/src/generated/prisma/models/HeatmapEvent.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/Link.ts` |  | `apps/web/src/generated/prisma/models/Link.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/Pixel.ts` |  | `apps/web/src/generated/prisma/models/Pixel.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/Report.ts` |  | `apps/web/src/generated/prisma/models/Report.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/Revenue.ts` |  | `apps/web/src/generated/prisma/models/Revenue.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/Segment.ts` |  | `apps/web/src/generated/prisma/models/Segment.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/Session.ts` |  | `apps/web/src/generated/prisma/models/Session.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/SessionData.ts` |  | `apps/web/src/generated/prisma/models/SessionData.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/SessionLink.ts` |  | `apps/web/src/generated/prisma/models/SessionLink.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/SessionReplay.ts` |  | `apps/web/src/generated/prisma/models/SessionReplay.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/SessionReplaySaved.ts` |  | `apps/web/src/generated/prisma/models/SessionReplaySaved.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/Share.ts` |  | `apps/web/src/generated/prisma/models/Share.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/Team.ts` |  | `apps/web/src/generated/prisma/models/Team.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/TeamUser.ts` |  | `apps/web/src/generated/prisma/models/TeamUser.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/TwoFactorAuth.ts` |  | `apps/web/src/generated/prisma/models/TwoFactorAuth.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/TwoFactorBackupCode.ts` |  | `apps/web/src/generated/prisma/models/TwoFactorBackupCode.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/TwoFactorOtpUsed.ts` |  | `apps/web/src/generated/prisma/models/TwoFactorOtpUsed.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/TwoFactorRateLimit.ts` |  | `apps/web/src/generated/prisma/models/TwoFactorRateLimit.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/User.ts` |  | `apps/web/src/generated/prisma/models/User.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/Website.ts` |  | `apps/web/src/generated/prisma/models/Website.ts` | mapping.md | no |
-| shared | `apps/umami/src/generated/prisma/models/WebsiteEvent.ts` |  | `apps/web/src/generated/prisma/models/WebsiteEvent.ts` | mapping.md | no |
+| shared | `apps/umami/src/generated/prisma/client.ts` |  | `apps/web/src/generated/prisma/client.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/commonInputTypes.ts` |  | `apps/web/src/generated/prisma/commonInputTypes.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/enums.ts` |  | `apps/web/src/generated/prisma/enums.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/internal/class.ts` |  | `apps/web/src/generated/prisma/internal/class.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/internal/prismaNamespace.ts` |  | `apps/web/src/generated/prisma/internal/prismaNamespace.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models.ts` |  | `apps/web/src/generated/prisma/models.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/Annotation.ts` |  | `apps/web/src/generated/prisma/models/Annotation.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/ApiKey.ts` |  | `apps/web/src/generated/prisma/models/ApiKey.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/AppSetting.ts` |  | `apps/web/src/generated/prisma/models/AppSetting.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/Board.ts` |  | `apps/web/src/generated/prisma/models/Board.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/ErrorEvent.ts` |  | `apps/web/src/generated/prisma/models/ErrorEvent.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/ErrorIssue.ts` |  | `apps/web/src/generated/prisma/models/ErrorIssue.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/ErrorRateLimit.ts` |  | `apps/web/src/generated/prisma/models/ErrorRateLimit.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/EventData.ts` |  | `apps/web/src/generated/prisma/models/EventData.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/HeatmapEvent.ts` |  | `apps/web/src/generated/prisma/models/HeatmapEvent.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/Link.ts` |  | `apps/web/src/generated/prisma/models/Link.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/Pixel.ts` |  | `apps/web/src/generated/prisma/models/Pixel.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/Report.ts` |  | `apps/web/src/generated/prisma/models/Report.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/Revenue.ts` |  | `apps/web/src/generated/prisma/models/Revenue.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/Segment.ts` |  | `apps/web/src/generated/prisma/models/Segment.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/Session.ts` |  | `apps/web/src/generated/prisma/models/Session.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/SessionData.ts` |  | `apps/web/src/generated/prisma/models/SessionData.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/SessionLink.ts` |  | `apps/web/src/generated/prisma/models/SessionLink.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/SessionReplay.ts` |  | `apps/web/src/generated/prisma/models/SessionReplay.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/SessionReplaySaved.ts` |  | `apps/web/src/generated/prisma/models/SessionReplaySaved.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/Share.ts` |  | `apps/web/src/generated/prisma/models/Share.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/Team.ts` |  | `apps/web/src/generated/prisma/models/Team.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/TeamUser.ts` |  | `apps/web/src/generated/prisma/models/TeamUser.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/TwoFactorAuth.ts` |  | `apps/web/src/generated/prisma/models/TwoFactorAuth.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/TwoFactorBackupCode.ts` |  | `apps/web/src/generated/prisma/models/TwoFactorBackupCode.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/TwoFactorOtpUsed.ts` |  | `apps/web/src/generated/prisma/models/TwoFactorOtpUsed.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/TwoFactorRateLimit.ts` |  | `apps/web/src/generated/prisma/models/TwoFactorRateLimit.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/User.ts` |  | `apps/web/src/generated/prisma/models/User.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/Website.ts` |  | `apps/web/src/generated/prisma/models/Website.ts` | mapping.md | yes |
+| shared | `apps/umami/src/generated/prisma/models/WebsiteEvent.ts` |  | `apps/web/src/generated/prisma/models/WebsiteEvent.ts` | mapping.md | yes |
 | shared | `apps/umami/src/index.ts` |  | `apps/web/src/index.ts` | mapping.md | no |
 | shared | `apps/umami/src/lib/analytics-query.ts` |  | `apps/web/src/lib/analytics-query.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/analytics-schema.ts` |  | `apps/web/src/lib/analytics-schema.ts` | mapping.md | no |
 | shared | `apps/umami/src/lib/annotations.ts` |  | `apps/web/src/lib/annotations.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/api-key.ts` |  | `apps/web/src/lib/api-key.ts` | mapping.md | no |
 | shared | `apps/umami/src/lib/api-url.ts` |  | `apps/web/src/lib/api-url.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/app-secret.ts` |  | `apps/web/src/lib/app-secret.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/auth.ts` |  | `apps/web/src/lib/auth.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/boardComponentCompatibility.ts` |  | `apps/web/src/lib/boardComponentCompatibility.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/boards.ts` |  | `apps/web/src/lib/boards.ts` | mapping.md | no |
+| shared | `apps/umami/src/lib/app-secret.ts` |  | `apps/web/src/lib/app-secret.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/boardComponentCompatibility.ts` |  | `apps/web/src/lib/boardComponentCompatibility.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/boards.ts` |  | `apps/web/src/lib/boards.ts` | mapping.md | yes |
 | shared | `apps/umami/src/lib/charts.ts` |  | `apps/web/src/lib/charts.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/clickhouse.ts` |  | `apps/web/src/lib/clickhouse.ts` | mapping.md | no |
+| shared | `apps/umami/src/lib/clickhouse.ts` |  | `apps/web/src/lib/clickhouse.ts` | mapping.md | yes |
 | shared | `apps/umami/src/lib/client.ts` |  | `apps/web/src/lib/client.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/collection-session.ts` |  | `apps/web/src/lib/collection-session.ts` | mapping.md | no |
 | shared | `apps/umami/src/lib/colors.ts` |  | `apps/web/src/lib/colors.ts` | mapping.md | no |
 | shared | `apps/umami/src/lib/config.ts` |  | `apps/web/src/lib/config.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/constants.ts` |  | `apps/web/src/lib/constants.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/cors.ts` |  | `apps/web/src/lib/cors.ts` | mapping.md | no |
+| shared | `apps/umami/src/lib/constants.ts` |  | `apps/web/src/lib/constants.ts` | mapping.md | yes |
 | shared | `apps/umami/src/lib/country-codes.ts` |  | `apps/web/src/lib/country-codes.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/crypto.ts` |  | `apps/web/src/lib/crypto.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/csp.ts` |  | `apps/web/src/lib/csp.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/data.ts` |  | `apps/web/src/lib/data.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/date.ts` |  | `apps/web/src/lib/date.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/db.ts` |  | `apps/web/src/lib/db.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/detect.ts` |  | `apps/web/src/lib/detect.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/entity.ts` |  | `apps/web/src/lib/entity.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/errors/access.ts` |  | `apps/web/src/lib/errors/access.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/errors/collect.ts` |  | `apps/web/src/lib/errors/collect.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/errors/metrics.ts` |  | `apps/web/src/lib/errors/metrics.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/errors/normalize.ts` |  | `apps/web/src/lib/errors/normalize.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/errors/schema.ts` |  | `apps/web/src/lib/errors/schema.ts` | mapping.md | no |
+| shared | `apps/umami/src/lib/crypto.ts` |  | `apps/web/src/lib/crypto.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/csp.ts` |  | `apps/web/src/lib/csp.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/data.ts` |  | `apps/web/src/lib/data.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/date.ts` |  | `apps/web/src/lib/date.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/db.ts` |  | `apps/web/src/lib/db.ts` | mapping.md | yes |
 | shared | `apps/umami/src/lib/fetch.ts` |  | `apps/web/src/lib/fetch.ts` | mapping.md | no |
 | shared | `apps/umami/src/lib/filters.ts` |  | `apps/web/src/lib/filters.ts` | mapping.md | no |
 | shared | `apps/umami/src/lib/flags.ts` |  | `apps/web/src/lib/flags.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/format.ts` |  | `apps/web/src/lib/format.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/generate.ts` |  | `apps/web/src/lib/generate.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/get-base-url.ts` |  | `apps/web/src/lib/get-base-url.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/ip.ts` |  | `apps/web/src/lib/ip.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/jwt.ts` |  | `apps/web/src/lib/jwt.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/kafka.ts` |  | `apps/web/src/lib/kafka.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/lang.ts` |  | `apps/web/src/lib/lang.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/load.ts` |  | `apps/web/src/lib/load.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/mcp/auth.ts` |  | `apps/web/src/lib/mcp/auth.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/mcp/dispatch.ts` |  | `apps/web/src/lib/mcp/dispatch.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/params.ts` |  | `apps/web/src/lib/params.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/password.ts` |  | `apps/web/src/lib/password.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/prisma.ts` |  | `apps/web/src/lib/prisma.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/recorder.ts` |  | `apps/web/src/lib/recorder.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/redis.ts` |  | `apps/web/src/lib/redis.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/replay.ts` |  | `apps/web/src/lib/replay.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/request.ts` |  | `apps/web/src/lib/request.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/response.ts` |  | `apps/web/src/lib/response.ts` | mapping.md | no |
+| shared | `apps/umami/src/lib/format.ts` |  | `apps/web/src/lib/format.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/generate.ts` |  | `apps/web/src/lib/generate.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/get-base-url.ts` |  | `apps/web/src/lib/get-base-url.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/kafka.ts` |  | `apps/web/src/lib/kafka.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/lang.ts` |  | `apps/web/src/lib/lang.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/params.ts` |  | `apps/web/src/lib/params.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/prisma.ts` |  | `apps/web/src/lib/prisma.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/recorder.ts` |  | `apps/web/src/lib/recorder.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/redis.ts` |  | `apps/web/src/lib/redis.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/replay.ts` |  | `apps/web/src/lib/replay.ts` | mapping.md | yes |
 | shared | `apps/umami/src/lib/return-url.ts` |  | `apps/web/src/lib/return-url.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/schema.ts` |  | `apps/web/src/lib/schema.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/search.ts` |  | `apps/web/src/lib/search.ts` | mapping.md | no |
+| shared | `apps/umami/src/lib/search.ts` |  | `apps/web/src/lib/search.ts` | mapping.md | yes |
 | shared | `apps/umami/src/lib/share.ts` |  | `apps/web/src/lib/share.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/sort.ts` |  | `apps/web/src/lib/sort.ts` | mapping.md | no |
+| shared | `apps/umami/src/lib/sort.ts` |  | `apps/web/src/lib/sort.ts` | mapping.md | yes |
 | shared | `apps/umami/src/lib/storage.ts` |  | `apps/web/src/lib/storage.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/subscription.ts` |  | `apps/web/src/lib/subscription.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/two-factor/backup-codes.ts` |  | `apps/web/src/lib/two-factor/backup-codes.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/two-factor/crypto.ts` |  | `apps/web/src/lib/two-factor/crypto.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/two-factor/policy.ts` |  | `apps/web/src/lib/two-factor/policy.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/two-factor/rate-limit.ts` |  | `apps/web/src/lib/two-factor/rate-limit.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/two-factor/replay-prevention.ts` |  | `apps/web/src/lib/two-factor/replay-prevention.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/two-factor/totp.ts` |  | `apps/web/src/lib/two-factor/totp.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/types.ts` |  | `apps/web/src/lib/types.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/url.ts` |  | `apps/web/src/lib/url.ts` | mapping.md | no |
-| shared | `apps/umami/src/lib/utils.ts` |  | `apps/web/src/lib/utils.ts` | mapping.md | no |
-| shared | `apps/umami/src/permissions/board.ts` |  | `apps/web/src/permissions/board.ts` | mapping.md | no |
-| shared | `apps/umami/src/permissions/entity.ts` |  | `apps/web/src/permissions/entity.ts` | mapping.md | no |
-| shared | `apps/umami/src/permissions/index.ts` |  | `apps/web/src/permissions/index.ts` | mapping.md | no |
-| shared | `apps/umami/src/permissions/link.ts` |  | `apps/web/src/permissions/link.ts` | mapping.md | no |
-| shared | `apps/umami/src/permissions/pixel.ts` |  | `apps/web/src/permissions/pixel.ts` | mapping.md | no |
-| shared | `apps/umami/src/permissions/report.ts` |  | `apps/web/src/permissions/report.ts` | mapping.md | no |
-| shared | `apps/umami/src/permissions/share.ts` |  | `apps/web/src/permissions/share.ts` | mapping.md | no |
-| shared | `apps/umami/src/permissions/team.ts` |  | `apps/web/src/permissions/team.ts` | mapping.md | no |
-| shared | `apps/umami/src/permissions/user.ts` |  | `apps/web/src/permissions/user.ts` | mapping.md | no |
-| shared | `apps/umami/src/permissions/website.ts` |  | `apps/web/src/permissions/website.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/annotation.ts` |  | `apps/web/src/queries/prisma/annotation.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/apiKey.ts` |  | `apps/web/src/queries/prisma/apiKey.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/board.ts` |  | `apps/web/src/queries/prisma/board.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/index.ts` |  | `apps/web/src/queries/prisma/index.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/link.ts` |  | `apps/web/src/queries/prisma/link.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/pixel.ts` |  | `apps/web/src/queries/prisma/pixel.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/report.ts` |  | `apps/web/src/queries/prisma/report.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/segment.ts` |  | `apps/web/src/queries/prisma/segment.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/session.ts` |  | `apps/web/src/queries/prisma/session.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/sessionReplay.ts` |  | `apps/web/src/queries/prisma/sessionReplay.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/share.ts` |  | `apps/web/src/queries/prisma/share.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/team.ts` |  | `apps/web/src/queries/prisma/team.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/teamUser.ts` |  | `apps/web/src/queries/prisma/teamUser.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/user.ts` |  | `apps/web/src/queries/prisma/user.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/prisma/website.ts` |  | `apps/web/src/queries/prisma/website.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/attribution/getAttribution.ts` |  | `apps/web/src/queries/sql/attribution/getAttribution.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/breakdown/getBreakdown.ts` |  | `apps/web/src/queries/sql/breakdown/getBreakdown.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/errors/query.ts` |  | `apps/web/src/queries/sql/errors/query.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/errors/store.ts` |  | `apps/web/src/queries/sql/errors/store.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventData.ts` |  | `apps/web/src/queries/sql/events/getEventData.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataArraySeries.ts` |  | `apps/web/src/queries/sql/events/getEventDataArraySeries.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataById.ts` |  | `apps/web/src/queries/sql/events/getEventDataById.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataDateSeries.ts` |  | `apps/web/src/queries/sql/events/getEventDataDateSeries.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataEvents.ts` |  | `apps/web/src/queries/sql/events/getEventDataEvents.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataFields.ts` |  | `apps/web/src/queries/sql/events/getEventDataFields.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataNumericSeries.ts` |  | `apps/web/src/queries/sql/events/getEventDataNumericSeries.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataNumericStats.ts` |  | `apps/web/src/queries/sql/events/getEventDataNumericStats.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataPivot.ts` |  | `apps/web/src/queries/sql/events/getEventDataPivot.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataProperties.ts` |  | `apps/web/src/queries/sql/events/getEventDataProperties.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataPropertySeries.ts` |  | `apps/web/src/queries/sql/events/getEventDataPropertySeries.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataStats.ts` |  | `apps/web/src/queries/sql/events/getEventDataStats.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataUsage.ts` |  | `apps/web/src/queries/sql/events/getEventDataUsage.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventDataValues.ts` |  | `apps/web/src/queries/sql/events/getEventDataValues.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventExpandedMetrics.ts` |  | `apps/web/src/queries/sql/events/getEventExpandedMetrics.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventMetrics.ts` |  | `apps/web/src/queries/sql/events/getEventMetrics.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventStats.ts` |  | `apps/web/src/queries/sql/events/getEventStats.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getEventUsage.ts` |  | `apps/web/src/queries/sql/events/getEventUsage.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getWebsiteEvents.ts` |  | `apps/web/src/queries/sql/events/getWebsiteEvents.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/getWebsiteEventStats.ts` |  | `apps/web/src/queries/sql/events/getWebsiteEventStats.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/saveEvent.ts` |  | `apps/web/src/queries/sql/events/saveEvent.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/saveEventData.ts` |  | `apps/web/src/queries/sql/events/saveEventData.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/events/saveRevenue.ts` |  | `apps/web/src/queries/sql/events/saveRevenue.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/funnels/getFunnel.ts` |  | `apps/web/src/queries/sql/funnels/getFunnel.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/getActiveVisitors.ts` |  | `apps/web/src/queries/sql/getActiveVisitors.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/getChannelExpandedMetrics.ts` |  | `apps/web/src/queries/sql/getChannelExpandedMetrics.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/getChannelMetrics.ts` |  | `apps/web/src/queries/sql/getChannelMetrics.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/getRealtimeActivity.ts` |  | `apps/web/src/queries/sql/getRealtimeActivity.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/getRealtimeData.ts` |  | `apps/web/src/queries/sql/getRealtimeData.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/getValues.ts` |  | `apps/web/src/queries/sql/getValues.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/getWebsiteDateRange.ts` |  | `apps/web/src/queries/sql/getWebsiteDateRange.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/getWebsiteListCharts.ts` |  | `apps/web/src/queries/sql/getWebsiteListCharts.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/getWebsiteStats.ts` |  | `apps/web/src/queries/sql/getWebsiteStats.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/getWeeklyTraffic.ts` |  | `apps/web/src/queries/sql/getWeeklyTraffic.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/goals/getGoal.ts` |  | `apps/web/src/queries/sql/goals/getGoal.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/heatmap/extractHeatmapEvents.ts` |  | `apps/web/src/queries/sql/heatmap/extractHeatmapEvents.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/heatmap/getHeatmap.ts` |  | `apps/web/src/queries/sql/heatmap/getHeatmap.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/heatmap/saveHeatmapEvents.ts` |  | `apps/web/src/queries/sql/heatmap/saveHeatmapEvents.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/index.ts` |  | `apps/web/src/queries/sql/index.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/journeys/getJourney.ts` |  | `apps/web/src/queries/sql/journeys/getJourney.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/pageviews/getPageviewExpandedMetrics.ts` |  | `apps/web/src/queries/sql/pageviews/getPageviewExpandedMetrics.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/pageviews/getPageviewMetrics.ts` |  | `apps/web/src/queries/sql/pageviews/getPageviewMetrics.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/pageviews/getPageviewStats.ts` |  | `apps/web/src/queries/sql/pageviews/getPageviewStats.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/performance/getPerformance.ts` |  | `apps/web/src/queries/sql/performance/getPerformance.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/performance/getPerformanceChart.ts` |  | `apps/web/src/queries/sql/performance/getPerformanceChart.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/performance/getPerformanceMetrics.ts` |  | `apps/web/src/queries/sql/performance/getPerformanceMetrics.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/performance/getPerformanceStats.ts` |  | `apps/web/src/queries/sql/performance/getPerformanceStats.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/replays/getReplayChunks.ts` |  | `apps/web/src/queries/sql/replays/getReplayChunks.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/replays/getReplayDistinctIds.ts` |  | `apps/web/src/queries/sql/replays/getReplayDistinctIds.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/replays/getSessionReplays.ts` |  | `apps/web/src/queries/sql/replays/getSessionReplays.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/replays/saveRecording.ts` |  | `apps/web/src/queries/sql/replays/saveRecording.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/retention/getRetention.ts` |  | `apps/web/src/queries/sql/retention/getRetention.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/revenue/getRevenueChart.ts` |  | `apps/web/src/queries/sql/revenue/getRevenueChart.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/revenue/getRevenueMetrics.ts` |  | `apps/web/src/queries/sql/revenue/getRevenueMetrics.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/revenue/getRevenueSessions.ts` |  | `apps/web/src/queries/sql/revenue/getRevenueSessions.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/revenue/getRevenueStats.ts` |  | `apps/web/src/queries/sql/revenue/getRevenueStats.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/revenue/importedRevenue.ts` |  | `apps/web/src/queries/sql/revenue/importedRevenue.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/createSession.ts` |  | `apps/web/src/queries/sql/sessions/createSession.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getLinkedDistinctIds.ts` |  | `apps/web/src/queries/sql/sessions/getLinkedDistinctIds.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getLinkedSessionIds.ts` |  | `apps/web/src/queries/sql/sessions/getLinkedSessionIds.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionActivity.ts` |  | `apps/web/src/queries/sql/sessions/getSessionActivity.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionData.ts` |  | `apps/web/src/queries/sql/sessions/getSessionData.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionDataActivityStats.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataActivityStats.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionDataArraySeries.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataArraySeries.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionDataDateSeries.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataDateSeries.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionDataNumericSeries.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataNumericSeries.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionDataNumericStats.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataNumericStats.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionDataPivot.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataPivot.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionDataProperties.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataProperties.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionDataPropertySeries.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataPropertySeries.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionDataValues.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataValues.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionExpandedMetrics.ts` |  | `apps/web/src/queries/sql/sessions/getSessionExpandedMetrics.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionMetrics.ts` |  | `apps/web/src/queries/sql/sessions/getSessionMetrics.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getSessionStats.ts` |  | `apps/web/src/queries/sql/sessions/getSessionStats.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getWebsiteSession.ts` |  | `apps/web/src/queries/sql/sessions/getWebsiteSession.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getWebsiteSessions.ts` |  | `apps/web/src/queries/sql/sessions/getWebsiteSessions.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/getWebsiteSessionStats.ts` |  | `apps/web/src/queries/sql/sessions/getWebsiteSessionStats.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/saveSessionData.ts` |  | `apps/web/src/queries/sql/sessions/saveSessionData.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/saveSessionLink.ts` |  | `apps/web/src/queries/sql/sessions/saveSessionLink.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/tryClaimAnonymousSession.ts` |  | `apps/web/src/queries/sql/sessions/tryClaimAnonymousSession.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/sessions/updateSession.ts` |  | `apps/web/src/queries/sql/sessions/updateSession.ts` | mapping.md | no |
-| shared | `apps/umami/src/queries/sql/utm/getUTM.ts` |  | `apps/web/src/queries/sql/utm/getUTM.ts` | mapping.md | no |
+| shared | `apps/umami/src/lib/subscription.ts` |  | `apps/web/src/lib/subscription.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/types.ts` |  | `apps/web/src/lib/types.ts` | mapping.md | yes |
+| shared | `apps/umami/src/lib/url.ts` |  | `apps/web/src/lib/url.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/annotation.ts` |  | `apps/web/src/queries/prisma/annotation.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/apiKey.ts` |  | `apps/web/src/queries/prisma/apiKey.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/board.ts` |  | `apps/web/src/queries/prisma/board.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/index.ts` |  | `apps/web/src/queries/prisma/index.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/link.ts` |  | `apps/web/src/queries/prisma/link.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/pixel.ts` |  | `apps/web/src/queries/prisma/pixel.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/report.ts` |  | `apps/web/src/queries/prisma/report.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/segment.ts` |  | `apps/web/src/queries/prisma/segment.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/session.ts` |  | `apps/web/src/queries/prisma/session.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/sessionReplay.ts` |  | `apps/web/src/queries/prisma/sessionReplay.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/share.ts` |  | `apps/web/src/queries/prisma/share.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/team.ts` |  | `apps/web/src/queries/prisma/team.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/teamUser.ts` |  | `apps/web/src/queries/prisma/teamUser.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/user.ts` |  | `apps/web/src/queries/prisma/user.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/prisma/website.ts` |  | `apps/web/src/queries/prisma/website.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/attribution/getAttribution.ts` |  | `apps/web/src/queries/sql/attribution/getAttribution.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/breakdown/getBreakdown.ts` |  | `apps/web/src/queries/sql/breakdown/getBreakdown.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataArraySeries.ts` |  | `apps/web/src/queries/sql/events/getEventDataArraySeries.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataById.ts` |  | `apps/web/src/queries/sql/events/getEventDataById.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataDateSeries.ts` |  | `apps/web/src/queries/sql/events/getEventDataDateSeries.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataEvents.ts` |  | `apps/web/src/queries/sql/events/getEventDataEvents.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataFields.ts` |  | `apps/web/src/queries/sql/events/getEventDataFields.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataNumericSeries.ts` |  | `apps/web/src/queries/sql/events/getEventDataNumericSeries.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataNumericStats.ts` |  | `apps/web/src/queries/sql/events/getEventDataNumericStats.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataPivot.ts` |  | `apps/web/src/queries/sql/events/getEventDataPivot.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataProperties.ts` |  | `apps/web/src/queries/sql/events/getEventDataProperties.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataPropertySeries.ts` |  | `apps/web/src/queries/sql/events/getEventDataPropertySeries.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataStats.ts` |  | `apps/web/src/queries/sql/events/getEventDataStats.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataUsage.ts` |  | `apps/web/src/queries/sql/events/getEventDataUsage.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventDataValues.ts` |  | `apps/web/src/queries/sql/events/getEventDataValues.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventExpandedMetrics.ts` |  | `apps/web/src/queries/sql/events/getEventExpandedMetrics.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventMetrics.ts` |  | `apps/web/src/queries/sql/events/getEventMetrics.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventStats.ts` |  | `apps/web/src/queries/sql/events/getEventStats.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getEventUsage.ts` |  | `apps/web/src/queries/sql/events/getEventUsage.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/getWebsiteEvents.ts` |  | `apps/web/src/queries/sql/events/getWebsiteEvents.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/saveEvent.ts` |  | `apps/web/src/queries/sql/events/saveEvent.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/saveEventData.ts` |  | `apps/web/src/queries/sql/events/saveEventData.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/events/saveRevenue.ts` |  | `apps/web/src/queries/sql/events/saveRevenue.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/funnels/getFunnel.ts` |  | `apps/web/src/queries/sql/funnels/getFunnel.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/getActiveVisitors.ts` |  | `apps/web/src/queries/sql/getActiveVisitors.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/getChannelExpandedMetrics.ts` |  | `apps/web/src/queries/sql/getChannelExpandedMetrics.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/getChannelMetrics.ts` |  | `apps/web/src/queries/sql/getChannelMetrics.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/getRealtimeActivity.ts` |  | `apps/web/src/queries/sql/getRealtimeActivity.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/getRealtimeData.ts` |  | `apps/web/src/queries/sql/getRealtimeData.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/getValues.ts` |  | `apps/web/src/queries/sql/getValues.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/getWebsiteDateRange.ts` |  | `apps/web/src/queries/sql/getWebsiteDateRange.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/getWebsiteListCharts.ts` |  | `apps/web/src/queries/sql/getWebsiteListCharts.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/getWebsiteStats.ts` |  | `apps/web/src/queries/sql/getWebsiteStats.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/getWeeklyTraffic.ts` |  | `apps/web/src/queries/sql/getWeeklyTraffic.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/goals/getGoal.ts` |  | `apps/web/src/queries/sql/goals/getGoal.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/heatmap/extractHeatmapEvents.ts` |  | `apps/web/src/queries/sql/heatmap/extractHeatmapEvents.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/heatmap/getHeatmap.ts` |  | `apps/web/src/queries/sql/heatmap/getHeatmap.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/heatmap/saveHeatmapEvents.ts` |  | `apps/web/src/queries/sql/heatmap/saveHeatmapEvents.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/index.ts` |  | `apps/web/src/queries/sql/index.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/journeys/getJourney.ts` |  | `apps/web/src/queries/sql/journeys/getJourney.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/pageviews/getPageviewExpandedMetrics.ts` |  | `apps/web/src/queries/sql/pageviews/getPageviewExpandedMetrics.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/pageviews/getPageviewMetrics.ts` |  | `apps/web/src/queries/sql/pageviews/getPageviewMetrics.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/pageviews/getPageviewStats.ts` |  | `apps/web/src/queries/sql/pageviews/getPageviewStats.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/performance/getPerformance.ts` |  | `apps/web/src/queries/sql/performance/getPerformance.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/performance/getPerformanceChart.ts` |  | `apps/web/src/queries/sql/performance/getPerformanceChart.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/performance/getPerformanceMetrics.ts` |  | `apps/web/src/queries/sql/performance/getPerformanceMetrics.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/performance/getPerformanceStats.ts` |  | `apps/web/src/queries/sql/performance/getPerformanceStats.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/replays/getReplayChunks.ts` |  | `apps/web/src/queries/sql/replays/getReplayChunks.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/replays/getReplayDistinctIds.ts` |  | `apps/web/src/queries/sql/replays/getReplayDistinctIds.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/replays/getSessionReplays.ts` |  | `apps/web/src/queries/sql/replays/getSessionReplays.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/replays/saveRecording.ts` |  | `apps/web/src/queries/sql/replays/saveRecording.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/retention/getRetention.ts` |  | `apps/web/src/queries/sql/retention/getRetention.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/createSession.ts` |  | `apps/web/src/queries/sql/sessions/createSession.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getLinkedDistinctIds.ts` |  | `apps/web/src/queries/sql/sessions/getLinkedDistinctIds.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getLinkedSessionIds.ts` |  | `apps/web/src/queries/sql/sessions/getLinkedSessionIds.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionActivity.ts` |  | `apps/web/src/queries/sql/sessions/getSessionActivity.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionData.ts` |  | `apps/web/src/queries/sql/sessions/getSessionData.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionDataActivityStats.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataActivityStats.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionDataArraySeries.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataArraySeries.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionDataDateSeries.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataDateSeries.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionDataNumericSeries.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataNumericSeries.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionDataNumericStats.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataNumericStats.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionDataPivot.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataPivot.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionDataProperties.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataProperties.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionDataPropertySeries.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataPropertySeries.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionDataValues.ts` |  | `apps/web/src/queries/sql/sessions/getSessionDataValues.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionExpandedMetrics.ts` |  | `apps/web/src/queries/sql/sessions/getSessionExpandedMetrics.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionMetrics.ts` |  | `apps/web/src/queries/sql/sessions/getSessionMetrics.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getSessionStats.ts` |  | `apps/web/src/queries/sql/sessions/getSessionStats.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getWebsiteSession.ts` |  | `apps/web/src/queries/sql/sessions/getWebsiteSession.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getWebsiteSessions.ts` |  | `apps/web/src/queries/sql/sessions/getWebsiteSessions.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/getWebsiteSessionStats.ts` |  | `apps/web/src/queries/sql/sessions/getWebsiteSessionStats.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/saveSessionData.ts` |  | `apps/web/src/queries/sql/sessions/saveSessionData.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/saveSessionLink.ts` |  | `apps/web/src/queries/sql/sessions/saveSessionLink.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/tryClaimAnonymousSession.ts` |  | `apps/web/src/queries/sql/sessions/tryClaimAnonymousSession.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/sessions/updateSession.ts` |  | `apps/web/src/queries/sql/sessions/updateSession.ts` | mapping.md | yes |
+| shared | `apps/umami/src/queries/sql/utm/getUTM.ts` |  | `apps/web/src/queries/sql/utm/getUTM.ts` | mapping.md | yes |
 | shared | `apps/umami/src/store/app.ts` |  | `apps/web/src/store/app.ts` | mapping.md | no |
 | shared | `apps/umami/src/store/replays.ts` |  | `apps/web/src/store/replays.ts` | mapping.md | no |
 | shared | `apps/umami/src/store/version.ts` |  | `apps/web/src/store/version.ts` | mapping.md | no |
-| shared | `apps/umami/src/tracker/error-utils.ts` |  | `apps/web/src/tracker/error-utils.ts` | mapping.md | no |
 | route | `apps/umami/src/app/.well-known/vercel/flags/route.ts` | /.well-known/vercel/flags (GET) | `apps/web/src/routes/.well-known/vercel/flags/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(collect)/p/[slug]/route.ts` | /p/:slug (GET) | `apps/web/src/routes/p/[slug]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(collect)/q/[slug]/route.ts` | /q/:slug (GET) | `apps/web/src/routes/q/[slug]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/reports/[reportId]/route.ts` | /compat/api/reports/:reportId (GET, POST, DELETE) | `apps/web/src/routes/compat/api/reports/[reportId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/reports/attribution/route.ts` | /compat/api/reports/attribution (POST) | `apps/web/src/routes/compat/api/reports/attribution/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/reports/breakdown/route.ts` | /compat/api/reports/breakdown (POST) | `apps/web/src/routes/compat/api/reports/breakdown/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/reports/funnel/route.ts` | /compat/api/reports/funnel (POST) | `apps/web/src/routes/compat/api/reports/funnel/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/reports/goal/route.ts` | /compat/api/reports/goal (POST) | `apps/web/src/routes/compat/api/reports/goal/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/reports/heatmap/route.ts` | /compat/api/reports/heatmap (POST) | `apps/web/src/routes/compat/api/reports/heatmap/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/reports/journey/route.ts` | /compat/api/reports/journey (POST) | `apps/web/src/routes/compat/api/reports/journey/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/reports/performance/route.ts` | /compat/api/reports/performance (POST) | `apps/web/src/routes/compat/api/reports/performance/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/reports/retention/route.ts` | /compat/api/reports/retention (POST) | `apps/web/src/routes/compat/api/reports/retention/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/reports/revenue/route.ts` | /compat/api/reports/revenue (POST) | `apps/web/src/routes/compat/api/reports/revenue/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/reports/route.ts` | /compat/api/reports (GET, POST) | `apps/web/src/routes/compat/api/reports/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/reports/utm/route.ts` | /compat/api/reports/utm (POST) | `apps/web/src/routes/compat/api/reports/utm/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/(compat)/compat/api/websites/[websiteId]/reports/route.ts` | /compat/api/websites/:websiteId/reports (GET) | `apps/web/src/routes/compat/api/websites/[websiteId]/reports/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/2fa/disable/route.ts` | /api/2fa/disable (POST) | `apps/web/src/api/2fa/disable/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/2fa/setup/cancel/route.ts` | /api/2fa/setup/cancel (POST) | `apps/web/src/api/2fa/setup/cancel/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/2fa/setup/confirm/route.ts` | /api/2fa/setup/confirm (POST) | `apps/web/src/api/2fa/setup/confirm/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/2fa/setup/initiate/route.ts` | /api/2fa/setup/initiate (POST) | `apps/web/src/api/2fa/setup/initiate/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/2fa/status/route.ts` | /api/2fa/status (GET) | `apps/web/src/api/2fa/status/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/2fa/verify/route.ts` | /api/2fa/verify (POST) | `apps/web/src/api/2fa/verify/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/admin/2fa/global/route.ts` | /api/admin/2fa/global (POST) | `apps/web/src/api/admin/2fa/global/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/admin/teams/[teamId]/2fa/route.ts` | /api/admin/teams/:teamId/2fa (POST) | `apps/web/src/api/admin/teams/[teamId]/2fa/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/admin/teams/route.ts` | /api/admin/teams (GET) | `apps/web/src/api/admin/teams/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/admin/users/[userId]/2fa/route.ts` | /api/admin/users/:userId/2fa (GET, POST, DELETE) | `apps/web/src/api/admin/users/[userId]/2fa/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/admin/users/route.ts` | /api/admin/users (GET) | `apps/web/src/api/admin/users/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/admin/websites/route.ts` | /api/admin/websites (GET) | `apps/web/src/api/admin/websites/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/auth/login/route.ts` | /api/auth/login (POST) | `apps/web/src/api/auth/login/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/auth/logout/route.ts` | /api/auth/logout (POST) | `apps/web/src/api/auth/logout/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/auth/sso/route.ts` | /api/auth/sso (POST) | `apps/web/src/api/auth/sso/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/auth/subscription/route.ts` | /api/auth/subscription (GET) | `apps/web/src/api/auth/subscription/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/auth/verify/route.ts` | /api/auth/verify (POST) | `apps/web/src/api/auth/verify/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/batch/route.ts` | /api/batch (POST) | `apps/web/src/api/batch/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/boards/[boardId]/clone/route.ts` | /api/boards/:boardId/clone (POST) | `apps/web/src/api/boards/[boardId]/clone/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/boards/[boardId]/route.ts` | /api/boards/:boardId (GET, POST, DELETE) | `apps/web/src/api/boards/[boardId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/boards/[boardId]/shares/route.ts` | /api/boards/:boardId/shares (GET, POST) | `apps/web/src/api/boards/[boardId]/shares/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/boards/route.ts` | /api/boards (GET, POST) | `apps/web/src/api/boards/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/dashboard/route.ts` | /api/dashboard (GET, POST) | `apps/web/src/api/dashboard/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/heartbeat/route.ts` | /api/heartbeat (GET) | `apps/web/src/api/heartbeat/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/links/[linkId]/route.ts` | /api/links/:linkId (GET, POST, DELETE) | `apps/web/src/api/links/[linkId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/links/[linkId]/shares/route.ts` | /api/links/:linkId/shares (GET, POST) | `apps/web/src/api/links/[linkId]/shares/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/links/charts/route.ts` | /api/links/charts (GET) | `apps/web/src/api/links/charts/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/links/route.ts` | /api/links (GET, POST) | `apps/web/src/api/links/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/me/api-keys/[keyId]/route.ts` | /api/me/api-keys/:keyId (DELETE) | `apps/web/src/api/me/api-keys/[keyId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/me/api-keys/route.ts` | /api/me/api-keys (GET, POST) | `apps/web/src/api/me/api-keys/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/me/password/route.ts` | /api/me/password (POST) | `apps/web/src/api/me/password/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/me/route.ts` | /api/me (GET) | `apps/web/src/api/me/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/me/teams/route.ts` | /api/me/teams (GET) | `apps/web/src/api/me/teams/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/me/websites/route.ts` | /api/me/websites (GET) | `apps/web/src/api/me/websites/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/pixels/[pixelId]/route.ts` | /api/pixels/:pixelId (GET, POST, DELETE) | `apps/web/src/api/pixels/[pixelId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/pixels/[pixelId]/shares/route.ts` | /api/pixels/:pixelId/shares (GET, POST) | `apps/web/src/api/pixels/[pixelId]/shares/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/pixels/charts/route.ts` | /api/pixels/charts (GET) | `apps/web/src/api/pixels/charts/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/pixels/route.ts` | /api/pixels (GET, POST) | `apps/web/src/api/pixels/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/realtime/[websiteId]/route.ts` | /api/realtime/:websiteId (GET) | `apps/web/src/api/realtime/[websiteId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/record/route.ts` | /api/record (OPTIONS, POST) | `apps/web/src/api/record/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/scripts/telemetry/route.ts` | /api/scripts/telemetry (GET) | `apps/web/src/api/scripts/telemetry/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/send/route.ts` | /api/send (POST) | `apps/web/src/api/send/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/share/[slug]/route.ts` | /api/share/:slug (GET) | `apps/web/src/api/share/[slug]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/share/id/[shareId]/route.ts` | /api/share/id/:shareId (GET, POST, DELETE) | `apps/web/src/api/share/id/[shareId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/share/route.ts` | /api/share (POST) | `apps/web/src/api/share/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/teams/[teamId]/boards/route.ts` | /api/teams/:teamId/boards (GET) | `apps/web/src/api/teams/[teamId]/boards/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/teams/[teamId]/links/route.ts` | /api/teams/:teamId/links (GET) | `apps/web/src/api/teams/[teamId]/links/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/teams/[teamId]/pixels/route.ts` | /api/teams/:teamId/pixels (GET) | `apps/web/src/api/teams/[teamId]/pixels/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/teams/[teamId]/route.ts` | /api/teams/:teamId (GET, POST, DELETE) | `apps/web/src/api/teams/[teamId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/teams/[teamId]/users/[userId]/route.ts` | /api/teams/:teamId/users/:userId (GET, POST, DELETE) | `apps/web/src/api/teams/[teamId]/users/[userId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/teams/[teamId]/users/route.ts` | /api/teams/:teamId/users (GET, POST) | `apps/web/src/api/teams/[teamId]/users/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/teams/[teamId]/websites/route.ts` | /api/teams/:teamId/websites (GET) | `apps/web/src/api/teams/[teamId]/websites/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/teams/join/route.ts` | /api/teams/join (POST) | `apps/web/src/api/teams/join/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/teams/route.ts` | /api/teams (GET, POST) | `apps/web/src/api/teams/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/users/[userId]/route.ts` | /api/users/:userId (GET, POST, DELETE) | `apps/web/src/api/users/[userId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/users/[userId]/teams/route.ts` | /api/users/:userId/teams (GET) | `apps/web/src/api/users/[userId]/teams/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/users/[userId]/websites/route.ts` | /api/users/:userId/websites (GET) | `apps/web/src/api/users/[userId]/websites/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/users/route.ts` | /api/users (POST) | `apps/web/src/api/users/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/active/route.ts` | /api/websites/:websiteId/active (GET) | `apps/web/src/api/websites/[websiteId]/active/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/annotations/[annotationId]/route.ts` | /api/websites/:websiteId/annotations/:annotationId (GET, POST, DELETE) | `apps/web/src/api/websites/[websiteId]/annotations/[annotationId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/annotations/route.ts` | /api/websites/:websiteId/annotations (GET, POST) | `apps/web/src/api/websites/[websiteId]/annotations/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/attribution/route.ts` | /api/websites/:websiteId/attribution (GET) | `apps/web/src/api/websites/[websiteId]/attribution/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/breakdown/route.ts` | /api/websites/:websiteId/breakdown (GET) | `apps/web/src/api/websites/[websiteId]/breakdown/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/daterange/route.ts` | /api/websites/:websiteId/daterange (GET) | `apps/web/src/api/websites/[websiteId]/daterange/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/errors/[issueId]/events/[eventId]/route.ts` | /api/websites/:websiteId/errors/:issueId/events/:eventId (GET) | `apps/web/src/api/websites/[websiteId]/errors/[issueId]/events/[eventId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/errors/[issueId]/events/route.ts` | /api/websites/:websiteId/errors/:issueId/events (GET) | `apps/web/src/api/websites/[websiteId]/errors/[issueId]/events/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/errors/[issueId]/route.ts` | /api/websites/:websiteId/errors/:issueId (GET, PATCH) | `apps/web/src/api/websites/[websiteId]/errors/[issueId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/errors/[issueId]/values/route.ts` | /api/websites/:websiteId/errors/:issueId/values (GET) | `apps/web/src/api/websites/[websiteId]/errors/[issueId]/values/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/errors/route.ts` | /api/websites/:websiteId/errors (GET) | `apps/web/src/api/websites/[websiteId]/errors/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/errors/stats/route.ts` | /api/websites/:websiteId/errors/stats (GET) | `apps/web/src/api/websites/[websiteId]/errors/stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/errors/values/route.ts` | /api/websites/:websiteId/errors/values (GET) | `apps/web/src/api/websites/[websiteId]/errors/values/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data-pivot/array-series/route.ts` | /api/websites/:websiteId/event-data-pivot/array-series (GET) | `apps/web/src/api/websites/[websiteId]/event-data-pivot/array-series/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data-pivot/date-series/route.ts` | /api/websites/:websiteId/event-data-pivot/date-series (GET) | `apps/web/src/api/websites/[websiteId]/event-data-pivot/date-series/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data-pivot/numeric-series/route.ts` | /api/websites/:websiteId/event-data-pivot/numeric-series (GET) | `apps/web/src/api/websites/[websiteId]/event-data-pivot/numeric-series/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data-pivot/numeric-stats/route.ts` | /api/websites/:websiteId/event-data-pivot/numeric-stats (GET) | `apps/web/src/api/websites/[websiteId]/event-data-pivot/numeric-stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data-pivot/property-series/route.ts` | /api/websites/:websiteId/event-data-pivot/property-series (GET) | `apps/web/src/api/websites/[websiteId]/event-data-pivot/property-series/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data-pivot/route.ts` | /api/websites/:websiteId/event-data-pivot (GET) | `apps/web/src/api/websites/[websiteId]/event-data-pivot/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data/[eventId]/route.ts` | /api/websites/:websiteId/event-data/:eventId (GET) | `apps/web/src/api/websites/[websiteId]/event-data/[eventId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data/events/route.ts` | /api/websites/:websiteId/event-data/events (GET) | `apps/web/src/api/websites/[websiteId]/event-data/events/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data/fields/route.ts` | /api/websites/:websiteId/event-data/fields (GET) | `apps/web/src/api/websites/[websiteId]/event-data/fields/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data/properties/route.ts` | /api/websites/:websiteId/event-data/properties (GET) | `apps/web/src/api/websites/[websiteId]/event-data/properties/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data/route.ts` | /api/websites/:websiteId/event-data (GET) | `apps/web/src/api/websites/[websiteId]/event-data/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data/stats/route.ts` | /api/websites/:websiteId/event-data/stats (GET) | `apps/web/src/api/websites/[websiteId]/event-data/stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/event-data/values/route.ts` | /api/websites/:websiteId/event-data/values (GET) | `apps/web/src/api/websites/[websiteId]/event-data/values/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/events/route.ts` | /api/websites/:websiteId/events (GET) | `apps/web/src/api/websites/[websiteId]/events/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/events/series/route.ts` | /api/websites/:websiteId/events/series (GET) | `apps/web/src/api/websites/[websiteId]/events/series/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/events/stats/route.ts` | /api/websites/:websiteId/events/stats (GET) | `apps/web/src/api/websites/[websiteId]/events/stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/export/route.ts` | /api/websites/:websiteId/export (GET) | `apps/web/src/api/websites/[websiteId]/export/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/funnels/[funnelId]/breakdown/route.ts` | /api/websites/:websiteId/funnels/:funnelId/breakdown (GET) | `apps/web/src/api/websites/[websiteId]/funnels/[funnelId]/breakdown/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/funnels/[funnelId]/chart/route.ts` | /api/websites/:websiteId/funnels/:funnelId/chart (GET) | `apps/web/src/api/websites/[websiteId]/funnels/[funnelId]/chart/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/funnels/[funnelId]/route.ts` | /api/websites/:websiteId/funnels/:funnelId (GET, POST, DELETE) | `apps/web/src/api/websites/[websiteId]/funnels/[funnelId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/funnels/[funnelId]/stats/route.ts` | /api/websites/:websiteId/funnels/:funnelId/stats (GET) | `apps/web/src/api/websites/[websiteId]/funnels/[funnelId]/stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/funnels/[funnelId]/times/route.ts` | /api/websites/:websiteId/funnels/:funnelId/times (GET) | `apps/web/src/api/websites/[websiteId]/funnels/[funnelId]/times/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/funnels/route.ts` | /api/websites/:websiteId/funnels (GET, POST) | `apps/web/src/api/websites/[websiteId]/funnels/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/funnels/stats/route.ts` | /api/websites/:websiteId/funnels/stats (GET) | `apps/web/src/api/websites/[websiteId]/funnels/stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/goals/[goalId]/breakdown/route.ts` | /api/websites/:websiteId/goals/:goalId/breakdown (GET) | `apps/web/src/api/websites/[websiteId]/goals/[goalId]/breakdown/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/goals/[goalId]/chart/route.ts` | /api/websites/:websiteId/goals/:goalId/chart (GET) | `apps/web/src/api/websites/[websiteId]/goals/[goalId]/chart/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/goals/[goalId]/route.ts` | /api/websites/:websiteId/goals/:goalId (GET, POST, DELETE) | `apps/web/src/api/websites/[websiteId]/goals/[goalId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/goals/[goalId]/stats/route.ts` | /api/websites/:websiteId/goals/:goalId/stats (GET) | `apps/web/src/api/websites/[websiteId]/goals/[goalId]/stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/goals/[goalId]/summary/route.ts` | /api/websites/:websiteId/goals/:goalId/summary (GET) | `apps/web/src/api/websites/[websiteId]/goals/[goalId]/summary/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/goals/route.ts` | /api/websites/:websiteId/goals (GET, POST) | `apps/web/src/api/websites/[websiteId]/goals/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/goals/stats/route.ts` | /api/websites/:websiteId/goals/stats (GET) | `apps/web/src/api/websites/[websiteId]/goals/stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/heatmaps/route.ts` | /api/websites/:websiteId/heatmaps (GET) | `apps/web/src/api/websites/[websiteId]/heatmaps/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/journeys/route.ts` | /api/websites/:websiteId/journeys (GET) | `apps/web/src/api/websites/[websiteId]/journeys/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/metrics/expanded/route.ts` | /api/websites/:websiteId/metrics/expanded (GET) | `apps/web/src/api/websites/[websiteId]/metrics/expanded/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/metrics/route.ts` | /api/websites/:websiteId/metrics (GET) | `apps/web/src/api/websites/[websiteId]/metrics/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/pageviews/route.ts` | /api/websites/:websiteId/pageviews (GET) | `apps/web/src/api/websites/[websiteId]/pageviews/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/performance/chart/route.ts` | /api/websites/:websiteId/performance/chart (GET) | `apps/web/src/api/websites/[websiteId]/performance/chart/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/performance/metrics/route.ts` | /api/websites/:websiteId/performance/metrics (GET) | `apps/web/src/api/websites/[websiteId]/performance/metrics/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/performance/stats/route.ts` | /api/websites/:websiteId/performance/stats (GET) | `apps/web/src/api/websites/[websiteId]/performance/stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/recorder/route.ts` | /api/websites/:websiteId/recorder (OPTIONS, GET) | `apps/web/src/api/websites/[websiteId]/recorder/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/replays/[replayId]/route.ts` | /api/websites/:websiteId/replays/:replayId (GET) | `apps/web/src/api/websites/[websiteId]/replays/[replayId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/replays/route.ts` | /api/websites/:websiteId/replays (GET) | `apps/web/src/api/websites/[websiteId]/replays/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/replays/saved/[replayId]/route.ts` | /api/websites/:websiteId/replays/saved/:replayId (GET, POST) | `apps/web/src/api/websites/[websiteId]/replays/saved/[replayId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/replays/saved/route.ts` | /api/websites/:websiteId/replays/saved (GET) | `apps/web/src/api/websites/[websiteId]/replays/saved/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/reset/route.ts` | /api/websites/:websiteId/reset (POST) | `apps/web/src/api/websites/[websiteId]/reset/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/retention/route.ts` | /api/websites/:websiteId/retention (GET) | `apps/web/src/api/websites/[websiteId]/retention/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/revenue/chart/route.ts` | /api/websites/:websiteId/revenue/chart (GET) | `apps/web/src/api/websites/[websiteId]/revenue/chart/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/revenue/metrics/route.ts` | /api/websites/:websiteId/revenue/metrics (GET) | `apps/web/src/api/websites/[websiteId]/revenue/metrics/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/revenue/sessions/route.ts` | /api/websites/:websiteId/revenue/sessions (GET) | `apps/web/src/api/websites/[websiteId]/revenue/sessions/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/revenue/stats/route.ts` | /api/websites/:websiteId/revenue/stats (GET) | `apps/web/src/api/websites/[websiteId]/revenue/stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/route.ts` | /api/websites/:websiteId (GET, POST, DELETE) | `apps/web/src/api/websites/[websiteId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/segments/[segmentId]/route.ts` | /api/websites/:websiteId/segments/:segmentId (GET, POST, DELETE) | `apps/web/src/api/websites/[websiteId]/segments/[segmentId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/segments/route.ts` | /api/websites/:websiteId/segments (GET, POST) | `apps/web/src/api/websites/[websiteId]/segments/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/session-data-pivot/route.ts` | /api/websites/:websiteId/session-data-pivot (GET) | `apps/web/src/api/websites/[websiteId]/session-data-pivot/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/session-data/array-series/route.ts` | /api/websites/:websiteId/session-data/array-series (GET) | `apps/web/src/api/websites/[websiteId]/session-data/array-series/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/session-data/date-series/route.ts` | /api/websites/:websiteId/session-data/date-series (GET) | `apps/web/src/api/websites/[websiteId]/session-data/date-series/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/session-data/numeric-series/route.ts` | /api/websites/:websiteId/session-data/numeric-series (GET) | `apps/web/src/api/websites/[websiteId]/session-data/numeric-series/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/session-data/numeric-stats/route.ts` | /api/websites/:websiteId/session-data/numeric-stats (GET) | `apps/web/src/api/websites/[websiteId]/session-data/numeric-stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/session-data/properties/route.ts` | /api/websites/:websiteId/session-data/properties (GET) | `apps/web/src/api/websites/[websiteId]/session-data/properties/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/session-data/property-series/route.ts` | /api/websites/:websiteId/session-data/property-series (GET) | `apps/web/src/api/websites/[websiteId]/session-data/property-series/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/session-data/stats/route.ts` | /api/websites/:websiteId/session-data/stats (GET) | `apps/web/src/api/websites/[websiteId]/session-data/stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/session-data/values/route.ts` | /api/websites/:websiteId/session-data/values (GET) | `apps/web/src/api/websites/[websiteId]/session-data/values/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/sessions/[sessionId]/activity/route.ts` | /api/websites/:websiteId/sessions/:sessionId/activity (GET) | `apps/web/src/api/websites/[websiteId]/sessions/[sessionId]/activity/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/sessions/[sessionId]/properties/route.ts` | /api/websites/:websiteId/sessions/:sessionId/properties (GET) | `apps/web/src/api/websites/[websiteId]/sessions/[sessionId]/properties/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/sessions/[sessionId]/replays/route.ts` | /api/websites/:websiteId/sessions/:sessionId/replays (GET) | `apps/web/src/api/websites/[websiteId]/sessions/[sessionId]/replays/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/sessions/[sessionId]/route.ts` | /api/websites/:websiteId/sessions/:sessionId (GET, DELETE) | `apps/web/src/api/websites/[websiteId]/sessions/[sessionId]/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/sessions/route.ts` | /api/websites/:websiteId/sessions (GET) | `apps/web/src/api/websites/[websiteId]/sessions/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/sessions/stats/route.ts` | /api/websites/:websiteId/sessions/stats (GET) | `apps/web/src/api/websites/[websiteId]/sessions/stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/sessions/weekly/route.ts` | /api/websites/:websiteId/sessions/weekly (GET) | `apps/web/src/api/websites/[websiteId]/sessions/weekly/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/shares/route.ts` | /api/websites/:websiteId/shares (GET, POST) | `apps/web/src/api/websites/[websiteId]/shares/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/stats/route.ts` | /api/websites/:websiteId/stats (GET) | `apps/web/src/api/websites/[websiteId]/stats/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/transfer/route.ts` | /api/websites/:websiteId/transfer (POST) | `apps/web/src/api/websites/[websiteId]/transfer/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/utm/metrics/route.ts` | /api/websites/:websiteId/utm/metrics (GET) | `apps/web/src/api/websites/[websiteId]/utm/metrics/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/[websiteId]/values/route.ts` | /api/websites/:websiteId/values (GET) | `apps/web/src/api/websites/[websiteId]/values/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/charts/route.ts` | /api/websites/charts (GET) | `apps/web/src/api/websites/charts/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/api/websites/route.ts` | /api/websites (GET, POST) | `apps/web/src/api/websites/route.ts` | mapping.md#route-handlers | no |
-| route | `apps/umami/src/app/mcp/route.ts` | /mcp (OPTIONS, GET, POST, DELETE) | `apps/web/src/routes/mcp/route.ts` | mapping.md#route-handlers | no |
 | layout | `apps/umami/src/app/(main)/admin/layout.tsx` | /admin | `apps/web/src/app/(main)/admin/layout.tsx` | pages.md#layouts | no |
 | layout | `apps/umami/src/app/(main)/layout.tsx` | / | `apps/web/src/app/(main)/layout.tsx` | pages.md#layouts | no |
 | layout | `apps/umami/src/app/(main)/settings/layout.tsx` | /settings | `apps/web/src/app/(main)/settings/layout.tsx` | pages.md#layouts | no |
@@ -1126,27 +911,10 @@ A route handler or a page moves: it leaves the Next.js app, with the files besid
 - `apps/umami/src/components/metrics/WorldMap.tsx`: reads process.env.basePath, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path
 - `apps/umami/src/components/share/SharedSharesTable.tsx`: reads process.env.cloudUrl, process.env.basePath, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path
 - `apps/umami/src/components/share/SimpleShareEditForm.tsx`: reads process.env.cloudUrl, process.env.basePath, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path
-- `apps/umami/src/lib/api-key.ts`: reads process.env.basePath, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path
 - `apps/umami/src/lib/api-url.ts`: reads process.env.apiUrl, process.env.basePath, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path
 - `apps/umami/src/lib/constants.ts`: reads process.env.currentVersion, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path
 - `apps/umami/src/store/app.ts`: reads process.env.defaultLocale, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path
 - `apps/umami/src/app/.well-known/vercel/flags/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(collect)/p/[slug]/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers; imports next/server: mapping.md#route-handlers
-- `apps/umami/src/app/(collect)/q/[slug]/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers; imports next/server: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/reports/[reportId]/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/reports/attribution/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/reports/breakdown/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/reports/funnel/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/reports/goal/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/reports/heatmap/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/reports/journey/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/reports/performance/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/reports/retention/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/reports/revenue/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/reports/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/reports/utm/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/(compat)/compat/api/websites/[websiteId]/reports/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
-- `apps/umami/src/app/mcp/route.ts`: a route handler outside /api: src/routes/ holds it, which main.ts serves with api({ scanPath }) without prefix: mapping.md#route-handlers
 - `apps/umami/src/app/(main)/admin/layout.tsx`: reads process.env.cloudMode, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; a layout: wrap its default export in layout().render() with <Outlet /> in place of children, its server reads in layout.loader.ts: pages.md#layouts; exports metadata: render <Title> and <Meta> of @putnami/web: pages.md#layouts
 - `apps/umami/src/app/(main)/layout.tsx`: a layout: wrap its default export in layout().render() with <Outlet /> in place of children, its server reads in layout.loader.ts: pages.md#layouts; exports metadata: render <Title> and <Meta> of @putnami/web: pages.md#layouts
 - `apps/umami/src/app/(main)/settings/layout.tsx`: reads process.env.cloudMode, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; a layout: wrap its default export in layout().render() with <Outlet /> in place of children, its server reads in layout.loader.ts: pages.md#layouts; exports metadata: render <Title> and <Meta> of @putnami/web: pages.md#layouts
@@ -1286,7 +1054,6 @@ No route, page or entry imports them, and migrate carries none: port each, or dr
 ### test: a test: move it with what it tests, or with the oracle: oracle.md
 
 - `apps/umami/docker-compose.test.yml`
-- `apps/umami/src/app/(collect)/q/[slug]/route.test.ts`
 - `apps/umami/src/app/(main)/admin/teams/AdminTeamsTable.test.tsx`
 - `apps/umami/src/app/(main)/boards/boardComponentRegistry.test.ts`
 - `apps/umami/src/app/(main)/boards/eventPropertyConfig.test.ts`
@@ -1310,46 +1077,7 @@ No route, page or entry imports them, and migrate carries none: port each, or dr
 - `apps/umami/src/app/(main)/websites/[websiteId]/sessions/SessionProfile.test.tsx`
 - `apps/umami/src/app/(main)/websites/[websiteId]/settings/SharesTable.test.tsx`
 - `apps/umami/src/app/(main)/websites/[websiteId]/WebsiteChart.test.tsx`
-- `apps/umami/src/app/api/2fa/disable/route.test.ts`
-- `apps/umami/src/app/api/2fa/setup/confirm/route.test.ts`
-- `apps/umami/src/app/api/2fa/setup/initiate/route.test.ts`
-- `apps/umami/src/app/api/2fa/status/route.test.ts`
-- `apps/umami/src/app/api/2fa/verify/route.test.ts`
-- `apps/umami/src/app/api/admin/users/[userId]/2fa/route.test.ts`
-- `apps/umami/src/app/api/auth/login/route.test.ts`
-- `apps/umami/src/app/api/auth/logout/route.test.ts`
-- `apps/umami/src/app/api/auth/verify/route.test.ts`
-- `apps/umami/src/app/api/boards/[boardId]/shares/route.test.ts`
-- `apps/umami/src/app/api/links/[linkId]/route.test.ts`
-- `apps/umami/src/app/api/links/[linkId]/shares/route.test.ts`
-- `apps/umami/src/app/api/links/route.test.ts`
-- `apps/umami/src/app/api/me/api-keys/[keyId]/route.test.ts`
-- `apps/umami/src/app/api/me/api-keys/route.test.ts`
-- `apps/umami/src/app/api/me/password/route.test.ts`
-- `apps/umami/src/app/api/pixels/[pixelId]/shares/route.test.ts`
-- `apps/umami/src/app/api/pixels/route.test.ts`
-- `apps/umami/src/app/api/realtime/[websiteId]/route.test.ts`
-- `apps/umami/src/app/api/record/route.test.ts`
-- `apps/umami/src/app/api/send/request-schema.test.ts`
-- `apps/umami/src/app/api/send/route.test.ts`
-- `apps/umami/src/app/api/share/[slug]/route.test.ts`
-- `apps/umami/src/app/api/share/id/[shareId]/route.test.ts`
-- `apps/umami/src/app/api/share/route.test.ts`
-- `apps/umami/src/app/api/teams/[teamId]/route.test.ts`
-- `apps/umami/src/app/api/teams/[teamId]/users/[userId]/route.test.ts`
-- `apps/umami/src/app/api/users/[userId]/route.test.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/annotations/route.test.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data/fields/route.test.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data/route.test.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data/values/route.test.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/recorder/route.test.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/segments/[segmentId]/route.test.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/segments/route.test.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/sessions/[sessionId]/activity/route.test.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/sessions/[sessionId]/route.test.ts`
-- `apps/umami/src/app/api/websites/route.test.ts`
 - `apps/umami/src/app/login/two-factor/LoginTwoFactorPage.test.tsx`
-- `apps/umami/src/app/mcp/route.test.ts`
 - `apps/umami/src/app/page.test.tsx`
 - `apps/umami/src/app/share/[slug]/[[...path]]/SharePage.test.tsx`
 - `apps/umami/src/components/charts/BarChart.test.tsx`
@@ -1586,153 +1314,8 @@ No route, page or entry imports them, and migrate carries none: port each, or dr
 - `apps/umami/src/app/(main)/websites/[websiteId]/settings/ShareEditButton.tsx`
 - `apps/umami/src/app/(main)/websites/[websiteId]/WebsiteMenu.tsx`
 - `apps/umami/src/app/(main)/websites/[websiteId]/WebsiteTabs.tsx`
-- `apps/umami/src/app/api/2fa/disable/contract.generated.ts`
-- `apps/umami/src/app/api/2fa/setup/cancel/contract.generated.ts`
-- `apps/umami/src/app/api/2fa/setup/confirm/contract.generated.ts`
-- `apps/umami/src/app/api/2fa/setup/initiate/contract.generated.ts`
-- `apps/umami/src/app/api/2fa/status/contract.generated.ts`
-- `apps/umami/src/app/api/2fa/verify/contract.generated.ts`
-- `apps/umami/src/app/api/admin/2fa/global/contract.generated.ts`
-- `apps/umami/src/app/api/admin/teams/[teamId]/2fa/contract.generated.ts`
-- `apps/umami/src/app/api/admin/teams/contract.generated.ts`
-- `apps/umami/src/app/api/admin/users/[userId]/2fa/contract.generated.ts`
-- `apps/umami/src/app/api/admin/users/contract.generated.ts`
-- `apps/umami/src/app/api/admin/websites/contract.generated.ts`
-- `apps/umami/src/app/api/auth/login/contract.ts`
-- `apps/umami/src/app/api/auth/logout/contract.generated.ts`
-- `apps/umami/src/app/api/auth/sso/contract.generated.ts`
-- `apps/umami/src/app/api/auth/subscription/contract.generated.ts`
-- `apps/umami/src/app/api/auth/verify/contract.generated.ts`
-- `apps/umami/src/app/api/batch/contract.generated.ts`
-- `apps/umami/src/app/api/boards/[boardId]/clone/contract.generated.ts`
-- `apps/umami/src/app/api/boards/[boardId]/contract.generated.ts`
-- `apps/umami/src/app/api/boards/[boardId]/shares/contract.generated.ts`
-- `apps/umami/src/app/api/boards/contract.generated.ts`
-- `apps/umami/src/app/api/dashboard/contract.generated.ts`
-- `apps/umami/src/app/api/heartbeat/contract.generated.ts`
-- `apps/umami/src/app/api/links/[linkId]/contract.generated.ts`
-- `apps/umami/src/app/api/links/[linkId]/shares/contract.generated.ts`
-- `apps/umami/src/app/api/links/charts/contract.generated.ts`
-- `apps/umami/src/app/api/links/contract.generated.ts`
-- `apps/umami/src/app/api/me/api-keys/[keyId]/contract.generated.ts`
-- `apps/umami/src/app/api/me/api-keys/contract.generated.ts`
-- `apps/umami/src/app/api/me/contract.generated.ts`
-- `apps/umami/src/app/api/me/password/contract.generated.ts`
-- `apps/umami/src/app/api/me/teams/contract.generated.ts`
-- `apps/umami/src/app/api/me/websites/contract.generated.ts`
-- `apps/umami/src/app/api/pixels/[pixelId]/contract.generated.ts`
-- `apps/umami/src/app/api/pixels/[pixelId]/shares/contract.generated.ts`
-- `apps/umami/src/app/api/pixels/charts/contract.generated.ts`
-- `apps/umami/src/app/api/pixels/contract.generated.ts`
-- `apps/umami/src/app/api/realtime/[websiteId]/contract.generated.ts`
-- `apps/umami/src/app/api/record/contract.generated.ts`
-- `apps/umami/src/app/api/scripts/telemetry/contract.generated.ts`
-- `apps/umami/src/app/api/send/contract.ts`
-- `apps/umami/src/app/api/share/[slug]/contract.generated.ts`
-- `apps/umami/src/app/api/share/contract.generated.ts`
-- `apps/umami/src/app/api/share/id/[shareId]/contract.generated.ts`
-- `apps/umami/src/app/api/teams/[teamId]/boards/contract.generated.ts`
-- `apps/umami/src/app/api/teams/[teamId]/contract.generated.ts`
-- `apps/umami/src/app/api/teams/[teamId]/links/contract.generated.ts`
-- `apps/umami/src/app/api/teams/[teamId]/pixels/contract.generated.ts`
-- `apps/umami/src/app/api/teams/[teamId]/users/[userId]/contract.generated.ts`
-- `apps/umami/src/app/api/teams/[teamId]/users/contract.generated.ts`
-- `apps/umami/src/app/api/teams/[teamId]/websites/contract.generated.ts`
-- `apps/umami/src/app/api/teams/contract.generated.ts`
-- `apps/umami/src/app/api/teams/join/contract.generated.ts`
-- `apps/umami/src/app/api/users/[userId]/contract.generated.ts`
-- `apps/umami/src/app/api/users/[userId]/teams/contract.generated.ts`
-- `apps/umami/src/app/api/users/[userId]/websites/contract.generated.ts`
-- `apps/umami/src/app/api/users/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/active/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/annotations/[annotationId]/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/annotations/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/attribution/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/breakdown/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/daterange/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/errors/[issueId]/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/errors/[issueId]/events/[eventId]/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/errors/[issueId]/events/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/errors/[issueId]/values/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/errors/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/errors/stats/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/errors/values/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data-pivot/array-series/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data-pivot/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data-pivot/date-series/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data-pivot/numeric-series/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data-pivot/numeric-stats/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data-pivot/property-series/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data/[eventId]/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data/events/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data/fields/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data/properties/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data/stats/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/event-data/values/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/events/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/events/series/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/events/stats/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/export/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/funnels/[funnelId]/breakdown/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/funnels/[funnelId]/chart/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/funnels/[funnelId]/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/funnels/[funnelId]/stats/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/funnels/[funnelId]/times/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/funnels/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/funnels/stats/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/goals/[goalId]/breakdown/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/goals/[goalId]/chart/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/goals/[goalId]/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/goals/[goalId]/stats/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/goals/[goalId]/summary/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/goals/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/goals/stats/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/heatmaps/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/journeys/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/metrics/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/metrics/expanded/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/pageviews/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/performance/chart/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/performance/metrics/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/performance/stats/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/recorder/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/replays/[replayId]/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/replays/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/replays/saved/[replayId]/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/replays/saved/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/reset/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/retention/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/revenue/chart/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/revenue/metrics/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/revenue/sessions/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/revenue/stats/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/segments/[segmentId]/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/segments/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/session-data-pivot/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/session-data/array-series/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/session-data/date-series/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/session-data/numeric-series/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/session-data/numeric-stats/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/session-data/properties/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/session-data/property-series/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/session-data/stats/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/session-data/values/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/sessions/[sessionId]/activity/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/sessions/[sessionId]/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/sessions/[sessionId]/properties/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/sessions/[sessionId]/replays/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/sessions/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/sessions/stats/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/sessions/weekly/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/shares/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/stats/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/transfer/contract.generated.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/utm/metrics/contract.ts`
-- `apps/umami/src/app/api/websites/[websiteId]/values/contract.generated.ts`
-- `apps/umami/src/app/api/websites/charts/contract.generated.ts`
-- `apps/umami/src/app/api/websites/contract.ts`
+- `apps/umami/src/app/api/websites/[websiteId]/analytics-schema.ts`
+- `apps/umami/src/app/api/websites/request-schema.ts`
 - `apps/umami/src/app/api/websites/response-schema.ts`
 - `apps/umami/src/components/input/BounceFilter.tsx`
 - `apps/umami/src/components/input/PanelButton.tsx`
@@ -1747,9 +1330,37 @@ No route, page or entry imports them, and migrate carries none: port each, or dr
 - `apps/umami/src/components/svg/Sun.tsx`
 - `apps/umami/src/declaration.d.ts`
 - `apps/umami/src/i18n/request.ts`
+- `apps/umami/src/lib/analytics-schema.ts`
+- `apps/umami/src/lib/api-key.ts`
+- `apps/umami/src/lib/auth.ts`
+- `apps/umami/src/lib/collection-session.ts`
+- `apps/umami/src/lib/cors.ts`
+- `apps/umami/src/lib/detect.ts`
+- `apps/umami/src/lib/entity.ts`
+- `apps/umami/src/lib/errors/access.ts`
+- `apps/umami/src/lib/errors/collect.ts`
 - `apps/umami/src/lib/errors/contracts.ts`
+- `apps/umami/src/lib/errors/metrics.ts`
+- `apps/umami/src/lib/errors/normalize.ts`
+- `apps/umami/src/lib/errors/schema.ts`
+- `apps/umami/src/lib/ip.ts`
+- `apps/umami/src/lib/jwt.ts`
+- `apps/umami/src/lib/load.ts`
 - `apps/umami/src/lib/match-configured-path.ts`
+- `apps/umami/src/lib/mcp/auth.ts`
+- `apps/umami/src/lib/mcp/dispatch.ts`
+- `apps/umami/src/lib/password.ts`
 - `apps/umami/src/lib/react.ts`
+- `apps/umami/src/lib/request.ts`
+- `apps/umami/src/lib/response.ts`
+- `apps/umami/src/lib/schema.ts`
+- `apps/umami/src/lib/two-factor/backup-codes.ts`
+- `apps/umami/src/lib/two-factor/crypto.ts`
+- `apps/umami/src/lib/two-factor/policy.ts`
+- `apps/umami/src/lib/two-factor/rate-limit.ts`
+- `apps/umami/src/lib/two-factor/replay-prevention.ts`
+- `apps/umami/src/lib/two-factor/totp.ts`
+- `apps/umami/src/lib/utils.ts`
 - `apps/umami/src/openapi/contracts.ts`
 - `apps/umami/src/openapi/coverage.ts`
 - `apps/umami/src/openapi/discover.ts`
@@ -1763,11 +1374,31 @@ No route, page or entry imports them, and migrate carries none: port each, or dr
 - `apps/umami/src/openapi/security.ts`
 - `apps/umami/src/openapi/serialize.ts`
 - `apps/umami/src/openapi/source-analysis.ts`
+- `apps/umami/src/permissions/board.ts`
+- `apps/umami/src/permissions/entity.ts`
+- `apps/umami/src/permissions/index.ts`
+- `apps/umami/src/permissions/link.ts`
+- `apps/umami/src/permissions/pixel.ts`
+- `apps/umami/src/permissions/report.ts`
+- `apps/umami/src/permissions/share.ts`
+- `apps/umami/src/permissions/team.ts`
+- `apps/umami/src/permissions/user.ts`
+- `apps/umami/src/permissions/website.ts`
+- `apps/umami/src/queries/sql/errors/query.ts`
+- `apps/umami/src/queries/sql/errors/store.ts`
+- `apps/umami/src/queries/sql/events/getEventData.ts`
+- `apps/umami/src/queries/sql/events/getWebsiteEventStats.ts`
+- `apps/umami/src/queries/sql/revenue/getRevenueChart.ts`
+- `apps/umami/src/queries/sql/revenue/getRevenueMetrics.ts`
+- `apps/umami/src/queries/sql/revenue/getRevenueSessions.ts`
+- `apps/umami/src/queries/sql/revenue/getRevenueStats.ts`
+- `apps/umami/src/queries/sql/revenue/importedRevenue.ts`
 - `apps/umami/src/recorder/index.js`
 - `apps/umami/src/store/cache.ts`
 - `apps/umami/src/store/dashboard.ts`
 - `apps/umami/src/store/websites.ts`
 - `apps/umami/src/tracker/error-utils.d.ts`
+- `apps/umami/src/tracker/error-utils.ts`
 - `apps/umami/src/tracker/errors.d.ts`
 - `apps/umami/src/tracker/errors.ts`
 - `apps/umami/src/tracker/index.d.ts`

@@ -51,3 +51,46 @@ Each Next.js construct met in Umami, its Putnami counterpart, and how it was han
 ## M4: The move itself → `src/lib/next-bridge.ts` + `migration/serve-putnami.sh`
 - From the skill (`oracle.md#during-the-move`), copied as given; worked unchanged. The runner
   starts `next start` on `$PORT+1000` and the Putnami executable on `$PORT`.
+
+## M5: Pages (`page.tsx`, 62) → `page().render()` pages
+- Tool: `putnami next migrate` (loop over the plan's entries): moves each page and copies the
+  ~600 shared modules they import (components, hooks, stores, i18n); wraps `page().render()`;
+  `params` → `useParams()`.
+- Manual fix (scripted): `metadata.title` → `withTitle('<title> | <layout templates> | Umami')`,
+  a wrapper rendering `<Title>` (57 pages); dropping `export const dynamic`.
+- Manual fix (by hand): five pages reading the server get a `loader.ts` (links and pixels check
+  the entity exists, the test console reads `ENABLE_TEST_CONSOLE`, `boards/create` redirects
+  through `redirect()` in the loader); login, logout and two-factor read `DISABLE_LOGIN` /
+  `CLOUD_MODE` in a loader instead of the render (a server variable throws in the browser).
+- Not covered: the `@modal` parallel slot and its two intercepting routes ("No counterpart"):
+  session and replay links open the full page; the session modal driven by `?session=` is
+  unaffected.
+
+## M6: Layouts (6) → `layout().render()` with `<Outlet />`
+- Not covered by the tool (copied as they were). By hand: the root layout renders
+  `<Title>`, `<HeaderLink>` and `<Meta>` in place of `<head>`, reads `getConfig()` and the flags in
+  `layout.loader.ts`; `websites/[websiteId]` checks the website in `layout.loader.ts`;
+  `share/[slug]` reads `useParams()`; `admin` and `settings` keep their `cloudMode` check.
+
+## M7: `next/navigation`, `next/link`, `next/script`, `next-intl`
+- `next/navigation` (21 files) → `src/lib/navigation.ts` (`useRouter`, `usePathname`,
+  `useSearchParams`, `useParams`, `notFound`) over `useNavigate`, `useLocation`, `useRevalidator`
+  of `@putnami/web`; imports rewritten by script.
+- `next/link` → `components/common/Link.tsx` keeps the Next.js props (`href`, boolean
+  `prefetch`, `scroll`) over `Link` of `@putnami/web` (`to`); external targets stay `<a>`.
+- `next/script` → `Script` of `@putnami/web` (rewritten by `migrate`).
+- `next-intl` → `use-intl`, the library it wraps (`IntlProvider`, `useTranslations`); imports
+  rewritten by script.
+
+## M8: `next/font/google`, `flags/next`, `next.config` `env`, `public/`
+- `Inter` → `src/app/fonts.css`: the `@font-face` rules and the woff2 files next/font had
+  downloaded, beside the stylesheet; `--font-inter` keeps the CSS that reads it.
+- `flags/next` (`evaluate`, Vercel Flags Explorer overrides) → each flag evaluated with its
+  default as fallback (no flag is declared today); `FlagValues` script of `flags/react` dropped.
+- `env` of next.config → `putnami.react.public` in `conf/.env.yaml` (literals: a build value).
+- `public/` → `apps/web/public`, `staticFiles()`; the tracker and recorder rollup outputs, the
+  intl downloads and the OpenAPI generator now write there.
+- The OpenAPI generator (`scripts/generate-openapi.ts`, `src/openapi/*`) moved to `apps/web`
+  with the route handlers it reads (`src/api` instead of `src/app/api`), run with Bun; the
+  generated spec is identical but for the `x-umami-source` paths and is served at
+  `/openapi.json` as before.

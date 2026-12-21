@@ -6,7 +6,7 @@ import typescript from '@rollup/plugin-typescript';
 export default {
   input: 'src/tracker/index.ts',
   output: {
-    file: 'public/script.js',
+    file: '../web/public/script.js',
     format: 'iife',
   },
   plugins: [

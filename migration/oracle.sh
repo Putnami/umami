@@ -39,6 +39,7 @@ start_server() { # <db> <port>
 
 stop_server() {
   pkill -P "$SERVER_PID" 2> /dev/null || true
+  fuser -k "$PORT/tcp" "$((PORT + 1000))/tcp" > /dev/null 2>&1 || true
   kill "$SERVER_PID" 2> /dev/null || true
   wait "$SERVER_PID" 2> /dev/null || true
 }

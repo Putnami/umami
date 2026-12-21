@@ -86,3 +86,62 @@ happened.
 - Cost: 1 turn.
 - Workaround: none at this step; recorded as pre-existing.
 - Suggested fix: not a framework issue.
+
+## F7: `putnami install` does not add the `catalog:` entries of the new project under pnpm
+- When: 2026-12-21 13:13 UTC (turn ~60)
+- Category: tooling
+- What happened: `putnami projects create web --template typescript-web --path apps/web --channel
+  canary` and then `putnami install` both failed with `project web (apps/web) depends on
+  @putnami/application through catalog:, and pnpm-workspace.yaml declares no catalog entry for
+  it` (same for runtime, ui, web). The skill's `tooling.md` says `putnami install` "adds the
+  `@putnami/*` entries its `catalog:` dependencies need".
+- Cost: 2 turns, ~3 minutes.
+- Workaround: added a `catalog:` block with the four packages at
+  `0.8.0-20261221123246-15900aa5a` to `pnpm-workspace.yaml`, and `'@putnami/*'` to
+  `minimumReleaseAgeExclude` (the repository's pnpm refuses packages younger than its release
+  age, and canary packages are hours old).
+- Suggested fix: write the catalog entries (and the release-age exclusion for the channel) as
+  the doc says, or make the error name the lines to add.
+
+## F8: Route modules load at build time and the app creates its Prisma client at import
+- When: 2026-12-21 13:24 UTC (turn ~70)
+- Category: convention
+- What happened: `putnami build` failed in `build~generate`: `inspect typed API route module
+  src/routes/mcp/route.ts: DATABASE_URL is not set.` The error message is precise (it names the
+  variables read at load and links the doc). `src/lib/prisma.ts` builds its client when the
+  module loads.
+- Cost: 1 turn.
+- Workaround: `prisma.client` became a getter that creates the client on first use (8 lines in
+  the project's copy of `src/lib/prisma.ts`).
+- Suggested fix: `putnami next plan` could flag module-level reads of `process.env` in modules
+  that routes import, since every Next.js app with a database client has one.
+
+## F9: `migrate` leaves broken calls to a moved route's `POST` through a namespace import
+- When: 2026-12-21 13:25 UTC (turn ~72)
+- Category: tooling
+- What happened: the type-check listed 42 errors after migrating 163 routes: `src/api/batch/
+  route.ts` calls `send.POST(request)` through `import * as send from '../send/route'` (now an
+  endpoint, not a function), and `src/lib/mcp/dispatch.ts` loads 40 routes with
+  `import('@/api/.../route')` and calls their `GET`/`POST`. `migrate` named the dispatch file
+  ("call its handle<METHOD> exports") but did not rewrite namespace or dynamic imports. One more
+  error came from `@types/bun`'s `HeadersInit` in `src/lib/cors.ts`.
+- Cost: 2 turns, ~5 minutes.
+- Workaround: `send.handlePOST(...)`; a `handlers()` adapter in `dispatch.ts`; a cast in
+  `cors.ts`.
+- Suggested fix: rewrite `ns.GET` to `ns.handleGET` for namespace and dynamic imports of a moved
+  route, as `migrate` already does for named imports.
+
+## F10: The compiled executable crashes at start in zod (Bun bundler init order)
+- When: 2026-12-21 13:27 UTC (turn ~76)
+- Category: missing-feature
+- What happened: `putnami build --projects web --types --compile` succeeded, but the executable
+  died at start: `TypeError: undefined is not a constructor (evaluating 'new ZodLazy({...})')`.
+  `putnami serve` ran the same code without error. In the bundle, zod is wrapped in a lazy
+  initializer (it is reached through the `import()` calls of `lib/mcp/dispatch.ts`) while
+  `@modelcontextprotocol/core` calls `z.lazy()` at its top level before that initializer runs.
+- Cost: 3 turns, ~6 minutes.
+- Workaround: `dispatch.ts` imports its 40 routes statically (the router loads them all at
+  start anyway); a comment names the gap.
+- Suggested fix: a smoke start of the compiled executable at the end of `--compile`, or a
+  bundling mode that keeps ESM init order when a module is reached both statically and
+  through `import()`.

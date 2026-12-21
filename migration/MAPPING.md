@@ -111,3 +111,37 @@ Each Next.js construct met in Umami, its Putnami counterpart, and how it was han
   `apps/web` with the components.
 - `putnami lint,test,build --impacted` passes; the oracle passes three times in a row against
   the production executable.
+
+## Tally
+
+| Construct | Files | Handled by |
+|---|---|---|
+| Adoption of the repository (M1) | whole app | `init --from next`, manual fix (suite location, paths to `packages/`) |
+| Route handlers `route.ts` (M2) | 163 | `migrate`, manual fix (lazy Prisma client, namespace/dynamic imports, bundler order) |
+| Route segment config (`dynamic`) | 4 | `migrate` |
+| `NextResponse`, `next/server` in handlers | 3 | `migrate` |
+| Route in a hidden directory (`/.well-known/vercel/flags`) | 1 | not covered (listed as "No counterpart"; dropped) |
+| `next.config` `headers`, `redirects`, `rewrites` (M3) | 1 | not covered (the plan names the counterpart) |
+| Bridge during the move (M4) | — | not covered (snippet from the skill) |
+| Pages (M5) | 62 | `migrate`, manual fix (titles, five server pages, three server env reads) |
+| `metadata.title` and layout title templates | 63 | not covered (listed) |
+| Layouts (M6) | 6 | not covered (copied as they were) |
+| `error.tsx`, `not-found.tsx` | 2 | `migrate` for `not-found.tsx`; `error.tsx` by hand |
+| Parallel `@modal` slot, intercepting routes | 3 | not covered ("No counterpart"; dropped) |
+| `next/navigation` (M7) | 21 | not covered (listed) |
+| `next/link` | 1 | `migrate` (import), manual fix (`href` → `to`, boolean `prefetch`) |
+| `next/script` | 2 | `migrate` |
+| `next-intl` | 15 | not covered |
+| `next/font/google` (M8) | 1 | not covered (listed) |
+| `next/headers`, `connection()` in the root layout | 1 | not covered (listed) |
+| `flags/next`, `flags/react` | 2 | not covered |
+| `env` of next.config | 9 values | not covered (the plan lists the names) |
+| `public/` | 1 folder | not covered (listed) |
+| `instrumentation.ts` | 1 | not covered (listed) |
+| `/teams/:teamId/*` page rewrite | 55 pages | not covered (no rewrite reaches the page router, F16) |
+| Unit tests beside moved and copied modules | 192 | partly: `migrate` moved 67 with their routes and pages; 125 moved by hand |
+| Removing the extension (M9) | — | `putnami extensions remove @putnami/next` |
+
+24 constructs: 5 handled by the tools as they are (segment config, `NextResponse`,
+`not-found.tsx`, `next/script`, the extension removal), 5 after a manual fix (adoption, route
+handlers, pages, `next/link`, unit tests), 14 not covered.

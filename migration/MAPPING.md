@@ -94,3 +94,20 @@ Each Next.js construct met in Umami, its Putnami counterpart, and how it was han
   with the route handlers it reads (`src/api` instead of `src/app/api`), run with Bun; the
   generated spec is identical but for the `x-umami-source` paths and is served at
   `/openapi.json` as before.
+
+## M9: Finish: the Next.js app is gone
+- Deleted from `apps/umami`: `next.config.ts`, `src/app/` (what was left: the `@modal` slot, the
+  `/.well-known/vercel/flags` route, the copies of the layouts), every shared module the
+  project holds a copy of (`components`, `lib`, `queries`, `permissions`, `store`, `i18n`,
+  `assets`, `types`, `openapi`), `instrumentation.ts` (its secret check runs in `serve.ts`),
+  `scripts/start-env.js` (it started `next start`). `next`, `next-intl`, `flags` and
+  `@netlify/plugin-nextjs` left the manifests; `putnami extensions remove @putnami/next`.
+- Kept in `apps/umami`, unchanged but for paths: the tracker and recorder (rollup, Vitest), the
+  Prisma schema and migrations (one more `generator` writes the project's client), the
+  database, geo and seed scripts, the API suite of the oracle, the Docker files. It is a pnpm
+  member, not a Putnami project; its `build` runs the tracker, recorder, geo, database and
+  OpenAPI steps, then `putnami build --projects web --types --compile`.
+- The components library build (`tsup`, `src/index.ts`, `package.components.json`) moved to
+  `apps/web` with the components.
+- `putnami lint,test,build --impacted` passes; the oracle passes three times in a row against
+  the production executable.

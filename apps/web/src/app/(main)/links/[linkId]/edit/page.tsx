@@ -3,7 +3,7 @@ import { withTitle } from '@/lib/page-title';
 import { LinkEditPage } from './LinkEditPage';
 
 export default page().render(
-  withTitle('Edit Link | Umami', function () {
+  withTitle('Edit Link | Umami', () => {
     const { linkId } = useParams<{ linkId: string }>();
     const { found } = useLoaderData<{ found: boolean }>();
 

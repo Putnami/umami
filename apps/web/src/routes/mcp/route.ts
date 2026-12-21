@@ -28,21 +28,21 @@ async function getHandler() {
   const { createUmamiMcpHttpHandler } = await import('@umami/mcp');
 
   handler ??= createUmamiMcpHttpHandler({
-  logger,
-  onerror: error => log('handler error: %s', error?.message),
-  createClient: (authInfo, ctx) => {
-    const baseUrl = getBaseUrl(ctx.requestInfo?.headers).toString().replace(/\/+$/, '');
-    const basePath = (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
+    logger,
+    onerror: error => log('handler error: %s', error?.message),
+    createClient: (authInfo, ctx) => {
+      const baseUrl = getBaseUrl(ctx.requestInfo?.headers).toString().replace(/\/+$/, '');
+      const basePath = (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
 
-    // @umami/mcp resolves its declared api-client dependency independently.
-    // Both copies use the same public client API, but TypeScript treats their
-    // private fetch implementation fields as incompatible.
-    return new UmamiClient({
-      baseUrl: `${baseUrl}${basePath}/api`,
-      token: authInfo.token,
-      fetch: createInProcessFetch(),
-    }) as unknown as Awaited<ReturnType<CreateUmamiMcpHttpHandlerOptions['createClient']>>;
-  },
+      // @umami/mcp resolves its declared api-client dependency independently.
+      // Both copies use the same public client API, but TypeScript treats their
+      // private fetch implementation fields as incompatible.
+      return new UmamiClient({
+        baseUrl: `${baseUrl}${basePath}/api`,
+        token: authInfo.token,
+        fetch: createInProcessFetch(),
+      }) as unknown as Awaited<ReturnType<CreateUmamiMcpHttpHandlerOptions['createClient']>>;
+    },
   });
 
   return handler;
@@ -90,6 +90,6 @@ export async function handleDELETE(request: Request) {
 }
 
 export const OPTIONS = endpoint().handle(() => handleOPTIONS());
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req));
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req));
-export const DELETE = endpoint().handle((ctx) => handleDELETE(ctx.req));
+export const GET = endpoint().handle(ctx => handleGET(ctx.req));
+export const POST = endpoint().handle(ctx => handlePOST(ctx.req));
+export const DELETE = endpoint().handle(ctx => handleDELETE(ctx.req));

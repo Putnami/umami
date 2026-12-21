@@ -3,7 +3,13 @@ import { z } from 'zod';
 import { parseEventPropertyFilters } from '@/lib/params';
 import { getQueryFilters, parseRequest } from '@/lib/request';
 import { json, unauthorized } from '@/lib/response';
-import { filterParams, pagingParams, timezoneParam, unitParam, withPeriodDateRange } from '@/lib/schema';
+import {
+  filterParams,
+  pagingParams,
+  timezoneParam,
+  unitParam,
+  withPeriodDateRange,
+} from '@/lib/schema';
 import { canViewWebsiteSectionRows } from '@/permissions';
 import { getEventDataPivot } from '@/queries/sql/events/getEventDataPivot';
 
@@ -41,4 +47,8 @@ export async function handleGET(
   return json(result);
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1]));
+export const GET = endpoint().handle(ctx =>
+  handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleGET
+  >[1]),
+);

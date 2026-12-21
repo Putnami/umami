@@ -1,7 +1,7 @@
 import { layout, Outlet } from '@putnami/web';
 import { SettingsLayout } from './SettingsLayout';
 
-export default layout().render(function () {
+export default layout().render(() => {
   if (process.env.cloudMode) {
     return null;
   }

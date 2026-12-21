@@ -1,7 +1,9 @@
 import { render } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { getTestRouter } from '@/test/navigation';
-import RootPage from './page';
+import page from './page';
+
+const RootPage = page.component;
 
 beforeEach(() => {
   localStorage.clear();

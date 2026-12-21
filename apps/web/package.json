@@ -14,7 +14,9 @@
     "openapi:contracts": "bun scripts/generate-openapi-contracts.ts",
     "openapi:check": "bun scripts/check-openapi.ts",
     "generate:api:client": "bun scripts/generate-api-client.ts",
-    "check:api:client": "bun scripts/generate-api-client.ts --check"
+    "check:api:client": "bun scripts/generate-api-client.ts --check",
+    "test": "vitest run",
+    "build:components": "node scripts/bump-components.js && tsup"
   },
   "dependencies": {
     "@clickhouse/client": "1.25.0",
@@ -81,5 +83,6 @@
     "typescript": "^6.0.2",
     "vitest": "5.1.0",
     "zod-openapi": "6.0.2"
-  }
+  },
+  "type": "module"
 }

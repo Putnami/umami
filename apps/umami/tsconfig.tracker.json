@@ -5,7 +5,7 @@
     "incremental": false,
     "noEmit": true,
     "noImplicitAny": true,
-    "outDir": "./public",
+    "outDir": "../web/public",
     "rootDir": "./src/tracker",
     "sourceMap": false,
     "strict": true,

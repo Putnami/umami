@@ -2,6 +2,4 @@ import { withTitle } from '@/lib/page-title';
 import { page } from '@putnami/web';
 import { TeamsSettingsPage } from './TeamsSettingsPage';
 
-export default page().render(withTitle('Teams | Settings | Umami', function () {
-  return <TeamsSettingsPage />;
-}));
+export default page().render(withTitle('Teams | Settings | Umami', () => <TeamsSettingsPage />));

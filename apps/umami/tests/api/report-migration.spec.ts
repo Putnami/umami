@@ -1,4 +1,4 @@
-import { serializeAnalyticsQuery } from '../../src/lib/analytics-query';
+import { serializeAnalyticsQuery } from '../../../web/src/lib/analytics-query';
 import { expect, test } from './fixtures';
 import { dateRange } from './helpers/dates';
 import { uniqueName } from './helpers/entities';

@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { uuid } from '../apps/umami/src/lib/crypto';
+import { uuid } from '../apps/web/src/lib/crypto';
 import { authHeaders, loginPage, loginViaApi, umamiUser } from './helpers';
 
 /**

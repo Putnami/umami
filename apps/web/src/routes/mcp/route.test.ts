@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { authenticateMcpRequest } from '@/lib/mcp/auth';
-import { handleDELETE as DELETE, handleGET as GET, handlePOST as POST } from '../../routes/mcp/route';
+import {
+  handleDELETE as DELETE,
+  handleGET as GET,
+  handlePOST as POST,
+} from '../../routes/mcp/route';
 
 vi.mock('@umami/mcp', () => ({
   createUmamiMcpHttpHandler: () => ({ fetch: vi.fn() }),

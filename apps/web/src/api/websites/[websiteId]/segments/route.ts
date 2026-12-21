@@ -81,5 +81,13 @@ export async function handlePOST(
   return json(result);
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1]));
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handlePOST>[1]));
+export const GET = endpoint().handle(ctx =>
+  handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleGET
+  >[1]),
+);
+export const POST = endpoint().handle(ctx =>
+  handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handlePOST
+  >[1]),
+);

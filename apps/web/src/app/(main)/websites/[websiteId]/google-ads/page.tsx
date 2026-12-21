@@ -3,13 +3,15 @@ import { page, useParams } from '@putnami/web';
 import { notFound } from '@/lib/navigation';
 import { GoogleAdsPage } from './GoogleAdsPage';
 
-export default page().render(withTitle('Ads | Umami', function Page() {
-  // Google Ads is a Cloud integration.
-  if (!process.env.cloudMode) {
-    notFound();
-  }
+export default page().render(
+  withTitle('Ads | Umami', function Page() {
+    // Google Ads is a Cloud integration.
+    if (!process.env.cloudMode) {
+      notFound();
+    }
 
-  const { websiteId } = useParams<{ websiteId: string }>();
+    const { websiteId } = useParams<{ websiteId: string }>();
 
-  return <GoogleAdsPage websiteId={websiteId} />;
-}));
+    return <GoogleAdsPage websiteId={websiteId} />;
+  }),
+);

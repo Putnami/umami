@@ -219,3 +219,46 @@ happened.
 - Workaround: 55 generated one-line pages under `(main)/teams/[teamId]/` that re-export the page,
   layout and loader of the same path.
 - Suggested fix: let `react()` take rewrites (or route aliases) that the client router knows too.
+
+## F17: The app's unit tests are Vitest tests; `putnami test` type-checks and runs them as Bun tests
+- When: 2026-12-21 14:04 UTC (turn ~130)
+- Category: convention
+- What happened: `putnami test --projects web` failed in `test~types` (`baseUrl` removed in the
+  generated `tsconfig.typecheck.*.json`, then jest-dom matchers, `next/experimental/testing/
+  server`, page definitions rendered as components). The 67 route and page tests `migrate` had
+  moved, and the 125 tests of shared modules it had copied without their tests, are Vitest +
+  jsdom + msw tests.
+- Cost: 8 turns, ~15 minutes.
+- Workaround: `apps/web` keeps Vitest: `"test": "vitest run"` (Putnami then runs Vitest, see
+  `--runner`), the app's `vitest.config.ts` and `src/test/` helpers moved there, the 125 tests
+  moved beside their modules; the shared `next/navigation` mock targets `@/lib/navigation`; four
+  tests changed their imports to the moved routes (`handleGET`), one test of the Next.js
+  rewrites tests `nextRewrites()`, one of the error boundary reads `useRouteError()`; the test
+  of the `flags/next` adapter was deleted with the adapter. `baseUrl` removed from tsconfig.
+  Result: 1506/1506.
+- Suggested fix: `migrate` could move a shared module's test with its first copy, and say that
+  the project's test runner follows the `test` script.
+
+## F18: `putnami projects sync` adopts every `package.json` and the build then fails on an internal check
+- When: 2026-12-21 14:10 UTC (turn ~140)
+- Category: error-message
+- What happened: once `@putnami/next` was removed and `apps/umami/putnami.json` deleted, `putnami
+  projects sync` added `apps/umami`, `packages/api-client` and `packages/mcp` as TypeScript
+  projects, and `putnami build --projects web` failed with `capabilityPackages[0] is incomplete
+  or malformed`, which names no file or remedy.
+- Cost: 3 turns, ~5 minutes.
+- Workaround: `"includes": ["apps/web"]` in `putnami.workspace.json`.
+- Suggested fix: an error naming the package and the missing evidence, or skip workspace
+  packages without a `putnami.json`.
+
+## F19: Build scripts of the app that wrote to `public/` need new paths
+- When: 2026-12-21 14:19 UTC (turn ~150)
+- Category: tooling
+- What happened: after `public/` moved to the Putnami project, `build:tracker` failed with
+  `@rollup/plugin-typescript: Path of Typescript compiler option 'outDir' must be located inside
+  the same directory as the Rollup 'file' option` (`tsconfig.tracker.json` still named
+  `./public`). The plan lists `public/` but not the scripts that write into it.
+- Cost: 2 turns.
+- Workaround: rollup outputs, `tsconfig.tracker.json`, the intl and OpenAPI scripts point to
+  `apps/web/public`.
+- Suggested fix: the plan could list the files that name `public/` with the folder.

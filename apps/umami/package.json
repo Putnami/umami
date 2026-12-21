@@ -14,17 +14,17 @@
     "pnpm": "12.3.4"
   },
   "scripts": {
-    "dev": "dotenv run -q -- next dev --turbo",
+    "dev": "cd ../.. && putnami serve web",
     "build": "npm-run-all check:env build:db check:db build:tracker build:recorder build:geo build:openapi build:packages build:app",
-    "start": "next start",
+    "start": "cd ../web && NODE_ENV=production ../../.putnami/out/apps/web/~build/compile/serve.bundled-linux-x64",
     "build:docker": "npm-run-all build:db build:tracker build:recorder build:geo build:openapi build:packages build:app",
     "start:docker": "npm-run-all check:db update:tracker start:server",
     "start-docker": "pnpm run start:docker",
-    "start:env": "node scripts/start-env.js",
-    "start:server": "node server.js",
-    "build:app": "next build --turbo",
+    "start:env": "dotenv run -q -- pnpm run start",
+    "start:server": "cd ../web && NODE_ENV=production ../../.putnami/out/apps/web/~build/compile/serve.bundled-linux-x64",
+    "build:app": "cd ../.. && putnami build --projects web --types --compile",
     "build:icons": "svgr ./src/assets --out-dir src/components/svg --typescript",
-    "build:components": "node scripts/bump-components.js && tsup",
+    "build:components": "pnpm --dir ../web run build:components",
     "build:tracker": "npm-run-all check:tracker build:tracker:script build:tracker:types",
     "build:tracker:script": "rollup -c rollup.tracker.config.js",
     "build:tracker:types": "tsc -p tsconfig.tracker.types.json && biome format --write src/tracker/index.d.ts src/tracker/errors.d.ts src/tracker/error-utils.d.ts",
@@ -69,9 +69,6 @@
     "format": "biome format --write .",
     "check": "biome check --write"
   },
-  "cacheDirectories": [
-    ".next/cache"
-  ],
   "dependencies": {
     "@clickhouse/client": "^1.25.0",
     "@dicebear/core": "^10.7.0",
@@ -96,7 +93,6 @@
     "detect-browser": "^5.2.0",
     "dotenv": "^18.0.10",
     "esbuild": "^0.28.2",
-    "flags": "^4.4.0",
     "immer": "^11.2.10",
     "ipaddr.js": "^2.5.0",
     "is-ci": "^4.1.0",
@@ -109,8 +105,6 @@
     "lucide-react": "^1.74.0",
     "maxmind": "^5.1.0",
     "motion": "^14.14.0",
-    "next": "16.4.6",
-    "next-intl": "4.14.9",
     "node-fetch": "^3.2.8",
     "npm-run-all": "^4.1.5",
     "otplib": "^13.6.0",
@@ -139,7 +133,6 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
     "@eloqnt/cli": "^0.6.33",
-    "@netlify/plugin-nextjs": "^5.16.8",
     "@rollup/plugin-commonjs": "^29.0.3",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-replace": "^6.0.3",

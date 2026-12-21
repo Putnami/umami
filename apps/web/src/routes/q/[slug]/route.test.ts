@@ -1,10 +1,10 @@
 import { beforeEach, expect, test, vi } from 'vitest';
-import { handlePOST as sendPost } from '../../../../api/send/route';
+import { handlePOST as sendPost } from '@/api/send/route';
 import { findLink } from '@/queries/prisma';
-import { handleGET as GET } from '../../../../routes/q/[slug]/route';
+import { handleGET as GET } from './route';
 
-vi.mock('@/app/api/send/route', () => ({
-  POST: vi.fn(),
+vi.mock('@/api/send/route', () => ({
+  handlePOST: vi.fn(),
 }));
 
 vi.mock('@/lib/redis', () => ({

@@ -27,7 +27,8 @@ export function FilterEditForm({ websiteId, onChange, onClose }: FilterEditFormP
   const { filters, eventPropertyFilters, sessionPropertyFilters } = useFilters();
   const { t, labels } = useMessages();
   const [currentFilters, setCurrentFilters] = useState(filters);
-  const [currentEventPropertyFilters, setCurrentEventPropertyFilters] = useState(eventPropertyFilters);
+  const [currentEventPropertyFilters, setCurrentEventPropertyFilters] =
+    useState(eventPropertyFilters);
   const [currentSessionPropertyFilters, setCurrentSessionPropertyFilters] =
     useState(sessionPropertyFilters);
   const [currentSegment, setCurrentSegment] = useState(segment);
@@ -97,7 +98,9 @@ export function FilterEditForm({ websiteId, onChange, onClose }: FilterEditFormP
         WebkitOverflowScrolling: 'touch',
       } as const)
     : undefined;
-  const mobileTabStyle = isMobile ? ({ flex: '0 0 auto', whiteSpace: 'nowrap' } as const) : undefined;
+  const mobileTabStyle = isMobile
+    ? ({ flex: '0 0 auto', whiteSpace: 'nowrap' } as const)
+    : undefined;
 
   return (
     <Column width={isMobile ? 'auto' : '800px'} gap="6" style={{ flex: 1, minHeight: 0 }}>

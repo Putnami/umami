@@ -2,7 +2,7 @@ import { notFound } from '@putnami/web';
 import { Flexbox } from '@umami/react-zen';
 import { useMessages } from '@/components/hooks';
 
-export default notFound().render(function () {
+export default notFound().render(() => {
   const { t, labels } = useMessages();
 
   return (

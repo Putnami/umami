@@ -7,7 +7,10 @@ import { updateUser } from '@/queries/prisma/user';
 import { canEnforceTwoFactorAuthForUser } from '@/permissions';
 import { endpoint } from '@putnami/application';
 
-export async function handleGET(request: Request, { params }: { params: Promise<{ userId: string }> }) {
+export async function handleGET(
+  request: Request,
+  { params }: { params: Promise<{ userId: string }> },
+) {
   if (process.env.CLOUD_MODE) {
     return notFound();
   }
@@ -29,7 +32,10 @@ export async function handleGET(request: Request, { params }: { params: Promise<
   return json({ isEnabled: twoFactor?.isEnabled ?? false });
 }
 
-export async function handlePOST(request: Request, { params }: { params: Promise<{ userId: string }> }) {
+export async function handlePOST(
+  request: Request,
+  { params }: { params: Promise<{ userId: string }> },
+) {
   if (process.env.CLOUD_MODE) {
     return notFound();
   }
@@ -58,7 +64,10 @@ export async function handlePOST(request: Request, { params }: { params: Promise
   return json({ ok: true, userId: user.id, twoFactorRequired: required });
 }
 
-export async function handleDELETE(request: Request, { params }: { params: Promise<{ userId: string }> }) {
+export async function handleDELETE(
+  request: Request,
+  { params }: { params: Promise<{ userId: string }> },
+) {
   if (process.env.CLOUD_MODE) {
     return notFound();
   }
@@ -94,6 +103,18 @@ export async function handleDELETE(request: Request, { params }: { params: Promi
   });
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1]));
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handlePOST>[1]));
-export const DELETE = endpoint().handle((ctx) => handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleDELETE>[1]));
+export const GET = endpoint().handle(ctx =>
+  handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleGET
+  >[1]),
+);
+export const POST = endpoint().handle(ctx =>
+  handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handlePOST
+  >[1]),
+);
+export const DELETE = endpoint().handle(ctx =>
+  handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleDELETE
+  >[1]),
+);

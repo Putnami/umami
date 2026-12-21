@@ -64,4 +64,4 @@ export async function handlePOST(request: Request) {
   return json({ qrCodeDataUrl, manualKey: secret });
 }
 
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req));
+export const POST = endpoint().handle(ctx => handlePOST(ctx.req));

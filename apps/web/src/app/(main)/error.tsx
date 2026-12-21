@@ -19,7 +19,7 @@ export default error().render(function RouteError() {
     >
       <h1>{t(messages.error)}</h1>
       {digest && <Text color="muted">{digest}</Text>}
-      <Button onPress={() => window.location.reload()}>{t(labels.refresh)}</Button>
+      <Button onPress={() => location.reload()}>{t(labels.refresh)}</Button>
     </Column>
   );
 });

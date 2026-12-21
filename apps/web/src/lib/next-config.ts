@@ -134,7 +134,10 @@ const redirects: [string, (path: string) => string | undefined][] = [
   ['/admin', () => '/admin/users'],
 ].map(([source, to]) => {
   const test = matcher(source as string);
-  return [source as string, (path: string) => (test(path) ? (to as (p: string) => string)(path) : undefined)];
+  return [
+    source as string,
+    (path: string) => (test(path) ? (to as (p: string) => string)(path) : undefined),
+  ];
 });
 
 /** `redirects()` of next.config.ts: temporary redirects, the query kept. */

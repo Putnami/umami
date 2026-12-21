@@ -4,6 +4,13 @@ generator client {
   engineType = "client"
 }
 
+// The client of the Putnami app (apps/web), which serves the routes and pages.
+generator webClient {
+  provider   = "prisma-client"
+  output     = "../../web/src/generated/prisma"
+  engineType = "client"
+}
+
 datasource db {
   provider     = "postgresql"
   relationMode = "prisma"

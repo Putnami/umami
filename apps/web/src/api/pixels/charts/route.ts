@@ -12,7 +12,12 @@ import { endpoint } from '@putnami/application';
 const schema = z.object({
   ids: z
     .string()
-    .transform(value => value.split(',').map(item => item.trim()).filter(Boolean))
+    .transform(value =>
+      value
+        .split(',')
+        .map(item => item.trim())
+        .filter(Boolean),
+    )
     .pipe(z.array(z.uuid()).min(1).max(20)),
   startAt: z.coerce.number().int().optional(),
   endAt: z.coerce.number().int().optional(),
@@ -32,7 +37,9 @@ export async function handleGET(request: Request) {
   const startDate = hasDateRange
     ? new Date(query.startAt)
     : fromZonedTime(defaultRange.startDate, timezone);
-  const endDate = hasDateRange ? new Date(query.endAt) : fromZonedTime(defaultRange.endDate, timezone);
+  const endDate = hasDateRange
+    ? new Date(query.endAt)
+    : fromZonedTime(defaultRange.endDate, timezone);
 
   const pixelIds = (
     await Promise.all(
@@ -52,4 +59,4 @@ export async function handleGET(request: Request) {
   return json({ data });
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req));
+export const GET = endpoint().handle(ctx => handleGET(ctx.req));

@@ -21,7 +21,8 @@
       "recommended": true,
       "a11y": "off",
       "correctness": {
-        "useExhaustiveDependencies": "off"
+        "useExhaustiveDependencies": "off",
+        "noComponentHookFactories": "warn"
       },
       "style": {
         "noDescendingSpecificity": "off"

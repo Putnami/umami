@@ -1,0 +1,5 @@
+import { withTitle } from '@/lib/page-title';
+import { page } from '@putnami/web';
+import { WebsitesPage } from './WebsitesPage';
+
+export default page().render(withTitle('Websites | Umami', () => <WebsitesPage />));

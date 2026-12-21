@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { uuid } from '../../src/lib/crypto';
+import { uuid } from '../apps/umami/src/lib/crypto';
 import { teams, websites } from './fixtures';
 import { type Auth, authHeaders, deleteTeam, loginViaApi } from './helpers';
 

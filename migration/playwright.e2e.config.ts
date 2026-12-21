@@ -7,7 +7,7 @@ const executablePath = process.env.PW_CHROMIUM_PATH;
 
 export default {
   ...base,
-  testDir: '../tests/e2e',
+  testDir: '../e2e',
   use: {
     ...base.use,
     ...(executablePath ? { launchOptions: { executablePath } } : {}),

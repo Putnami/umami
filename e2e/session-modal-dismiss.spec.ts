@@ -1,5 +1,5 @@
 import { type APIRequestContext, expect, type Page, test } from '@playwright/test';
-import { uuid } from '../../src/lib/crypto';
+import { uuid } from '../apps/umami/src/lib/crypto';
 import { type Auth, authHeaders, deleteWebsite, loginPage, umamiUser } from './helpers';
 
 // The session modal is a bottom sheet capped at 1320px and centered, so on a

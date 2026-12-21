@@ -17,3 +17,10 @@ Each Next.js construct met in Umami, its Putnami counterpart, and how it was han
   not-found page, public share page).
 - Auth/login, `/api/send`, reports, stats and shares at the API level were already covered by
   `tests/api` (auth, collection, reports, analytics, shares specs).
+
+## M1: The repository root → a Putnami workspace with the app in `apps/umami`
+- Tool: `putnami init --from next --mode delegate --apply` (after moving `tests/e2e` to `e2e`).
+- Handled by the tool: the move of the app and its configs, the root `package.json` delegating
+  scripts, `pnpm-workspace.yaml` (already `**`), the workspace files, the skill.
+- Manual fixes: see F3, F4 and F5 (suite location, API suite config, paths to `packages/`,
+  shared Biome config). Oracle after the move on `next start`: 290 passed, 47 passed.

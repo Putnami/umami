@@ -1,5 +1,5 @@
 import { type APIRequestContext, expect, type Page } from '@playwright/test';
-import { uuid } from '../../src/lib/crypto';
+import { uuid } from '../apps/umami/src/lib/crypto';
 
 export type Auth = {
   token: string;

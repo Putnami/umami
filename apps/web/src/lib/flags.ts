@@ -1,11 +1,19 @@
-import { evaluate, type flag } from 'flags/next';
+/** A flag as the Flags SDK declares it (`flag()` of `flags/next`): its definition and evaluator. */
+export interface FlagDefinition<T> {
+  (): Promise<T>;
+  key: string;
+  defaultValue: T;
+  description?: string;
+  origin?: string;
+  options?: { value: T; label?: string }[];
+}
 
 /**
  * Whether a flag key is listed in FEATURE_FLAGS, a comma-separated list of enabled flags,
  * e.g. `FEATURE_FLAGS=example,other`. Whitespace and case are ignored.
  */
 export function isFeatureEnabled(key: string): boolean {
-  return ((typeof process === "undefined" ? undefined : process.env.FEATURE_FLAGS) ?? '')
+  return ((typeof process === 'undefined' ? undefined : process.env.FEATURE_FLAGS) ?? '')
     .split(',')
     .map(value => value.trim().toLowerCase())
     .filter(Boolean)
@@ -21,7 +29,7 @@ export function isFeatureEnabled(key: string): boolean {
  *
  * Every flag must have a `defaultValue` so the app keeps working if a flag cannot be evaluated.
  */
-export const flags: Record<string, ReturnType<typeof flag<boolean>>> = {};
+export const flags: Record<string, FlagDefinition<boolean>> = {};
 
 export type FlagKey = keyof typeof flags;
 
@@ -36,15 +44,36 @@ export function getDefaultFlagValues(): FlagValues {
 }
 
 /**
- * Evaluates every flag for the current request, respecting Flags Explorer overrides.
- * Falls back to default values rather than failing the page, for example when an
- * override cookie is present but FLAGS_SECRET is not set.
+ * Evaluates every flag. Falls back to default values rather than failing the page.
+ * `evaluate()` of `flags/next` read the Flags Explorer override cookie through
+ * `next/headers`; without Next.js each flag runs its own evaluator.
  */
 export async function getFlagValues(): Promise<FlagValues> {
   try {
-    return (await evaluate(flags)) as FlagValues;
+    const entries = await Promise.all(
+      Object.entries(flags).map(async ([key, definition]) => [key, await definition()] as const),
+    );
+    return Object.fromEntries(entries) as FlagValues;
   } catch (error) {
     console.error('Failed to evaluate feature flags, using defaults.', error);
     return getDefaultFlagValues();
   }
+}
+
+/** The definitions the Vercel Flags Explorer lists (`getProviderData` of `flags/next`). */
+export function getProviderData() {
+  const definitions = Object.fromEntries(
+    Object.values(flags).map(definition => [
+      definition.key,
+      {
+        options: definition.options,
+        origin: definition.origin,
+        description: definition.description,
+        defaultValue: definition.defaultValue,
+        declaredInCode: true,
+      },
+    ]),
+  );
+
+  return { definitions, hints: [] };
 }

@@ -1,7 +1,7 @@
 import { layout, Outlet, Title } from '@putnami/web';
 import { SettingsLayout } from './SettingsLayout';
 
-export default layout().render(function () {
+export default layout().render(() => {
   if (process.env.cloudMode) {
     return null;
   }
@@ -9,7 +9,9 @@ export default layout().render(function () {
   return (
     <>
       <Title>Settings | Umami</Title>
-      <SettingsLayout><Outlet /></SettingsLayout>
+      <SettingsLayout>
+        <Outlet />
+      </SettingsLayout>
     </>
   );
 });

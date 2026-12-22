@@ -16,7 +16,9 @@ import { SavedReplaysDataTable } from './SavedReplaysDataTable';
 const KEY_NAME = 'umami.replays.tab';
 
 export function ReplaysPage({ websiteId }: { websiteId: string }) {
-  const [tab, setTab] = useState<ReplaySource>(() => (getItem(KEY_NAME) === 'saved' ? 'saved' : 'replays'));
+  const [tab, setTab] = useState<ReplaySource>(() =>
+    getItem(KEY_NAME) === 'saved' ? 'saved' : 'replays',
+  );
   const website = useWebsite();
   const { t, labels, messages } = useMessages();
   const { hasFeature, cloudMode, isLoading } = useSubscription(website?.teamId);

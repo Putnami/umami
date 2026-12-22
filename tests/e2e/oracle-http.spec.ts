@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { uuid } from '../../apps/umami/src/lib/crypto';
+import { uuid } from '../../apps/web/src/lib/crypto';
 import { type Auth, authHeaders, deleteWebsite, loginViaApi, umamiUser } from './helpers';
 
 // Characterization of the HTTP behavior that the configuration of the app (redirects,

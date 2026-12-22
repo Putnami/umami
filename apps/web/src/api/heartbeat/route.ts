@@ -1,4 +1,4 @@
-import { endpoint } from "@putnami/application";
+import { endpoint } from '@putnami/application';
 
 export async function handleGET() {
   return Response.json({ ok: true });

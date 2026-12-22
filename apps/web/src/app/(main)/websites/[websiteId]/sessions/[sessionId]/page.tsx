@@ -1,7 +1,7 @@
 import { page, useParams, Title } from '@putnami/web';
 import { SessionProfile } from '@/app/(main)/websites/[websiteId]/sessions/SessionProfile';
 
-export default page().render(function () {
+export default page().render(() => {
   const { websiteId, sessionId } = useParams<{ websiteId: string; sessionId: string }>();
 
   return (

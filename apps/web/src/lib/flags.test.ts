@@ -1,16 +1,23 @@
-import { evaluate } from 'flags/next';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { flags, getDefaultFlagValues, getFlagValues, isFeatureEnabled } from './flags';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  type FlagDefinition,
+  flags,
+  getDefaultFlagValues,
+  getFlagValues,
+  isFeatureEnabled,
+} from './flags';
 
-vi.mock('flags/next', async importOriginal => ({
-  ...(await importOriginal<typeof import('flags/next')>()),
-  evaluate: vi.fn(),
-}));
+function declare(key: string, evaluate: () => Promise<boolean>) {
+  const definition = Object.assign(evaluate, {
+    key,
+    defaultValue: false,
+  }) as FlagDefinition<boolean>;
+  flags[key] = definition;
+  return definition;
+}
 
-const mockedEvaluate = vi.mocked(evaluate);
-
-beforeEach(() => {
-  mockedEvaluate.mockReset();
+afterEach(() => {
+  for (const key of Object.keys(flags)) delete flags[key];
 });
 
 describe('flags', () => {
@@ -65,16 +72,16 @@ describe('isFeatureEnabled', () => {
 
 describe('getFlagValues', () => {
   it('returns the evaluated flag values', async () => {
-    const values = {};
-    mockedEvaluate.mockResolvedValue(values);
+    declare('example', async () => true);
 
-    await expect(getFlagValues()).resolves.toEqual(values);
-    expect(mockedEvaluate).toHaveBeenCalledWith(flags);
+    await expect(getFlagValues()).resolves.toEqual({ example: true });
   });
 
   it('falls back to default values when evaluation fails', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    mockedEvaluate.mockRejectedValue(new Error('flags: Missing FLAGS_SECRET'));
+    declare('example', async () => {
+      throw new Error('flags: Missing FLAGS_SECRET');
+    });
 
     await expect(getFlagValues()).resolves.toEqual(getDefaultFlagValues());
   });

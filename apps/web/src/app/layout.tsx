@@ -1,4 +1,13 @@
-import { documentHelper, Favicon, Lang, layout, Meta, Outlet, Title, useLoaderData } from '@putnami/web';
+import {
+  documentHelper,
+  Favicon,
+  Lang,
+  layout,
+  Meta,
+  Outlet,
+  Title,
+  useLoaderData,
+} from '@putnami/web';
 import { FlagValues as FlagValuesScript } from 'flags/react';
 import { type LinkHTMLAttributes, Suspense, useEffect } from 'react';
 import type { Config } from '@/components/hooks/useConfig';

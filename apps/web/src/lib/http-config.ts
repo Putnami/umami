@@ -104,7 +104,8 @@ function isApiPath(path: string) {
 
 function isTrackerPath(path: string) {
   return (
-    (process.env.NODE_ENV === 'production' && (path === TRACKER_SCRIPT || path === RECORDER_SCRIPT)) ||
+    (process.env.NODE_ENV === 'production' &&
+      (path === TRACKER_SCRIPT || path === RECORDER_SCRIPT)) ||
     trackerScriptNames().includes(path)
   );
 }
@@ -113,7 +114,8 @@ function isTrackerPath(path: string) {
 function externalTrackerScript() {
   const url = env('TRACKER_SCRIPT_URL');
   if (url) return url;
-  if (process.env.NODE_ENV === 'production' && env('CLOUD_MODE')) return 'https://cloud.umami.is/script.js';
+  if (process.env.NODE_ENV === 'production' && env('CLOUD_MODE'))
+    return 'https://cloud.umami.is/script.js';
   return '';
 }
 

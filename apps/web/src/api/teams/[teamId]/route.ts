@@ -5,7 +5,10 @@ import { json, notFound, ok, unauthorized } from '@/lib/response';
 import { canDeleteTeam, canUpdateTeam, canViewTeam } from '@/permissions';
 import { deleteTeam, getTeam, updateTeam } from '@/queries/prisma';
 
-export async function handleGET(request: Request, { params }: { params: Promise<{ teamId: string }> }) {
+export async function handleGET(
+  request: Request,
+  { params }: { params: Promise<{ teamId: string }> },
+) {
   const { auth, error } = await parseRequest(request);
 
   if (error) {
@@ -35,7 +38,10 @@ export async function handleGET(request: Request, { params }: { params: Promise<
   return json(team);
 }
 
-export async function handlePOST(request: Request, { params }: { params: Promise<{ teamId: string }> }) {
+export async function handlePOST(
+  request: Request,
+  { params }: { params: Promise<{ teamId: string }> },
+) {
   const schema = z.object({
     name: z.string().max(50).optional(),
     accessCode: z.string().max(50).optional(),
@@ -79,6 +85,18 @@ export async function handleDELETE(
   return ok();
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1]));
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handlePOST>[1]));
-export const DELETE = endpoint().handle((ctx) => handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleDELETE>[1]));
+export const GET = endpoint().handle(ctx =>
+  handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleGET
+  >[1]),
+);
+export const POST = endpoint().handle(ctx =>
+  handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handlePOST
+  >[1]),
+);
+export const DELETE = endpoint().handle(ctx =>
+  handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleDELETE
+  >[1]),
+);

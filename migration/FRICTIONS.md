@@ -161,3 +161,51 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Cost: 2 turns, 4 minutes
 - Workaround: the pages render the not-found UI themselves, and the website layout steps aside on their paths outside Cloud mode.
 - Suggested fix: none needed in the framework; the mapping could mention that a page-level `notFound()` replaces the layouts up to the boundary's.
+
+## F21: the files no entry reaches need a move of their own
+- When: 15:10 (turn ~165)
+- Category: tooling
+- What happened: once every route and page had moved, 89 files of the app's `src/` were still only in the Next.js app: unit tests of modules that moved (`lib/session.test.ts`, `store/*.test.ts`, ...), the tracker and recorder sources the rollup builds read, the SVG sources of `build:icons`, the test setup, an ambient `types/react-zen.d.ts`. The plan lists such files by kind, but `migrate` carries each only when named, one at a time, and the build tooling around them (Prisma schema, `db/`, `public/`, rollup configs, `scripts/`, Dockerfile) has no entry at all.
+- Cost: 4 turns, 8 minutes
+- Workaround: `git mv` of those files and folders into `apps/web`, by a short script.
+- Suggested fix: a `putnami next migrate --rest` (or the Finish step) that moves every file the app still holds that the project lacks, with the build files beside `package.json`.
+
+## F22: no hook runs the app's own build steps before the Putnami build
+- When: 15:12 (turn ~170)
+- Category: missing-feature
+- What happened: the Next.js `build` script ran `prisma generate`, the tracker and recorder rollup builds, the GeoIP download and the OpenAPI generation before `next build`. `putnami build` runs its own pipeline (generate, transpile, types, compile) and pre-build hooks only from extensions; a project has no place to declare a step of its own before it.
+- Cost: 2 turns, 5 minutes (reading the build documentation)
+- Workaround: `build:assets` in the project's `package.json` runs the same steps, and `build` runs `check:env build:assets check:db build:app`, where `build:app` is `putnami-build`.
+- Suggested fix: a project-level pre-build step in `putnami.json`, cached on declared inputs and outputs.
+
+## F23: the compiled executable's start check fails twice
+- When: 15:14 (turn ~176)
+- Category: error-message
+- What happened: `putnami build --compile` failed its start check first on `TypeError: undefined is not a constructor (evaluating 'new ZodLazy(...)')`, a module evaluated out of order in Bun's bundle; the message names the fix (`compileSplitting`). Then on `APP_SECRET must be set`: the start check runs the serve entry without the runtime environment, and the app checks its secret at start, as Next.js did outside its build phase.
+- Cost: 2 turns, 3 minutes
+- Workaround: `"compileSplitting": true` in `apps/web/putnami.json`; the secret check skipped when `PUTNAMI_START_CHECK` is set.
+- Suggested fix: both messages are good. The skill could mention `PUTNAMI_START_CHECK` beside the "runtime reads at load" rule.
+
+## F24: `extensions remove @putnami/next` leaves the deleted app in the workspace
+- When: 15:16 (turn ~180)
+- Category: tooling
+- What happened: after deleting `apps/umami`, `putnami extensions remove @putnami/next` removed the extension and its agent content but left `"includes": ["apps/umami", "apps/web"]` in `putnami.workspace.json`.
+- Cost: 1 turn, 1 minute
+- Workaround: removed the entry by hand.
+- Suggested fix: drop the includes whose directory no longer exists, or say so.
+
+## F25: the app's unit tests are moved but not adapted
+- When: 15:18 (turn ~186)
+- Category: tooling
+- What happened: `putnami test` failed: tests still import `@/app/api/.../route` and call `GET` (the codemod renamed it `handleGET` in the route, and rewrote such imports in app code, but not in tests no entry moved); tests still `vi.mock('next/navigation')` while the code imports `@/lib/navigation`; a test of `next.config` used `next/experimental/testing/server`; the test of `/q/[slug]` stayed in `src/app/(collect)/` with a stale mock path; tests of a page and an error boundary rendered the default export, now a `page()`/`error()` builder.
+- Cost: 4 turns, 8 minutes
+- Workaround: imports and mocks rewritten, the `next.config` test turned into a test of the Putnami rewrite, the components exported by name for the tests.
+- Suggested fix: apply the import and mock rewrites to the app's test files too, and move a route's test with its route.
+
+## F26: parallel and intercepting routes have no counterpart
+- When: 15:06 (turn ~150)
+- Category: missing-feature
+- What happened: the plan lists the `@modal` slot of the website layout, with `(.)sessions/[sessionId]` and `(.)replays/[sessionId]`, under "No counterpart": a client navigation from the sessions list opened the session in a modal over the list, and a full load opened the page.
+- Cost: 1 turn, 2 minutes (decision)
+- Workaround: accepted as a gap: a client navigation to a session or a replay renders its page. The session modal the app opens from the `session` query parameter is unchanged (and pinned by the oracle).
+- Suggested fix: a documented pattern for a modal route (location state, or a layout that renders the target route's component over its outlet).

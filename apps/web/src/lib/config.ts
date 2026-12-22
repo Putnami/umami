@@ -18,14 +18,16 @@ export type Config = {
  */
 export function getConfig(): Config {
   return {
-    cloudMode: !!(typeof process === "undefined" ? undefined : process.env.CLOUD_MODE),
-    faviconUrl: (typeof process === "undefined" ? undefined : process.env.FAVICON_URL),
-    linksUrl: (typeof process === "undefined" ? undefined : process.env.LINKS_URL),
-    pixelsUrl: (typeof process === "undefined" ? undefined : process.env.PIXELS_URL),
-    privateMode: !!(typeof process === "undefined" ? undefined : process.env.PRIVATE_MODE),
+    cloudMode: !!(typeof process === 'undefined' ? undefined : process.env.CLOUD_MODE),
+    faviconUrl: typeof process === 'undefined' ? undefined : process.env.FAVICON_URL,
+    linksUrl: typeof process === 'undefined' ? undefined : process.env.LINKS_URL,
+    pixelsUrl: typeof process === 'undefined' ? undefined : process.env.PIXELS_URL,
+    privateMode: !!(typeof process === 'undefined' ? undefined : process.env.PRIVATE_MODE),
     sessionDeletionEnabled: isRelationalOnly(),
-    telemetryDisabled: !!(typeof process === "undefined" ? undefined : process.env.DISABLE_TELEMETRY),
-    trackerScriptName: (typeof process === "undefined" ? undefined : process.env.TRACKER_SCRIPT_NAME),
-    updatesDisabled: !!(typeof process === "undefined" ? undefined : process.env.DISABLE_UPDATES),
+    telemetryDisabled: !!(typeof process === 'undefined'
+      ? undefined
+      : process.env.DISABLE_TELEMETRY),
+    trackerScriptName: typeof process === 'undefined' ? undefined : process.env.TRACKER_SCRIPT_NAME,
+    updatesDisabled: !!(typeof process === 'undefined' ? undefined : process.env.DISABLE_UPDATES),
   };
 }

@@ -1,7 +1,12 @@
 // The hooks of next/navigation the app uses, over the router of
 // @putnami/web.
-import { useLocation, useNavigate, useParams as useRouteParams, useRevalidator } from "@putnami/web";
-import { useMemo } from "react";
+import {
+  useLocation,
+  useNavigate,
+  useParams as useRouteParams,
+  useRevalidator,
+} from '@putnami/web';
+import { useMemo } from 'react';
 
 export type AppRouter = {
   push(href: string, options?: { scroll?: boolean }): void;
@@ -13,7 +18,7 @@ export type AppRouter = {
 };
 
 function isExternal(href: string): boolean {
-  return /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("//");
+  return /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('//');
 }
 
 export function useRouter(): AppRouter {

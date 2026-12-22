@@ -24,4 +24,4 @@ export async function handleGET(request: Request) {
   return json(teams);
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req));
+export const GET = endpoint().handle(ctx => handleGET(ctx.req));

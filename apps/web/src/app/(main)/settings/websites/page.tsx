@@ -1,7 +1,7 @@
 import { page, useParams, Title } from '@putnami/web';
 import { WebsitesSettingsPage } from './WebsitesSettingsPage';
 
-export default page().render(function () {
+export default page().render(() => {
   const { teamId } = useParams<{ teamId: string }>();
 
   return (

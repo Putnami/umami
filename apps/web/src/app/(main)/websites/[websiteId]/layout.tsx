@@ -3,7 +3,7 @@ import { WebsiteLayout } from '@/app/(main)/websites/[websiteId]/WebsiteLayout';
 
 // The @modal slot (intercepted session and replay routes) has no Putnami counterpart: a client
 // navigation to a session or a replay renders its page.
-export default layout().render(function () {
+export default layout().render(() => {
   const { websiteId } = useParams<{ websiteId: string }>();
   const { exists } = useLoaderData<{ exists: boolean }>();
   const { pathname } = useLocation();

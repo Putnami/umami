@@ -8,11 +8,11 @@ export function SimpleSharesTable(props: DataTableProps) {
     <SharedSharesTable
       data={props.data as any[]}
       renderActions={({ id, slug }) => (
-          <Row>
-            <SimpleShareEditButton shareId={id} />
-            <ShareDeleteButton shareId={id} slug={slug} />
-          </Row>
-        )}
+        <Row>
+          <SimpleShareEditButton shareId={id} />
+          <ShareDeleteButton shareId={id} slug={slug} />
+        </Row>
+      )}
     />
   );
 }

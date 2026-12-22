@@ -103,10 +103,12 @@ class UmamiRedisClient {
 }
 
 const REDIS = 'redis';
-const enabled = !!(typeof process === "undefined" ? undefined : process.env.REDIS_URL);
+const enabled = !!(typeof process === 'undefined' ? undefined : process.env.REDIS_URL);
 
 function getClient() {
-  const redis = new UmamiRedisClient((typeof process === "undefined" ? undefined : process.env.REDIS_URL));
+  const redis = new UmamiRedisClient(
+    typeof process === 'undefined' ? undefined : process.env.REDIS_URL,
+  );
   const originalConnect = redis.connect.bind(redis);
   let connectPromise: Promise<void> | null = null;
 

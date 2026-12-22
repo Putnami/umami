@@ -1,7 +1,7 @@
 import { page, useParams, Title } from '@putnami/web';
 import { ReplaysPage } from './ReplaysPage';
 
-export default page().render(function () {
+export default page().render(() => {
   const { websiteId } = useParams<{ websiteId: string }>();
 
   return (

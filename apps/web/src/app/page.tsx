@@ -6,7 +6,7 @@ import { useRouter } from '@/lib/navigation';
 import { useEffect } from 'react';
 import { page } from '@putnami/web';
 
-export default page().render(function RootPage() {
+export function RootPage() {
   const router = useRouter();
 
   useEffect(() => {
@@ -23,4 +23,6 @@ export default page().render(function RootPage() {
   }, [router]);
 
   return null;
-});
+}
+
+export default page().render(RootPage);

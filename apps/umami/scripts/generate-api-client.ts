@@ -16,7 +16,8 @@ import openapiTS, { astToString } from 'openapi-typescript';
 const execFileAsync = promisify(execFile);
 const projectRoot = process.cwd();
 const specFile = path.join(projectRoot, 'public', 'openapi.json');
-const outputDir = path.join(projectRoot, 'packages', 'api-client', 'src', 'generated');
+// The workspace packages stay at the repository root, two levels up from the app.
+const outputDir = path.join(projectRoot, '..', '..', 'packages', 'api-client', 'src', 'generated');
 const check = process.argv.includes('--check');
 
 const HEADER = `// GENERATED FILE. DO NOT EDIT.
@@ -263,10 +264,17 @@ async function format(files: string[]) {
     process.platform === 'win32' ? 'biome.cmd' : 'biome',
   );
 
-  await execFileAsync(biome, ['format', '--write', '--files-max-size=5000000', ...files], {
-    cwd: projectRoot,
-    shell: process.platform === 'win32',
-  });
+  // The generated files live in a workspace package at the repository root, outside the
+  // app: run Biome from there with the app's configuration.
+  const configPath = path.join(projectRoot, 'biome.json');
+  await execFileAsync(
+    biome,
+    ['format', '--write', '--files-max-size=5000000', `--config-path=${configPath}`, ...files],
+    {
+      cwd: path.join(projectRoot, '..', '..'),
+      shell: process.platform === 'win32',
+    },
+  );
 }
 
 async function readExisting(file: string) {

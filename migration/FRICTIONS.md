@@ -33,3 +33,35 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Cost: 1 turn, 2 minutes (seen in the probe; the real run passes `--channel canary`)
 - Workaround: pass `--channel canary` explicitly, then `putnami install`.
 - Suggested fix: honor the workspace's channel (recorded by `init --channel`) in `projects create`, and run the install the sync needs instead of asking for it.
+
+## F5: the adoption drops `"type": "module"` from the root package.json
+- When: 14:27 (turn ~45)
+- Category: tooling
+- What happened: `putnami init --from next` moved the app to `apps/umami` and wrote a root `package.json` for the suites it kept at the root, without the app's `"type": "module"`. The API suite's config then failed to load: `SyntaxError: Cannot use 'import.meta' outside a module` (tests/api/paths.ts). The browser suite still ran.
+- Cost: 2 turns, 3 minutes
+- Workaround: add `"type": "module"` to the root package.json.
+- Suggested fix: carry `type` over to the root manifest when the suite files the adoption keeps at the root are ES modules.
+
+## F6: the adoption reports path rewrites it did not make
+- When: 14:29 (turn ~48)
+- Category: tooling
+- What happened: the adoption said "these files of the app name a folder of a workspace package that stays at the root, which they now reach as ../../: apps/umami/package.json, apps/umami/scripts/generate-api-client.ts", but neither file changed: `build:packages` still filtered `./packages/**` (so it built nothing) and the API client generator wrote a stray `apps/umami/packages/api-client/src/generated/` during `putnami build`. Once pointed at the root, the generator's `biome format` crashed ("Biome encountered an unexpected error"), since `biome.json` moved with the app and Biome ran from the app on files outside it.
+- Cost: 4 turns, 6 minutes
+- Workaround: `../../packages` in both places, and Biome run from the repository root with `--config-path` of the app's `biome.json`.
+- Suggested fix: make the rewrite the message announces, or word the message as a list of files to edit by hand.
+
+## F7: `putnami build,test,lint` fails on the app's own lint
+- When: 14:24 (turn ~40)
+- Category: convention
+- What happened: the skill's step 1 says `putnami build,test,lint` "must pass before anything else moves". It fails on `biome lint .` (9 errors), which fails the same way on the starting commit: a pre-existing state of the app, not caused by the adoption. `putnami test` and `putnami build` pass.
+- Cost: 2 turns, 4 minutes
+- Workaround: checked the starting commit, went on with build and test green, lint red as before.
+- Suggested fix: the skill could say to compare with the starting commit when a step fails, rather than require green.
+
+## F8: the Next.js standalone output moves after the adoption
+- When: 14:25 (turn ~42)
+- Category: tooling
+- What happened: with the workspace root above the app, `next build` traces from the repository root and writes `.next/standalone/apps/umami/server.js` instead of `.next/standalone/server.js`; the `Dockerfile` (moved with the app) copies the old layout. The adoption does not mention it.
+- Cost: 1 turn, 2 minutes (local start script adjusted; the Dockerfile is left to the Finish step)
+- Workaround: start the server from the new path.
+- Suggested fix: list the deployment files that name `.next/standalone` among the files to check after the move.

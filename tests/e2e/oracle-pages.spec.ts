@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { uuid } from '../../src/lib/crypto';
+import { uuid } from '../../apps/umami/src/lib/crypto';
 import { type Auth, authHeaders, deleteWebsite, loginPage, loginViaApi, umamiUser } from './helpers';
 
 // Characterization of the pages: each one renders, with its document title and heading, for a

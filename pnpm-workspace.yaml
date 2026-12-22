@@ -14,6 +14,7 @@ minimumReleaseAgeExclude:
   - '@umami/react-zen'
   - cn@0.2.6
   - '@umami/api-client@0.81.0'
+  - '@putnami/*'
 
 # Security floors for transitive dependencies whose parents still allow affected versions.
 overrides:
@@ -55,3 +56,8 @@ overrides:
   'd3-zoom>d3-drag': ^3.0.0
   'd3-zoom>d3-selection': ^3.0.0
   'd3-zoom>d3-transition': ^3.0.1
+catalog:
+  '@putnami/application': 0.8.0-20261222135559-f2e743d7c
+  '@putnami/runtime': 0.8.0-20261222135559-f2e743d7c
+  '@putnami/ui': 0.8.0-20261222135559-f2e743d7c
+  '@putnami/web': 0.8.0-20261222135559-f2e743d7c

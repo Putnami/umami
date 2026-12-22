@@ -5,7 +5,6 @@ import { getAppSecret } from '@/lib/app-secret';
 import { getContentSecurityPolicy } from '@/lib/csp';
 import { flagsDiscovery } from '@/lib/flags-discovery';
 import { httpConfig, rewrites } from '@/lib/http-config';
-import { nextBridge } from '@/lib/next-bridge';
 
 // Was instrumentation.ts: deployment secrets are required when the server starts, not while
 // the build checks that the executable starts (as Next.js skipped its production build phase).
@@ -30,7 +29,6 @@ export const app = () =>
         })
         .use(httpConfig)
         .use(flagsDiscovery)
-        .use(nextBridge)
         .rewrite(rewrites),
     )
     .use(api({ prefix: '/api' }))

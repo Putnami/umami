@@ -163,7 +163,7 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: none needed in the framework; the mapping could mention that a page-level `notFound()` replaces the layouts up to the boundary's.
 
 ## F21: the files no entry reaches need a move of their own
-- When: 15:10 (turn ~165)
+- When: 15:09 (turn ~165)
 - Category: tooling
 - What happened: once every route and page had moved, 89 files of the app's `src/` were still only in the Next.js app: unit tests of modules that moved (`lib/session.test.ts`, `store/*.test.ts`, ...), the tracker and recorder sources the rollup builds read, the SVG sources of `build:icons`, the test setup, an ambient `types/react-zen.d.ts`. The plan lists such files by kind, but `migrate` carries each only when named, one at a time, and the build tooling around them (Prisma schema, `db/`, `public/`, rollup configs, `scripts/`, Dockerfile) has no entry at all.
 - Cost: 4 turns, 8 minutes
@@ -171,7 +171,7 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: a `putnami next migrate --rest` (or the Finish step) that moves every file the app still holds that the project lacks, with the build files beside `package.json`.
 
 ## F22: no hook runs the app's own build steps before the Putnami build
-- When: 15:12 (turn ~170)
+- When: 15:13 (turn ~172)
 - Category: missing-feature
 - What happened: the Next.js `build` script ran `prisma generate`, the tracker and recorder rollup builds, the GeoIP download and the OpenAPI generation before `next build`. `putnami build` runs its own pipeline (generate, transpile, types, compile) and pre-build hooks only from extensions; a project has no place to declare a step of its own before it.
 - Cost: 2 turns, 5 minutes (reading the build documentation)
@@ -179,7 +179,7 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: a project-level pre-build step in `putnami.json`, cached on declared inputs and outputs.
 
 ## F23: the compiled executable's start check fails twice
-- When: 15:14 (turn ~176)
+- When: 15:15 (turn ~176)
 - Category: error-message
 - What happened: `putnami build --compile` failed its start check first on `TypeError: undefined is not a constructor (evaluating 'new ZodLazy(...)')`, a module evaluated out of order in Bun's bundle; the message names the fix (`compileSplitting`). Then on `APP_SECRET must be set`: the start check runs the serve entry without the runtime environment, and the app checks its secret at start, as Next.js did outside its build phase.
 - Cost: 2 turns, 3 minutes
@@ -187,7 +187,7 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: both messages are good. The skill could mention `PUTNAMI_START_CHECK` beside the "runtime reads at load" rule.
 
 ## F24: `extensions remove @putnami/next` leaves the deleted app in the workspace
-- When: 15:16 (turn ~180)
+- When: 15:11 (turn ~168)
 - Category: tooling
 - What happened: after deleting `apps/umami`, `putnami extensions remove @putnami/next` removed the extension and its agent content but left `"includes": ["apps/umami", "apps/web"]` in `putnami.workspace.json`.
 - Cost: 1 turn, 1 minute

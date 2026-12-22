@@ -24,4 +24,6 @@ export function RouteError({ error: routeError, reset }: { error: unknown; reset
 }
 
 // Next.js reset() re-rendered the segment; a reload does the same here.
-export default error().render(() => <RouteError error={useRouteError()} reset={() => window.location.reload()} />);
+export default error().render(() => (
+  <RouteError error={useRouteError()} reset={() => window.location.reload()} />
+));

@@ -3,10 +3,10 @@ import { Suspense } from 'react';
 import { SSOPage } from './SSOPage';
 
 export default page().render(() => (
-    <>
-      <Title>Umami</Title>
-      <Suspense>
-        <SSOPage />
-      </Suspense>
-    </>
-  ));
+  <>
+    <Title>Umami</Title>
+    <Suspense>
+      <SSOPage />
+    </Suspense>
+  </>
+));

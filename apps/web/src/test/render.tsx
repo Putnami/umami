@@ -8,7 +8,7 @@ import {
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { RouterProvider, ZenProvider } from '@umami/react-zen';
-import { NextIntlClientProvider } from 'next-intl';
+import { IntlProvider } from 'use-intl';
 import type { ReactElement, ReactNode } from 'react';
 import { FlagsContext } from '@/components/hooks/useFlag';
 import { type FlagValues, getDefaultFlagValues } from '@/lib/flags';
@@ -53,9 +53,9 @@ function TestProviders({
     <FlagsContext.Provider value={{ ...getDefaultFlagValues(), ...flags }}>
       <ZenProvider>
         <RouterProvider>
-          <NextIntlClientProvider locale={locale} messages={messages} onError={() => null}>
+          <IntlProvider locale={locale} messages={messages} onError={() => null}>
             <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-          </NextIntlClientProvider>
+          </IntlProvider>
         </RouterProvider>
       </ZenProvider>
     </FlagsContext.Provider>

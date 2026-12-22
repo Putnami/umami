@@ -35,7 +35,7 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: honor the workspace's channel (recorded by `init --channel`) in `projects create`, and run the install the sync needs instead of asking for it.
 
 ## F5: the adoption drops `"type": "module"` from the root package.json
-- When: 14:27 (turn ~45)
+- When: 14:24 (turn ~45)
 - Category: tooling
 - What happened: `putnami init --from next` moved the app to `apps/umami` and wrote a root `package.json` for the suites it kept at the root, without the app's `"type": "module"`. The API suite's config then failed to load: `SyntaxError: Cannot use 'import.meta' outside a module` (tests/api/paths.ts). The browser suite still ran.
 - Cost: 2 turns, 3 minutes
@@ -43,7 +43,7 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: carry `type` over to the root manifest when the suite files the adoption keeps at the root are ES modules.
 
 ## F6: the adoption reports path rewrites it did not make
-- When: 14:26 (turn ~48)
+- When: 14:25 (turn ~48)
 - Category: tooling
 - What happened: the adoption said "these files of the app name a folder of a workspace package that stays at the root, which they now reach as ../../: apps/umami/package.json, apps/umami/scripts/generate-api-client.ts", but neither file changed: `build:packages` still filtered `./packages/**` (so it built nothing) and the API client generator wrote a stray `apps/umami/packages/api-client/src/generated/` during `putnami build`. Once pointed at the root, the generator's `biome format` crashed ("Biome encountered an unexpected error"), since `biome.json` moved with the app and Biome ran from the app on files outside it.
 - Cost: 4 turns, 6 minutes
@@ -51,7 +51,7 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: make the rewrite the message announces, or word the message as a list of files to edit by hand.
 
 ## F7: `putnami build,test,lint` fails on the app's own lint
-- When: 14:24 (turn ~40)
+- When: 14:21 (turn ~40)
 - Category: convention
 - What happened: the skill's step 1 says `putnami build,test,lint` "must pass before anything else moves". It fails on `biome lint .` (9 errors), which fails the same way on the starting commit: a pre-existing state of the app, not caused by the adoption. `putnami test` and `putnami build` pass.
 - Cost: 2 turns, 4 minutes
@@ -59,7 +59,7 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: the skill could say to compare with the starting commit when a step fails, rather than require green.
 
 ## F8: the Next.js standalone output moves after the adoption
-- When: 14:25 (turn ~42)
+- When: 14:22 (turn ~42)
 - Category: tooling
 - What happened: with the workspace root above the app, `next build` traces from the repository root and writes `.next/standalone/apps/umami/server.js` instead of `.next/standalone/server.js`; the `Dockerfile` (moved with the app) copies the old layout. The adoption does not mention it.
 - Cost: 1 turn, 2 minutes (local start script adjusted; the Dockerfile is left to the Finish step)
@@ -67,7 +67,7 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: list the deployment files that name `.next/standalone` among the files to check after the move.
 
 ## F9: migrated code imports `@/` but the project's tsconfig does not map it
-- When: 14:39 (turn ~85)
+- When: 14:38 (turn ~85)
 - Category: tooling
 - What happened: after migrating the 163 route handlers, `putnami serve` failed in its generate step: `src/main.ts: Cannot find package '@/lib' imported from /home/user/umami/apps/web/src/main.ts`. The copied modules import through the app's `@/` alias, which tooling.md says the project's `tsconfig.json` maps; the template's `tsconfig.json` has no `paths`, and `migrate` did not add it.
 - Cost: 1 turn, 2 minutes
@@ -75,7 +75,7 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: have the first `migrate` write the alias and the app's compiler options into the project's `tsconfig.json`.
 
 ## F10: the build loads the route modules, and Prisma's client was created at module load
-- When: 14:40 (turn ~87)
+- When: 14:39 (turn ~87)
 - Category: convention
 - What happened: `putnami serve` failed: `inspect typed API route module src/routes/mcp/route.ts: DATABASE_URL is not set`. The plan's guided steps named eight modules that read the environment at load (clickhouse, kafka, redis, cors, ...) but not `src/lib/prisma.ts`, which throws when it creates its client at load. The error message itself is clear and names the variables.
 - Cost: 2 turns, 3 minutes
@@ -83,7 +83,7 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: the plan's "runtime reads at load" scan could follow a module-level call into the function it calls (`getClient()` reads `process.env.DATABASE_URL` and throws).
 
 ## F11: Putnami's default security headers differ from what Next.js sent
-- When: 14:43 (turn ~92)
+- When: 14:41 (turn ~92)
 - Category: convention
 - What happened: Putnami adds `X-Frame-Options: DENY`, a `Permissions-Policy` and its own strict CSP (`frame-ancestors 'none'`) to every answer, its automatic `OPTIONS` answers included. Umami's share pages are meant to be embedded (`frame-ancestors 'self' $ALLOWED_FRAME_URLS`), and Next.js sent no `X-Frame-Options`. The plan lists `headers` of next.config but not this difference of defaults.
 - Cost: 1 turn, 3 minutes
@@ -91,7 +91,7 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: the plan could say which default headers of Putnami Next.js did not send, next to the `headers` key.
 
 ## F12: the `next/link` codemod changes the import but not the props
-- When: 14:51 (turn ~100)
+- When: 14:46 (turn ~100)
 - Category: tooling
 - What happened: `putnami build --projects web` failed on three type errors: the app's `Link` wrapper now wraps `Link` of `@putnami/web` but still passes `href`, a boolean `prefetch` and `scroll`; mapping.md says `href` becomes `to`.
 - Cost: 2 turns, 4 minutes
@@ -99,9 +99,65 @@ One entry per friction, written when it happened. Times are UTC, on 2026-12-22.
 - Suggested fix: rewrite the props with the import, or flag a wrapper component as a guided step.
 
 ## F13: scripts copied by `migrate` are not ES modules for `tsx`
-- When: 14:55 (turn ~106)
+- When: 14:49 (turn ~106)
 - Category: tooling
 - What happened: `putnami next migrate apps/umami/scripts/generate-openapi.ts` copied it to `apps/web/src/scripts/`, but the project's `package.json` has no `"type": "module"`, so `tsx` (the app's runner for scripts) refused its top-level `await`.
 - Cost: 1 turn, 1 minute
 - Workaround: run the scripts with `bun`, which the project already uses.
 - Suggested fix: say how the project runs the app's scripts once copied (a `package.json` script with `bun`).
+
+## F14: page titles are not converted, although the reference says they are
+- When: 14:58 (turn ~121)
+- Category: tooling
+- What happened: after `migrate --apply` on the 6 layouts and 64 pages, 60 pages still exported `metadata` (`import type { Metadata } from 'next'`), with "exports metadata: render <Title> and <Meta> of @putnami/web" left by hand. pages.md says "`migrate` turns a `metadata` export that holds only a title into `withTitle()` of `src/lib/page-title.tsx`"; no such file was written. The title templates of the layouts (`%s | Settings | Umami`) were left too.
+- Cost: 3 turns, 6 minutes (a script that composes each page's title with the nearest layout's template, as Next.js does, and renders `<Title>`; it broke one page whose JSX held a `;`, fixed by hand)
+- Workaround: the script, kept out of the repository.
+- Suggested fix: ship the `withTitle()` codemod the reference describes, or correct the reference.
+
+## F15: the template's not-found page blocks the app's
+- When: 14:58 (turn ~121)
+- Category: tooling
+- What happened: `migrate` of the pages said "apps/web/src/app/not-found.tsx exists already; nothing written", so the project kept the template's "404 / Page not found" page instead of Umami's. The skill's step 3 says to delete the template's example pages and `layout.tsx`, not `not-found.tsx` or `error.tsx`.
+- Cost: 1 turn, 2 minutes
+- Workaround: Umami's not-found UI, wrapped in `notFound().render()` by hand.
+- Suggested fix: list `not-found.tsx` and `error.tsx` among the template files to delete when the app has its own, or let `migrate` replace a file the template wrote.
+
+## F16: public values must be literals in `conf/.env.yaml`
+- When: 15:00 (turn ~126)
+- Category: missing-feature
+- What happened: Next.js inlined `env` of next.config at build time from the build's environment (`API_URL`, `BASE_PATH`, `CLOUD_MODE`, `CLOUD_URL`, `DEFAULT_LOCALE`, ...). `putnami.react.public` takes literal strings only: "a value that reads a variable (`${BASE_PATH}`) fails the build".
+- Cost: 1 turn, 2 minutes
+- Workaround: the default values (empty, and the app version), with a comment that a deployment setting them edits the file before the build.
+- Suggested fix: allow a public value to come from the build's environment, as Next.js did.
+
+## F17: `next-intl` is not in the plan
+- When: 15:00 (turn ~127)
+- Category: tooling
+- What happened: 14 modules import `next-intl` (`useTranslations`, `NextIntlClientProvider`) and the Next.js app has `src/i18n/request.ts` for `next-intl/plugin`. The plan names neither, and `migrate` added `next-intl` to the project's dependencies as a plain package.
+- Cost: 1 turn, 2 minutes
+- Workaround: `use-intl`, the framework-free core of `next-intl` at the same version, with `IntlProvider` for `NextIntlClientProvider`; the hooks keep their names.
+- Suggested fix: map `next-intl` to `use-intl` in the codemods, and its plugin to nothing.
+
+## F18: Bun's client build resolves `punycode` to its Node polyfill
+- When: 15:01 (turn ~129)
+- Category: tooling
+- What happened: `React build failed ... Browser polyfill for module "node:punycode" doesn't have a matching export named "toUnicode"` at `import { toUnicode } from 'punycode'`. The app depends on the npm `punycode` package, which webpack resolved; `migrate` did not add it to the project.
+- Cost: 1 turn, 2 minutes
+- Workaround: `import { toUnicode } from 'punycode/'`, the form the package documents for this case, and `putnami deps add punycode`.
+- Suggested fix: prefer a dependency the project declares over a builtin of the same name in the client build, or flag the import.
+
+## F19: ambient declarations are not copied
+- When: 15:02 (turn ~131)
+- Category: tooling
+- What happened: the type-check failed on `window.umami` (11 errors) and module declarations: `src/declaration.d.ts` and `src/tracker/index.d.ts` declare them, and no import reaches a `.d.ts`, so `migrate` never copied them.
+- Cost: 1 turn, 2 minutes
+- Workaround: copied both by hand.
+- Suggested fix: copy the `.d.ts` files the app's `tsconfig.json` includes with the first move.
+
+## F20: `notFound()` in a page has no one-to-one counterpart
+- When: 15:03 (turn ~133)
+- Category: convention
+- What happened: two Cloud-only pages call `notFound()` outside Cloud mode. Next.js rendered the root not-found UI in place of the website layout, with status 200 and the page's title. In Putnami a loader's 404 renders the not-found page with status 404, and the oracle pins the visible result and status.
+- Cost: 2 turns, 4 minutes
+- Workaround: the pages render the not-found UI themselves, and the website layout steps aside on their paths outside Cloud mode.
+- Suggested fix: none needed in the framework; the mapping could mention that a page-level `notFound()` replaces the layouts up to the boundary's.

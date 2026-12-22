@@ -1,4 +1,4 @@
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { labels, messages } from '@/components/messages';
 import type { ApiError } from '@/lib/types';
 

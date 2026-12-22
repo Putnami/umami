@@ -5,7 +5,7 @@ import { evaluate, type flag } from 'flags/next';
  * e.g. `FEATURE_FLAGS=example,other`. Whitespace and case are ignored.
  */
 export function isFeatureEnabled(key: string): boolean {
-  return (process.env.FEATURE_FLAGS ?? '')
+  return ((typeof process === "undefined" ? undefined : process.env.FEATURE_FLAGS) ?? '')
     .split(',')
     .map(value => value.trim().toLowerCase())
     .filter(Boolean)

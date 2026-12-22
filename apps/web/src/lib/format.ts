@@ -1,4 +1,5 @@
-import { toUnicode } from 'punycode';
+// 'punycode/' names the npm package: Bun's client build maps a bare 'punycode' to its Node polyfill.
+import { toUnicode } from 'punycode/';
 import { DEFAULT_CURRENCY } from './constants';
 
 export function parseTime(val: number) {

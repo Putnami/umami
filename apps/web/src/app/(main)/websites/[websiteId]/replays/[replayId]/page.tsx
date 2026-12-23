@@ -1,0 +1,10 @@
+import { page, useParams } from '@putnami/web';
+import { withTitle } from '@/lib/page-title';
+import { ReplayPlayback } from './ReplayPlayback';
+
+export default page().render(withTitle('Session Replay | Umami', function () {
+  const { websiteId, replayId } = useParams<{ websiteId: string; replayId: string }>();
+
+  return <ReplayPlayback websiteId={websiteId} replayId={replayId} />;
+}));
+

@@ -1,5 +1,5 @@
 export function getAppSecret(): string {
-  const value = process.env.APP_SECRET;
+  const value = (typeof process === "undefined" ? undefined : process.env.APP_SECRET);
 
   if (!value?.trim() || value.trim() === 'replace-me-with-a-random-string') {
     throw new Error(

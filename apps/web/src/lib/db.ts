@@ -9,7 +9,7 @@ export const KAFKA_PRODUCER = 'kafka-producer';
   return Number(this);
 };
 
-export function getDatabaseType(url = process.env.DATABASE_URL) {
+export function getDatabaseType(url = (typeof process === "undefined" ? undefined : process.env.DATABASE_URL)) {
   const type = url?.split(':')[0];
 
   if (type === 'postgres') {
@@ -20,11 +20,11 @@ export function getDatabaseType(url = process.env.DATABASE_URL) {
 }
 
 export function isRelationalOnly() {
-  return !process.env.CLICKHOUSE_URL && getDatabaseType() === POSTGRESQL;
+  return !(typeof process === "undefined" ? undefined : process.env.CLICKHOUSE_URL) && getDatabaseType() === POSTGRESQL;
 }
 
 export async function runQuery(queries: any) {
-  if (process.env.CLICKHOUSE_URL) {
+  if ((typeof process === "undefined" ? undefined : process.env.CLICKHOUSE_URL)) {
     if (queries[KAFKA]) {
       return queries[KAFKA]();
     }

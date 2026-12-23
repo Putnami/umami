@@ -731,7 +731,7 @@ async function executeRawQuery(
   name?: string,
   write = false,
 ): Promise<any> {
-  if (process.env.LOG_QUERY) {
+  if ((typeof process === "undefined" ? undefined : process.env.LOG_QUERY)) {
     log('QUERY:\n', sql);
     log('PARAMETERS:\n', data);
     log('NAME:\n', name);
@@ -750,7 +750,7 @@ async function executeRawQuery(
   });
 
   const queryClient = getRawQueryClient(client, {
-    useReplica: !!process.env.DATABASE_REPLICA_URL,
+    useReplica: !!(typeof process === "undefined" ? undefined : process.env.DATABASE_REPLICA_URL),
     write,
   });
 
@@ -866,7 +866,7 @@ function transaction(input: any, options?: any) {
 }
 
 export function getSchema() {
-  const databaseUrl = process.env.DATABASE_URL;
+  const databaseUrl = (typeof process === "undefined" ? undefined : process.env.DATABASE_URL);
 
   if (!databaseUrl) {
     throw new Error('DATABASE_URL is not set.');
@@ -878,9 +878,9 @@ export function getSchema() {
 }
 
 function getClient() {
-  const url = process.env.DATABASE_URL;
-  const replicaUrl = process.env.DATABASE_REPLICA_URL;
-  const logQuery = process.env.LOG_QUERY;
+  const url = (typeof process === "undefined" ? undefined : process.env.DATABASE_URL);
+  const replicaUrl = (typeof process === "undefined" ? undefined : process.env.DATABASE_REPLICA_URL);
+  const logQuery = (typeof process === "undefined" ? undefined : process.env.LOG_QUERY);
 
   if (!url) {
     throw new Error('DATABASE_URL is not set.');

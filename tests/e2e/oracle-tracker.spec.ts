@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { uuid } from '../../src/lib/crypto';
+import { uuid } from '../../apps/umami/src/lib/crypto';
 import { type Auth, authHeaders, loginViaApi, umamiUser } from './helpers';
 
 // Characterization of collection: the tracker script, loaded by a third-party page,

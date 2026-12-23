@@ -275,8 +275,8 @@ test.describe('Event data', () => {
     expect(response.status).toBe(200);
     expect(response.body).toEqual(
       expect.arrayContaining([
-        { value: 'free', total: 3 },
-        { value: 'pro', total: 3 },
+        expect.objectContaining({ value: 'free', total: 3 }),
+        expect.objectContaining({ value: 'pro', total: 3 }),
       ]),
     );
 

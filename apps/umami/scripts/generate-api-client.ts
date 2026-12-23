@@ -263,7 +263,11 @@ async function format(files: string[]) {
     process.platform === 'win32' ? 'biome.cmd' : 'biome',
   );
 
-  await execFileAsync(biome, ['format', '--write', '--files-max-size=5000000', ...files], {
+  // The generated files live in packages/api-client, outside the app's Biome root: Biome's
+  // VCS ignore handling rejects paths outside its root, so it is turned off for them.
+  const args = ['format', '--write', '--vcs-enabled=false', '--files-max-size=5000000'];
+
+  await execFileAsync(biome, [...args, ...files], {
     cwd: projectRoot,
     shell: process.platform === 'win32',
   });

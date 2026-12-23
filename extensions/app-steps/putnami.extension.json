@@ -1,0 +1,23 @@
+{
+  "name": "app/steps",
+  "cliContract": 14,
+  "commands": {
+    "app-generate": {
+      "description": "Run what the Next.js app's build script ran before next build.",
+      "run": [{ "id": "generate", "task": "generate" }]
+    }
+  },
+  "tasks": {
+    "generate": {
+      "description": "Generate the Prisma client, build the tracker and recorder scripts, the geo database, the OpenAPI document, the API client and the workspace packages.",
+      "kind": "command",
+      "command": "sh",
+      "args": [
+        "-c",
+        "pnpm run build:db && pnpm run build:tracker && pnpm run build:recorder && pnpm run build:geo && pnpm run build:openapi && pnpm run build:packages"
+      ],
+      "cwd": "{projectRoot}",
+      "cache": { "enabled": false }
+    }
+  }
+}

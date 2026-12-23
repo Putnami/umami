@@ -1,9 +1,9 @@
+import { endpoint } from '@putnami/application';
 import { z } from 'zod';
-import * as send from '../send/route';
 import { parseRequest } from '@/lib/request';
 import { json, serverError } from '@/lib/response';
 import { anyObjectParam } from '@/lib/schema';
-import { endpoint } from '@putnami/application';
+import * as send from '../send/route';
 
 const schema = z.array(anyObjectParam).max(500);
 
@@ -58,4 +58,4 @@ export async function handlePOST(request: Request) {
   }
 }
 
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req));
+export const POST = endpoint().handle(ctx => handlePOST(ctx.req));

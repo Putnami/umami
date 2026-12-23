@@ -124,6 +124,36 @@
     },
     {
       "match": "exact",
+      "path": "/android-chrome-192x192.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/android-chrome-192x192.png"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/android-chrome-512x512.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/android-chrome-512x512.png"
+      }
+    },
+    {
+      "match": "exact",
       "path": "/api/2fa/disable",
       "methods": [
         "POST"
@@ -2352,6 +2382,21 @@
     },
     {
       "match": "exact",
+      "path": "/apple-touch-icon.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/apple-touch-icon.png"
+      }
+    },
+    {
+      "match": "exact",
       "path": "/boards",
       "methods": [
         "GET",
@@ -2423,6 +2468,21 @@
         "package": "@putnami/web",
         "sourceKind": "file-route",
         "evidencePath": "src/app/(main)/boards/[boardId]/edit/page.tsx"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/browserconfig.xml",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/browserconfig.xml"
       }
     },
     {
@@ -2659,6 +2719,81 @@
       }
     },
     {
+      "match": "exact",
+      "path": "/datamaps.world.json",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/datamaps.world.json"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/favicon-16x16.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/favicon-16x16.png"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/favicon-32x32.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/favicon-32x32.png"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/favicon.ico",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/favicon.ico"
+      }
+    },
+    {
+      "match": "prefix",
+      "path": "/images/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "static-mount",
+        "evidencePath": "public/images"
+      }
+    },
+    {
       "match": "prefix",
       "path": "/intl/",
       "methods": [
@@ -2796,6 +2931,36 @@
       }
     },
     {
+      "match": "exact",
+      "path": "/mstile-150x150.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/mstile-150x150.png"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/openapi.json",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/openapi.json"
+      }
+    },
+    {
       "match": "template",
       "path": "/p/{slug}",
       "methods": [
@@ -2898,6 +3063,66 @@
         "package": "@putnami/web",
         "sourceKind": "static-mount",
         "evidencePath": ".gen/public/react"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/recorder.js",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/recorder.js"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/robots.txt",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/robots.txt"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/safari-pinned-tab.svg",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/safari-pinned-tab.svg"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/script.js",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/script.js"
       }
     },
     {
@@ -3048,6 +3273,21 @@
         "package": "@putnami/web",
         "sourceKind": "file-route",
         "evidencePath": "src/app/share/[slug]/[[...path]]/page.tsx"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/site.webmanifest",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/site.webmanifest"
       }
     },
     {

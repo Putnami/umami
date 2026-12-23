@@ -2,11 +2,9 @@ import { error, useRouteError } from '@putnami/web';
 import { Button, Column, Text } from '@umami/react-zen';
 import { useMessages } from '@/components/hooks';
 
-export default error().render(function RouteError() {
-  const routeError = useRouteError();
+export function RouteError({ error, reset }: { error: unknown; reset: () => void }) {
   const { t, messages, labels } = useMessages();
-  const digest =
-    routeError instanceof Error ? (routeError as Error & { digest?: string }).digest : undefined;
+  const digest = error instanceof Error ? (error as Error & { digest?: string }).digest : undefined;
 
   return (
     <Column
@@ -19,8 +17,12 @@ export default error().render(function RouteError() {
     >
       <h1>{t(messages.error)}</h1>
       {digest && <Text color="muted">{digest}</Text>}
-      {/* Next.js's reset() re-rendered the segment; a reload does the same here. */}
-      <Button onPress={() => window.location.reload()}>{t(labels.refresh)}</Button>
+      <Button onPress={() => reset()}>{t(labels.refresh)}</Button>
     </Column>
   );
+}
+
+export default error().render(function RouteErrorBoundary() {
+  // Next.js's reset() re-rendered the segment; a reload does the same here.
+  return <RouteError error={useRouteError()} reset={() => window.location.reload()} />;
 });

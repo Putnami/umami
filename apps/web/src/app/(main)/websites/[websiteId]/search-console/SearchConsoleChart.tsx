@@ -1,7 +1,7 @@
 import { useTheme } from '@umami/react-zen';
 import { format } from 'date-fns';
-import { useTranslations } from 'use-intl';
 import { useCallback, useMemo } from 'react';
+import { useTranslations } from 'use-intl';
 import { BarChart } from '@/components/charts/BarChart';
 import type { SearchConsoleRow } from '@/components/hooks';
 import { useLocale } from '@/components/hooks';

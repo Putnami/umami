@@ -731,7 +731,7 @@ async function executeRawQuery(
   name?: string,
   write = false,
 ): Promise<any> {
-  if ((typeof process === "undefined" ? undefined : process.env.LOG_QUERY)) {
+  if (typeof process === 'undefined' ? undefined : process.env.LOG_QUERY) {
     log('QUERY:\n', sql);
     log('PARAMETERS:\n', data);
     log('NAME:\n', name);
@@ -749,8 +749,8 @@ async function executeRawQuery(
     return `$${params.length}${type ?? ''}`;
   });
 
-  const queryClient = getRawQueryClient(client, {
-    useReplica: !!(typeof process === "undefined" ? undefined : process.env.DATABASE_REPLICA_URL),
+  const queryClient = getRawQueryClient(resolveClient(), {
+    useReplica: !!(typeof process === 'undefined' ? undefined : process.env.DATABASE_REPLICA_URL),
     write,
   });
 
@@ -775,20 +775,20 @@ async function pagedQuery<T>(model: string, criteria: T, filters?: QueryFilters)
 
   // Independent queries; run concurrently (mirrors pagedRawQuery).
   const [data, count] = await Promise.all([
-    client[model].findMany({
-    ...criteria,
-    ...{
-      ...(size > 0 && { take: +size, skip: +size * (+page - 1) }),
-      ...(orderBy && {
-        orderBy: [
-          {
-            [orderBy]: sortDescending ? 'desc' : 'asc',
-          },
-        ],
-      }),
-    },
-  }),
-    client[model].count({ where: (criteria as any).where }),
+    resolveClient()[model].findMany({
+      ...criteria,
+      ...{
+        ...(size > 0 && { take: +size, skip: +size * (+page - 1) }),
+        ...(orderBy && {
+          orderBy: [
+            {
+              [orderBy]: sortDescending ? 'desc' : 'asc',
+            },
+          ],
+        }),
+      },
+    }),
+    resolveClient()[model].count({ where: (criteria as any).where }),
   ]);
 
   return { data, count, page: +page, pageSize: size, orderBy, search };
@@ -862,11 +862,11 @@ function getSearchParameters(query: string, filters: Record<string, any>[]) {
 }
 
 function transaction(input: any, options?: any) {
-  return client.$transaction(input, options);
+  return resolveClient().$transaction(input, options);
 }
 
 export function getSchema() {
-  const databaseUrl = (typeof process === "undefined" ? undefined : process.env.DATABASE_URL);
+  const databaseUrl = typeof process === 'undefined' ? undefined : process.env.DATABASE_URL;
 
   if (!databaseUrl) {
     throw new Error('DATABASE_URL is not set.');
@@ -878,9 +878,9 @@ export function getSchema() {
 }
 
 function getClient() {
-  const url = (typeof process === "undefined" ? undefined : process.env.DATABASE_URL);
-  const replicaUrl = (typeof process === "undefined" ? undefined : process.env.DATABASE_REPLICA_URL);
-  const logQuery = (typeof process === "undefined" ? undefined : process.env.LOG_QUERY);
+  const url = typeof process === 'undefined' ? undefined : process.env.DATABASE_URL;
+  const replicaUrl = typeof process === 'undefined' ? undefined : process.env.DATABASE_REPLICA_URL;
+  const logQuery = typeof process === 'undefined' ? undefined : process.env.LOG_QUERY;
 
   if (!url) {
     throw new Error('DATABASE_URL is not set.');
@@ -933,19 +933,16 @@ function getClient() {
 // Created on first use: the Putnami build loads the route modules without the runtime
 // environment (DATABASE_URL), so the client cannot be made when this module loads.
 let lazyClient: ReturnType<typeof getClient> | undefined;
-const resolveClient = () =>
-  (lazyClient ??= (globalThis[PRISMA] || getClient()) as ReturnType<typeof getClient>);
 
-const client = new Proxy({} as ReturnType<typeof getClient>, {
-  get(_target, property) {
-    const target = resolveClient();
-    const value = Reflect.get(target, property);
-    return typeof value === 'function' ? value.bind(target) : value;
-  },
-});
+function resolveClient() {
+  lazyClient ??= (globalThis[PRISMA] || getClient()) as ReturnType<typeof getClient>;
+  return lazyClient;
+}
 
 export default {
-  client,
+  get client() {
+    return resolveClient();
+  },
   transaction,
   getAddIntervalQuery,
   getCastColumnQuery,

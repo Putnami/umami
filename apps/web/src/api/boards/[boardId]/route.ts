@@ -1,8 +1,9 @@
+import { endpoint } from '@putnami/application';
 import { z } from 'zod';
 import { BOARD_TYPES, normalizeBoardType } from '@/lib/boards';
-import type { BoardParameters } from '@/lib/types';
 import { parseRequest } from '@/lib/request';
 import { badRequest, json, ok, serverError, unauthorized } from '@/lib/response';
+import type { BoardParameters } from '@/lib/types';
 import {
   canDeleteBoard,
   canUpdateBoard,
@@ -11,9 +12,11 @@ import {
   hasValidBoardReports,
 } from '@/permissions';
 import { deleteBoard, getBoard, updateBoard } from '@/queries/prisma';
-import { endpoint } from '@putnami/application';
 
-export async function handleGET(request: Request, { params }: { params: Promise<{ boardId: string }> }) {
+export async function handleGET(
+  request: Request,
+  { params }: { params: Promise<{ boardId: string }> },
+) {
   const { auth, error } = await parseRequest(request);
 
   if (error) {
@@ -31,7 +34,10 @@ export async function handleGET(request: Request, { params }: { params: Promise<
   return json(board);
 }
 
-export async function handlePOST(request: Request, { params }: { params: Promise<{ boardId: string }> }) {
+export async function handlePOST(
+  request: Request,
+  { params }: { params: Promise<{ boardId: string }> },
+) {
   const schema = z.object({
     type: z
       .enum([
@@ -111,6 +117,18 @@ export async function handleDELETE(
   return ok();
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1]));
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handlePOST>[1]));
-export const DELETE = endpoint().handle((ctx) => handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleDELETE>[1]));
+export const GET = endpoint().handle(ctx =>
+  handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleGET
+  >[1]),
+);
+export const POST = endpoint().handle(ctx =>
+  handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handlePOST
+  >[1]),
+);
+export const DELETE = endpoint().handle(ctx =>
+  handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleDELETE
+  >[1]),
+);

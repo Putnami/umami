@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest';
 import { render, screen } from '@/test/render';
-import RouteError from './error';
+import { RouteError } from './error';
 
 test('renders a generic error state with a retry action and no internal details', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {});

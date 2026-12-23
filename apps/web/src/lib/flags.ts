@@ -17,7 +17,7 @@ export function isFeatureEnabled(key: string): boolean {
  *
  * Every flag must have a `defaultValue` so the app keeps working if a flag cannot be evaluated.
  */
-export const flags: Record<string, { defaultValue: boolean }> = {};
+export const flags: Record<string, { key: string; defaultValue: boolean }> = {};
 
 export type FlagKey = keyof typeof flags;
 

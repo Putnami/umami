@@ -2,9 +2,10 @@ import { page, useParams } from '@putnami/web';
 import { withTitle } from '@/lib/page-title';
 import { RealtimePage } from './RealtimePage';
 
-export default page().render(withTitle('Real-time | Umami', function () {
-  const { websiteId } = useParams<{ websiteId: string }>();
+export default page().render(
+  withTitle('Real-time | Umami', () => {
+    const { websiteId } = useParams<{ websiteId: string }>();
 
-  return <RealtimePage websiteId={websiteId} />;
-}));
-
+    return <RealtimePage websiteId={websiteId} />;
+  }),
+);

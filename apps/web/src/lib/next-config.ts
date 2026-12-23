@@ -40,7 +40,10 @@ function buildRules() {
   ];
 
   if (env['FORCE_SSL']) {
-    defaultHeaders.push(['Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload']);
+    defaultHeaders.push([
+      'Strict-Transport-Security',
+      'max-age=63072000; includeSubDomains; preload',
+    ]);
   }
 
   const trackerHeaders: [string, string][] = [
@@ -106,7 +109,7 @@ function buildRules() {
     return match ? match[1] || '/' : undefined;
   });
 
-  return { headers, rewrites };
+  return { headers, rewrites, trackerHeaders };
 }
 
 const REDIRECTS: [RegExp, (m: RegExpExecArray) => string][] = [
@@ -125,9 +128,29 @@ function pathOf(ctx: HttpRequestContext) {
   return new URL(ctx.req.url).pathname;
 }
 
-/** The redirects of next.config.ts: temporary (307), the query kept. */
+/**
+ * The redirects of next.config.ts: temporary (307), the query kept. With the runtime
+ * rules of the Docker image's Next.js middleware (docker/proxy.ts): TRACKER_SCRIPT_URL
+ * serves the tracker from another URL, and DISABLE_LOGIN refuses the login page.
+ */
 export const nextRedirects: HttpMiddleware = async (ctx, next) => {
   const path = pathOf(ctx);
+  const scriptUrl = process.env['TRACKER_SCRIPT_URL'];
+
+  if (scriptUrl && path === TRACKER_SCRIPT) {
+    const upstream = await fetch(scriptUrl);
+    const answer = HttpResponse.from(upstream);
+
+    for (const [name, value] of getRules().trackerHeaders) {
+      answer.setHeader(name, value);
+    }
+
+    return answer;
+  }
+
+  if (process.env['DISABLE_LOGIN'] && path === '/login') {
+    return new HttpResponse('Access denied', { status: 403 });
+  }
 
   for (const [pattern, target] of REDIRECTS) {
     const match = pattern.exec(path);

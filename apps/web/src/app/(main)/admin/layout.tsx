@@ -2,11 +2,16 @@ import { layout, Outlet } from '@putnami/web';
 import { withTitle } from '@/lib/page-title';
 import { AdminLayout } from './AdminLayout';
 
-export default layout().render(withTitle('Admin | Umami', function () {
-  if (process.env.cloudMode) {
-    return null;
-  }
+export default layout().render(
+  withTitle('Admin | Umami', () => {
+    if (process.env.cloudMode) {
+      return null;
+    }
 
-  return <AdminLayout><Outlet /></AdminLayout>;
-}));
-
+    return (
+      <AdminLayout>
+        <Outlet />
+      </AdminLayout>
+    );
+  }),
+);

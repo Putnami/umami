@@ -1,5 +1,5 @@
-import NextLink from '@/lib/link';
 import { type ComponentPropsWithoutRef, forwardRef } from 'react';
+import NextLink from '@/lib/link';
 
 export type LinkProps = ComponentPropsWithoutRef<typeof NextLink>;
 const cloudMode = !!process.env.cloudMode;

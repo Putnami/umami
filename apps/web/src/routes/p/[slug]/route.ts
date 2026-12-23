@@ -1,14 +1,16 @@
-
-import { handlePOST as POST } from '../../../api/send/route';
+import { endpoint } from '@putnami/application';
 import type { Pixel } from '@/generated/prisma/client';
 import redis from '@/lib/redis';
 import { notFound } from '@/lib/response';
 import { findPixel } from '@/queries/prisma';
-import { endpoint } from '@putnami/application';
+import { handlePOST as POST } from '../../../api/send/route';
 
 const image = Buffer.from('R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw', 'base64');
 
-export async function handleGET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
+export async function handleGET(
+  request: Request,
+  { params }: { params: Promise<{ slug: string }> },
+) {
   const { slug } = await params;
 
   let pixel: Pixel;
@@ -71,4 +73,8 @@ export async function handleGET(request: Request, { params }: { params: Promise<
   });
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1]));
+export const GET = endpoint().handle(ctx =>
+  handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleGET
+  >[1]),
+);

@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from 'vitest';
-import { handlePOST as sendPost } from '../../../api/send/route';
 import { findLink } from '@/queries/prisma';
+import { handlePOST as sendPost } from '../../../api/send/route';
 import { handleGET as GET } from './route';
 
 vi.mock('../../../api/send/route', () => ({

@@ -2,10 +2,8 @@ import { page } from '@putnami/web';
 import { Suspense } from 'react';
 import { SSOPage } from './SSOPage';
 
-export default page().render(function () {
-  return (
+export default page().render(() => (
     <Suspense>
       <SSOPage />
     </Suspense>
-  );
-});
+  ));

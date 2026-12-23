@@ -1,10 +1,10 @@
+import type { Website } from '@/generated/prisma/client';
 import { hasPermission } from '@/lib/auth';
 import { PERMISSIONS } from '@/lib/constants';
 import { getEntity } from '@/lib/entity';
 import { getBillingAccess, getTeamBillingScope, getWebsiteBillingScope } from '@/lib/load';
 import prisma from '@/lib/prisma';
 import type { Auth } from '@/lib/types';
-import type { Website } from '@/generated/prisma/client';
 import { getTeamUser, getWebsite } from '@/queries/prisma';
 
 async function hasWebsiteBillingAccess(website: Pick<Website, 'userId' | 'teamId'>) {

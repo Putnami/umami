@@ -74,3 +74,35 @@ One entry per friction, written when it happened.
 - Workaround: `http({ originGuard: false })`, with the app's own headers (`securityHeaders: false`) and no body limit (`maxBodySizeBytes: 0`), as Next.js had.
 - Suggested fix: the plan should list the origin guard and the 1 MiB body limit beside the security headers, since a Next.js app had neither; and flag routes that answer CORS (`Access-Control-Allow-Origin: *` in `next.config` headers) as likely cross-origin POST targets.
 
+## F10: The lockfile entries `putnami install` writes lack the peer suffix, so pnpm links missing folders
+- When: 2026-12-23T12:16Z (turn ~125)
+- Category: tooling
+- What happened: after the page moves added `chartjs-adapter-date-fns`, `react-error-boundary` and `react-resizable-panels` to `apps/web/package.json`, the first `putnami install` printed only `✓ Workspace index refreshed` / `✓ Workspace setup completed (@putnami/typescript)`. `putnami build` then failed: `apps/web declares chartjs-adapter-date-fns, react-error-boundary, react-resizable-panels, which no node_modules from the project up to the workspace root holds ... run putnami install`. A second `putnami install --verbose` ran the workspace installer (`INF Workspace dependencies installed with pnpm (pnpm-lock.yaml)`) and created the links, but they dangled: the `apps/web` importer of `pnpm-lock.yaml` read `version: 6.1.6` where pnpm resolves `6.1.6(@types/react@19.3.0)(react@19.3.1)`, so the links pointed at store folders that do not exist. `pnpm install` said "Already up to date". The earlier install, after the route moves, had worked: those packages have no peer dependencies.
+- Cost: 6 turns, 6 minutes.
+- Workaround: `pnpm install --fix-lockfile` at the root, which rewrote the entries with their peers.
+- Suggested fix: let pnpm resolve the new dependencies (`pnpm install --no-frozen-lockfile` for the importer) instead of writing lockfile entries, or write the peer suffix; and fail `putnami install` when a declared dependency still has no folder after the install.
+
+## F11: Layout default titles get the root template twice
+- When: 2026-12-23T12:14Z (turn ~118)
+- Category: tooling
+- What happened: `migrate` turned the `metadata` of `(main)/layout.tsx` (`default: 'Umami'`, under a root template `%s | Umami`), `(main)/admin/layout.tsx` (`default: 'Admin | Umami'`) and `(main)/settings/layout.tsx` (`default: 'Settings | Umami'`) into `withTitle('Umami | Umami')`, `withTitle('Admin | Umami | Umami')` and `withTitle('Settings | Umami | Umami')`. Next.js does not apply a parent template to a `title.default`. The page titles themselves were right. It also warned of the same for the website layout ("Websites | Umami | Umami").
+- Cost: 1 turn, 1 minute.
+- Workaround: corrected the three strings.
+- Suggested fix: compose a page's title with the templates above it, but take a layout's `title.default` as it is.
+
+## F12: Async pages that read the database are left unwrapped, and `error.tsx` below the root is not converted
+- When: 2026-12-23T12:13Z (turn ~115)
+- Category: tooling
+- What happened: five pages that await a database read or an environment check (`pixels/[pixelId]`, `pixels/[pixelId]/edit`, `links/[linkId]`, `links/[linkId]/edit`, `console/[websiteId]`) were moved as they were, still importing `type { Metadata } from 'next'` and default-exporting an async component, without a line under "Left by hand" in the run (the plan's guided steps name them as async). `(main)/error.tsx` was copied with the layouts but not wrapped in `error().render()`, though mapping.md lists `error.tsx` as mechanical; the build accepted it, so only reading the files found it.
+- Cost: 3 turns, 5 minutes.
+- Workaround: wrote a `loader.ts` for each page (`{ found }` or `{ enabled }`) and wrapped the page; rewrote `error.tsx` with `useRouteError()` and a reload for `reset()`.
+- Suggested fix: write the loader for the common shape (await params, one read, `return null` when missing), or at least list each such page under "Left by hand" in the run that moves it; convert every `error.tsx`, and fail the build on a route file whose default export is not a builder.
+
+## F13: Intercepting routes are moved as folders the router reads as paths
+- When: 2026-12-23T12:13Z (turn ~113)
+- Category: tooling
+- What happened: the plan lists the `@modal` slot and the `(.)sessions` / `(.)replays` intercepting routes under "No counterpart", yet the page loop moved them to `apps/web/src/app/(main)/websites/[websiteId]/@modal/(.)sessions/[sessionId]/page.tsx`, where the Putnami router would serve them at a literal `@modal/(.)sessions` path.
+- Cost: 1 turn.
+- Workaround: deleted the `@modal` folder; the website layout renders no slot, and those URLs render their full pages on a client navigation too (the list's session modal opened by `?session=` is unaffected).
+- Suggested fix: never move an entry the plan files under "No counterpart"; say so when it is asked to.
+

@@ -1,5 +1,6 @@
-import { z } from 'zod';
+import { endpoint } from '@putnami/application';
 import { fromZonedTime } from 'date-fns-tz';
+import { z } from 'zod';
 import { EVENT_TYPE } from '@/lib/constants';
 import { parseDateRange } from '@/lib/date';
 import { parseRequest } from '@/lib/request';
@@ -7,12 +8,16 @@ import { json } from '@/lib/response';
 import { timezoneParam } from '@/lib/schema';
 import { canViewLink } from '@/permissions';
 import { getWebsiteListCharts } from '@/queries/sql';
-import { endpoint } from '@putnami/application';
 
 const schema = z.object({
   ids: z
     .string()
-    .transform(value => value.split(',').map(item => item.trim()).filter(Boolean))
+    .transform(value =>
+      value
+        .split(',')
+        .map(item => item.trim())
+        .filter(Boolean),
+    )
     .pipe(z.array(z.uuid()).min(1).max(20)),
   startAt: z.coerce.number().int().optional(),
   endAt: z.coerce.number().int().optional(),
@@ -32,7 +37,9 @@ export async function handleGET(request: Request) {
   const startDate = hasDateRange
     ? new Date(query.startAt)
     : fromZonedTime(defaultRange.startDate, timezone);
-  const endDate = hasDateRange ? new Date(query.endAt) : fromZonedTime(defaultRange.endDate, timezone);
+  const endDate = hasDateRange
+    ? new Date(query.endAt)
+    : fromZonedTime(defaultRange.endDate, timezone);
 
   const linkIds = (
     await Promise.all(
@@ -50,4 +57,4 @@ export async function handleGET(request: Request) {
   return json({ data });
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req));
+export const GET = endpoint().handle(ctx => handleGET(ctx.req));

@@ -1,8 +1,8 @@
 'use client';
 import { Loading } from '@umami/react-zen';
-import { useRouter, useSearchParams } from '@/lib/navigation';
 import { useEffect } from 'react';
 import { setClientAuthToken } from '@/lib/client';
+import { useRouter, useSearchParams } from '@/lib/navigation';
 
 function isSafeRedirectUrl(url: string): boolean {
   // Must start with a single slash (relative path)

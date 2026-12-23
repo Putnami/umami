@@ -4,3 +4,9 @@
 /public/openapi.json
 /geo
 /.data
+/generated
+/coverage
+/test-results
+/playwright-report
+/dist
+/packages/*/dist

@@ -1,7 +1,6 @@
 import { resolve } from 'node:path';
 import { api, application, http, logger, staticFiles } from '@putnami/application';
 import { react } from '@putnami/web';
-import { nextBridge } from './lib/next-bridge';
 import { nextHeaders, nextRedirects, nextRewrite } from './lib/next-config';
 
 export const app = () =>
@@ -17,7 +16,6 @@ export const app = () =>
         maxBodySizeBytes: 0,
       })
         .use(nextHeaders)
-        .use(nextBridge)
         .use(nextRedirects)
         .rewrite(nextRewrite),
     )

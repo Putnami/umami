@@ -1,9 +1,12 @@
 // Link of next/link, with its props, over Link of @putnami/web, for the
 // code that passes them on, such as a component that wraps it.
-import { Link as RouterLink } from "@putnami/web";
-import { type AnchorHTMLAttributes, forwardRef } from "react";
+import { Link as RouterLink } from '@putnami/web';
+import { type AnchorHTMLAttributes, forwardRef } from 'react';
 
-type Query = Record<string, string | number | boolean | null | undefined | readonly (string | number | boolean)[]>;
+type Query = Record<
+  string,
+  string | number | boolean | null | undefined | readonly (string | number | boolean)[]
+>;
 
 export type UrlObject = {
   pathname?: string | null;
@@ -12,9 +15,9 @@ export type UrlObject = {
   hash?: string | null;
 };
 
-export type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
+export type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
   href: string | URL | UrlObject;
-  prefetch?: boolean | "auto" | null;
+  prefetch?: boolean | 'auto' | null;
   replace?: boolean;
   scroll?: boolean;
   /** Not used: Link always renders the anchor. */
@@ -24,24 +27,24 @@ export type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & 
 };
 
 function path(href: string | URL | UrlObject): string {
-  if (typeof href === "string" || href instanceof URL) {
+  if (typeof href === 'string' || href instanceof URL) {
     return String(href);
   }
-  let search = href.search ?? "";
+  let search = href.search ?? '';
   if (!search && href.query) {
-    const params = new URLSearchParams(typeof href.query === "string" ? href.query : undefined);
-    if (typeof href.query === "object") {
+    const params = new URLSearchParams(typeof href.query === 'string' ? href.query : undefined);
+    if (typeof href.query === 'object') {
       for (const [name, value] of Object.entries(href.query)) {
         for (const item of Array.isArray(value) ? value : [value]) {
-          params.append(name, String(item ?? ""));
+          params.append(name, String(item ?? ''));
         }
       }
     }
     search = params.toString();
   }
-  const query = search && !search.startsWith("?") ? `?${search}` : search;
-  const hash = href.hash && !href.hash.startsWith("#") ? `#${href.hash}` : (href.hash ?? "");
-  return `${href.pathname ?? ""}${query}${hash}`;
+  const query = search && !search.startsWith('?') ? `?${search}` : search;
+  const hash = href.hash && !href.hash.startsWith('#') ? `#${href.hash}` : (href.hash ?? '');
+  return `${href.pathname ?? ''}${query}${hash}`;
 }
 
 const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
@@ -52,7 +55,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
     <RouterLink
       ref={ref}
       to={path(href)}
-      prefetch={prefetch === false ? "none" : prefetch === true ? "intent" : undefined}
+      prefetch={prefetch === false ? 'none' : prefetch === true ? 'intent' : undefined}
       preventScrollReset={scroll === false}
       {...props}
     />

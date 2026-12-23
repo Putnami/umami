@@ -8,8 +8,8 @@ import {
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { RouterProvider, ZenProvider } from '@umami/react-zen';
-import { IntlProvider } from 'use-intl';
 import type { ReactElement, ReactNode } from 'react';
+import { IntlProvider } from 'use-intl';
 import { FlagsContext } from '@/components/hooks/useFlag';
 import { type FlagValues, getDefaultFlagValues } from '@/lib/flags';
 import enUS from '../../public/intl/messages/en-US.json';

@@ -14,7 +14,6 @@ import {
   TooltipTrigger,
   useTheme,
 } from '@umami/react-zen';
-import { useRouter } from '@/lib/navigation';
 import { useConfig, useLoginQuery, useMessages, useMobile } from '@/components/hooks';
 import {
   BookText,
@@ -31,6 +30,7 @@ import {
 } from '@/components/icons';
 import { LanguageMenu } from '@/components/input/LanguageMenu';
 import { DOCS_URL } from '@/lib/constants';
+import { useRouter } from '@/lib/navigation';
 
 export interface UserButtonProps {
   showText?: boolean;

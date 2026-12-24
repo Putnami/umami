@@ -60,3 +60,51 @@ Written as they happened. Times are UTC, on 2026-12-24.
 - Cost: 2 turns, 3 minutes.
 - Workaround: noted and went on.
 - Suggested fix: none.
+
+## F8: `migrate` gives the `(main)` layout the title "Umami | Umami"
+- When: 18:23 (turn ~95)
+- Category: tooling
+- What happened: `(main)/layout.tsx` declared `title: { template: '%s | Umami', default: 'Umami' }`. `migrate` wrapped it in `withTitle('Umami | Umami', ...)`: it applied the template to the default, which Next.js never does.
+- Cost: 1 turn, 1 minute.
+- Workaround: `withTitle('Umami', ...)`.
+- Suggested fix: use `title.default` as is; apply the template only to the titles of pages below.
+
+## F9: the build loads every route module, and the app made its Prisma client at load
+- When: 18:24 (turn ~100)
+- Category: convention
+- What happened: `putnami build --projects web` failed with `inspect typed API route module src/api/send/route.ts: DATABASE_URL is not set. (while it loaded, the module read variables the build does not set: CLICKHOUSE_URL, CLOUD_MODE, DATABASE_REPLICA_URL, DATABASE_URL, LOG_QUERY ...)`. The plan had listed `src/lib/prisma.ts` under "reads process.env ... when it loads", and the error names the variables, so the fix was clear.
+- Cost: 2 turns, 4 minutes.
+- Workaround: `src/lib/prisma.ts` makes the client on first use, behind a getter of its default export.
+- Suggested fix: `migrate` could apply the getter rewrite itself for the common `const client = globalThis.x || getClient()` shape, or the build could inspect routes without evaluating side effects.
+
+## F10: `putnami next plan --md` with an absolute path writes under the workspace
+- When: 18:26 (turn ~110)
+- Category: tooling
+- What happened: `putnami next plan --to apps/web --md /tmp/.../plan2.md` printed `Wrote ... tmp/claude-0/.../plan2.md` and wrote the file under `./tmp/` in the workspace: the leading `/` was dropped.
+- Cost: 1 turn, 1 minute.
+- Workaround: moved the file and deleted `./tmp`.
+- Suggested fix: honour absolute paths, or refuse them.
+
+## F11: the root `.gitignore` hides the project's `conf/.env.yaml`
+- When: 18:27 (turn ~112)
+- Category: convention
+- What happened: Umami's `.gitignore` has `*.env.*`, which matches `apps/web/conf/.env.yaml`, where the public values the plan asks for live. Nothing warned that the file would not be committed.
+- Cost: 1 turn, 1 minute.
+- Workaround: `!apps/web/conf/.env.yaml` in `.gitignore`.
+- Suggested fix: `migrate` (or the build) could warn when a `conf/.env.yaml` it relies on is git-ignored.
+
+## F12: `migrate --rest` rewrote the oracle's imports a second time
+- When: 18:27 (turn ~113)
+- Category: convention
+- What happened: after F4, `--rest` rewrote the same five imports from `../../apps/umami/src/lib/...` to `../../apps/web/src/lib/...`. Path-only again, and listed.
+- Cost: none beyond review.
+- Workaround: kept it.
+- Suggested fix: none; noted because the oracle is meant to stay unchanged.
+
+## F13: the app's own OpenAPI generator scans `src/app/api`
+- When: 18:28 (turn ~118)
+- Category: tooling
+- What happened: `pnpm run openapi:generate` in apps/web failed with `ENOENT: scandir '.../apps/web/src/app/api'`: `src/openapi/discover.ts` hard-codes the Next.js layout. `migrate` moved route handlers to `src/api/` without noticing the literal path.
+- Cost: 2 turns, 3 minutes.
+- Workaround: the two literals point at `src/api`. The generated document is identical to the Next.js one but for its `x-umami-source` paths.
+- Suggested fix: `--rest` could list string literals that name `app/api` or `src/app/api`, as it lists configs that name moved paths.

@@ -63,3 +63,11 @@ yarn-error.log*
 
 # internal notes
 /soc2.md
+migration/.oracle
+
+# Putnami
+.putnami/
+.gen/
+
+# Putnami project config (the pattern above ignores it)
+!apps/web/conf/.env.yaml

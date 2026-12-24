@@ -1,0 +1,27 @@
+{
+  "$schema": "https://putnami.dev/schemas/putnami-project.json",
+  "name": "web",
+  "type": "application",
+  "main": "src/main.ts",
+  "extensions": ["@putnami/typescript", "/extensions/app-steps"],
+  "exports": {
+    "./serve": "./src/serve.ts"
+  },
+  "options": {
+    "@putnami/typescript": {
+      "imports-through-index": true,
+      "compileSplitting": true
+    }
+  },
+  "commands": {
+    "build": {
+      "dependsOn": ["app-generate"]
+    },
+    "test": {
+      "dependsOn": ["app-generate"]
+    },
+    "serve": {
+      "dependsOn": ["app-generate"]
+    }
+  }
+}

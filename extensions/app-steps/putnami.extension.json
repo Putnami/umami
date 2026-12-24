@@ -1,0 +1,60 @@
+{
+  "name": "app/steps",
+  "cliContract": 14,
+  "commands": {
+    "app-generate": {
+      "description": "Run what the Next.js build script ran before next build.",
+      "run": [
+        { "id": "generate-db", "task": "generate-db" },
+        { "id": "build-scripts", "task": "build-scripts" },
+        { "id": "generate-openapi", "task": "generate-openapi", "dependsOn": ["generate-db"] }
+      ]
+    }
+  },
+  "tasks": {
+    "generate-db": {
+      "description": "Generate the Prisma client.",
+      "kind": "command",
+      "command": "sh",
+      "args": ["-c", "pnpm run build:db"],
+      "cwd": "{projectRoot}",
+      "inputs": { "schema": { "from": "project", "files": ["prisma/**", "prisma.config.ts", "scripts/build-prisma-client.js"] } },
+      "declares": {
+        "outputs": {
+          "client": { "kind": "directory", "root": "project", "path": "src/generated", "description": "The generated Prisma client." },
+          "bundle": { "kind": "directory", "root": "project", "path": "generated", "description": "The bundled Prisma client." }
+        }
+      },
+      "cache": { "enabled": true }
+    },
+    "build-scripts": {
+      "description": "Build the tracker and the recorder scripts with rollup.",
+      "kind": "command",
+      "command": "sh",
+      "args": ["-c", "pnpm run build:tracker && pnpm run build:recorder"],
+      "cwd": "{projectRoot}",
+      "inputs": { "sources": { "from": "project", "files": ["src/tracker/**", "src/recorder/**", "rollup.tracker.config.js", "rollup.recorder.config.js", "tsconfig.tracker.json", "tsconfig.tracker.types.json"] } },
+      "declares": {
+        "outputs": {
+          "tracker": { "kind": "file", "root": "project", "path": "public/script.js", "description": "The tracker script." },
+          "recorder": { "kind": "file", "root": "project", "path": "public/recorder.js", "description": "The recorder script." }
+        }
+      },
+      "cache": { "enabled": true }
+    },
+    "generate-openapi": {
+      "description": "Generate the OpenAPI document and the API client.",
+      "kind": "command",
+      "command": "sh",
+      "args": ["-c", "pnpm run build:openapi"],
+      "cwd": "{projectRoot}",
+      "inputs": { "sources": { "from": "project", "files": ["src/api/**", "src/openapi/**", "src/lib/**", "scripts/generate-openapi.ts", "scripts/generate-api-client.ts"] } },
+      "declares": {
+        "outputs": {
+          "document": { "kind": "file", "root": "project", "path": "public/openapi.json", "description": "The OpenAPI document." }
+        }
+      },
+      "cache": { "enabled": true }
+    }
+  }
+}

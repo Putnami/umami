@@ -16,7 +16,7 @@ import openapiTS, { astToString } from 'openapi-typescript';
 const execFileAsync = promisify(execFile);
 const projectRoot = process.cwd();
 const specFile = path.join(projectRoot, 'public', 'openapi.json');
-const outputDir = path.join(projectRoot, 'packages', 'api-client', 'src', 'generated');
+const outputDir = path.join(projectRoot, '..', '..', 'packages', 'api-client', 'src', 'generated');
 const check = process.argv.includes('--check');
 
 const HEADER = `// GENERATED FILE. DO NOT EDIT.
@@ -263,8 +263,10 @@ async function format(files: string[]) {
     process.platform === 'win32' ? 'biome.cmd' : 'biome',
   );
 
+  // The generated files live in a workspace package at the repository root, so
+  // Biome runs from there, with the root's config.
   await execFileAsync(biome, ['format', '--write', '--files-max-size=5000000', ...files], {
-    cwd: projectRoot,
+    cwd: path.join(projectRoot, '..', '..'),
     shell: process.platform === 'win32',
   });
 }

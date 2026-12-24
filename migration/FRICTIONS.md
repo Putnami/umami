@@ -108,3 +108,27 @@ Written as they happened. Times are UTC, on 2026-12-24.
 - Cost: 2 turns, 3 minutes.
 - Workaround: the two literals point at `src/api`. The generated document is identical to the Next.js one but for its `x-umami-source` paths.
 - Suggested fix: `--rest` could list string literals that name `app/api` or `src/app/api`, as it lists configs that name moved paths.
+
+## F14: the compiled executable crashed at start on the evaluation order of zod
+- When: 18:31 (turn ~135)
+- Category: tooling
+- What happened: `putnami build --projects web --types --compile` failed at its start check: `TypeError: undefined is not a constructor (evaluating 'new ZodLazy({...})')`. The error ended with a precise hint: "Bun's bundle may evaluate a package before it is initialized ... Set compileSplitting in the project's putnami.json".
+- Cost: 1 turn, 2 minutes (the hint named the fix).
+- Workaround: `"compileSplitting": true` under the `@putnami/typescript` options of `apps/web/putnami.json`.
+- Suggested fix: the build page could say where the option goes (I guessed the `@putnami/typescript` options block); `migrate` could set it when the app imports zod both through a subpath and its root.
+
+## F15: `putnami lint` rewrites 337 files, and has no check-only flag
+- When: 18:37 (turn ~150)
+- Category: tooling
+- What happened: on the TypeScript project, `putnami lint --projects web` formatted every file `migrate` wrote with double quotes (and a few others) to the app's Biome style: 337 files. The skill says "run `putnami lint --no-fix` first", which the CLI refuses (F6). It then fails on the same Biome errors as before the adoption (F7), plus five `src/assets/*.svg` files Biome now reads.
+- Cost: 1 turn, 2 minutes.
+- Workaround: kept the formatting; the lint failure is pre-existing.
+- Suggested fix: `migrate` could write in the project's formatter style, or run the formatter on what it wrote; provide the check-only flag the docs name.
+
+## F16: the Flags SDK still pulled `next` into the lockfile
+- When: 18:36 (turn ~145)
+- Category: convention
+- What happened: after the Next.js app was deleted, `pnpm-lock.yaml` still held `next@16.4.6`, as an optional peer of `flags` (Vercel's Flags SDK), whose `flags/next` adapter the app used. Neither the plan nor `--rest` names `flags` as a Next.js or Vercel package.
+- Cost: 1 turn, 2 minutes.
+- Workaround: `src/lib/flags.ts` keeps its flag declarations with a local type and returns the defaults (no flag is declared); the `flags` dependency is removed.
+- Suggested fix: list `flags/next` with the Vercel services of `services.md`.

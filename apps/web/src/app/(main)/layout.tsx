@@ -3,11 +3,12 @@ import { Suspense } from 'react';
 import { withTitle } from '@/lib/page-title';
 import { App } from './App';
 
-export default layout().render(withTitle('Umami', function () {
-  return (
-    <Suspense>
-      <App><Outlet /></App>
-    </Suspense>
-  );
-}));
-
+export default layout().render(
+  withTitle('Umami', () => (
+      <Suspense>
+        <App>
+          <Outlet />
+        </App>
+      </Suspense>
+    )),
+);

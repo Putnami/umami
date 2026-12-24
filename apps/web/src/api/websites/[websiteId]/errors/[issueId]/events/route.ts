@@ -14,4 +14,8 @@ export async function handleGET(
   return json(await getErrorEvents(access.scope, params.issueId, access.query));
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1]));
+export const GET = endpoint().handle(ctx =>
+  handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleGET
+  >[1]),
+);

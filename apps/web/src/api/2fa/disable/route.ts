@@ -1,4 +1,6 @@
+import { endpoint } from '@putnami/application';
 import { z } from 'zod';
+import { checkPassword } from '@/lib/password';
 import prisma from '@/lib/prisma';
 import { parseRequest } from '@/lib/request';
 import { badRequest, forbidden, json, notFound, serviceUnavailable } from '@/lib/response';
@@ -10,9 +12,7 @@ import {
 import { reserveAttempt, resetRateLimit } from '@/lib/two-factor/rate-limit';
 import { claimOtp } from '@/lib/two-factor/replay-prevention';
 import { verifyTotp } from '@/lib/two-factor/totp';
-import { checkPassword } from '@/lib/password';
 import { getUser } from '@/queries/prisma/user';
-import { endpoint } from '@putnami/application';
 
 export async function handlePOST(request: Request) {
   if (process.env.CLOUD_MODE) {
@@ -123,4 +123,4 @@ export async function handlePOST(request: Request) {
   return json({ ok: true });
 }
 
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req));
+export const POST = endpoint().handle(ctx => handlePOST(ctx.req));

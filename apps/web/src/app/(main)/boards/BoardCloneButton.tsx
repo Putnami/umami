@@ -1,5 +1,5 @@
-import { Copy } from '@/components/icons';
 import { useLoginQuery, useNavigation } from '@/components/hooks';
+import { Copy } from '@/components/icons';
 import { DialogButton } from '@/components/input/DialogButton';
 import { ROLES } from '@/lib/constants';
 import type { Board } from '@/lib/types';

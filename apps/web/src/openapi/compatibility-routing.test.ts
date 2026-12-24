@@ -1,10 +1,10 @@
-import {
-  getRewrittenUrl,
-  isRewrite,
-  unstable_getResponseFromNextConfig,
-} from 'next/experimental/testing/server';
 import { describe, expect, test } from 'vitest';
-import nextConfig from '../../../umami/next.config';
+import { nextConfigRewrite } from '@/lib/next-config';
+
+// The rewrites of next.config, tested through the Putnami HTTP rewrite that
+// replaced them (the query string is kept by the server, not the rewrite).
+const rewrite = (path: string) =>
+  nextConfigRewrite(new Request(`https://example.com${path}`), path);
 
 describe('legacy report compatibility routing', () => {
   test.each([
@@ -23,35 +23,11 @@ describe('legacy report compatibility routing', () => {
       'utm',
     ].map(type => `/api/reports/${type}`),
     '/api/websites/website-id/reports',
-  ])('rewrites %s while preserving query parameters', async path => {
-    const query = '?websiteId=website-id&type=funnel&page=2';
-    const response = await unstable_getResponseFromNextConfig({
-      url: `https://example.com${path}${query}`,
-      nextConfig: { ...nextConfig, basePath: '' },
-    });
-
-    expect(isRewrite(response)).toBe(true);
-    expect(response.headers.get('location')).toBeNull();
-    expect(getRewrittenUrl(response)).toBe(`https://example.com/compat${path}${query}`);
+  ])('rewrites %s', path => {
+    expect(rewrite(path)).toBe(`/compat${path}`);
   });
 
-  test('leaves feature routes unchanged', async () => {
-    const response = await unstable_getResponseFromNextConfig({
-      url: 'https://example.com/api/websites/website-id/funnels',
-      nextConfig: { ...nextConfig, basePath: '' },
-    });
-
-    expect(isRewrite(response)).toBe(false);
-  });
-
-  test('preserves a configured base path', async () => {
-    const response = await unstable_getResponseFromNextConfig({
-      url: 'https://example.com/umami/api/reports/funnel?websiteId=website-id',
-      nextConfig: { ...nextConfig, basePath: '/umami' },
-    });
-
-    expect(getRewrittenUrl(response)).toBe(
-      'https://example.com/umami/compat/api/reports/funnel?websiteId=website-id',
-    );
+  test('leaves feature routes unchanged', () => {
+    expect(rewrite('/api/websites/website-id/funnels')).toBeUndefined();
   });
 });

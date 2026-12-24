@@ -18,7 +18,7 @@ import { createRequire } from 'node:module';
 import { connect } from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assertDisposableTarget } from '../tests/api/paths';
+import { assertDisposableTarget } from '../../../tests/api/paths';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const COMPOSE_FILE = 'docker-compose.test.yml';

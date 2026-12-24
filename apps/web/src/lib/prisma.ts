@@ -731,7 +731,7 @@ async function executeRawQuery(
   name?: string,
   write = false,
 ): Promise<any> {
-  if ((typeof process === "undefined" ? undefined : process.env.LOG_QUERY)) {
+  if (typeof process === 'undefined' ? undefined : process.env.LOG_QUERY) {
     log('QUERY:\n', sql);
     log('PARAMETERS:\n', data);
     log('NAME:\n', name);
@@ -750,7 +750,7 @@ async function executeRawQuery(
   });
 
   const queryClient = getRawQueryClient(getPrismaClient(), {
-    useReplica: !!(typeof process === "undefined" ? undefined : process.env.DATABASE_REPLICA_URL),
+    useReplica: !!(typeof process === 'undefined' ? undefined : process.env.DATABASE_REPLICA_URL),
     write,
   });
 
@@ -776,18 +776,18 @@ async function pagedQuery<T>(model: string, criteria: T, filters?: QueryFilters)
   // Independent queries; run concurrently (mirrors pagedRawQuery).
   const [data, count] = await Promise.all([
     getPrismaClient()[model].findMany({
-    ...criteria,
-    ...{
-      ...(size > 0 && { take: +size, skip: +size * (+page - 1) }),
-      ...(orderBy && {
-        orderBy: [
-          {
-            [orderBy]: sortDescending ? 'desc' : 'asc',
-          },
-        ],
-      }),
-    },
-  }),
+      ...criteria,
+      ...{
+        ...(size > 0 && { take: +size, skip: +size * (+page - 1) }),
+        ...(orderBy && {
+          orderBy: [
+            {
+              [orderBy]: sortDescending ? 'desc' : 'asc',
+            },
+          ],
+        }),
+      },
+    }),
     getPrismaClient()[model].count({ where: (criteria as any).where }),
   ]);
 
@@ -866,7 +866,7 @@ function transaction(input: any, options?: any) {
 }
 
 export function getSchema() {
-  const databaseUrl = (typeof process === "undefined" ? undefined : process.env.DATABASE_URL);
+  const databaseUrl = typeof process === 'undefined' ? undefined : process.env.DATABASE_URL;
 
   if (!databaseUrl) {
     throw new Error('DATABASE_URL is not set.');
@@ -878,9 +878,9 @@ export function getSchema() {
 }
 
 function getClient() {
-  const url = (typeof process === "undefined" ? undefined : process.env.DATABASE_URL);
-  const replicaUrl = (typeof process === "undefined" ? undefined : process.env.DATABASE_REPLICA_URL);
-  const logQuery = (typeof process === "undefined" ? undefined : process.env.LOG_QUERY);
+  const url = typeof process === 'undefined' ? undefined : process.env.DATABASE_URL;
+  const replicaUrl = typeof process === 'undefined' ? undefined : process.env.DATABASE_REPLICA_URL;
+  const logQuery = typeof process === 'undefined' ? undefined : process.env.LOG_QUERY;
 
   if (!url) {
     throw new Error('DATABASE_URL is not set.');

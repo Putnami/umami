@@ -1,3 +1,5 @@
+import { endpoint } from '@putnami/application';
+import prisma from '@/lib/prisma';
 import { parseRequest } from '@/lib/request';
 import { badRequest, json, notFound, serviceUnavailable } from '@/lib/response';
 import {
@@ -10,9 +12,7 @@ import {
   generateQrCodeDataUrl,
   generateTotpSecret,
 } from '@/lib/two-factor/totp';
-import prisma from '@/lib/prisma';
 import { getUser } from '@/queries/prisma/user';
-import { endpoint } from '@putnami/application';
 
 export async function handlePOST(request: Request) {
   if (process.env.CLOUD_MODE) {
@@ -64,4 +64,4 @@ export async function handlePOST(request: Request) {
   return json({ qrCodeDataUrl, manualKey: secret });
 }
 
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req));
+export const POST = endpoint().handle(ctx => handlePOST(ctx.req));

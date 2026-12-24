@@ -6,7 +6,10 @@ import { isValidLinkUrl } from '@/lib/url';
 import { canDeleteLink, canUpdateLink, canViewLink } from '@/permissions';
 import { deleteLink, getLink, updateLink } from '@/queries/prisma';
 
-export async function handleGET(request: Request, { params }: { params: Promise<{ linkId: string }> }) {
+export async function handleGET(
+  request: Request,
+  { params }: { params: Promise<{ linkId: string }> },
+) {
   const { auth, error } = await parseRequest(request);
 
   if (error) {
@@ -24,7 +27,10 @@ export async function handleGET(request: Request, { params }: { params: Promise<
   return json(website);
 }
 
-export async function handlePOST(request: Request, { params }: { params: Promise<{ linkId: string }> }) {
+export async function handlePOST(
+  request: Request,
+  { params }: { params: Promise<{ linkId: string }> },
+) {
   const schema = z.object({
     name: z.string().max(100).optional(),
     // Same rule as the link form; a relative url makes the /q redirect fail.
@@ -84,6 +90,18 @@ export async function handleDELETE(
   return ok();
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1]));
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handlePOST>[1]));
-export const DELETE = endpoint().handle((ctx) => handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleDELETE>[1]));
+export const GET = endpoint().handle(ctx =>
+  handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleGET
+  >[1]),
+);
+export const POST = endpoint().handle(ctx =>
+  handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handlePOST
+  >[1]),
+);
+export const DELETE = endpoint().handle(ctx =>
+  handleDELETE(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleDELETE
+  >[1]),
+);

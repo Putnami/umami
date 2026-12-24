@@ -81,6 +81,6 @@ export async function handleDELETE(request: Request) {
 }
 
 export const OPTIONS = endpoint().handle(() => handleOPTIONS());
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req));
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req));
-export const DELETE = endpoint().handle((ctx) => handleDELETE(ctx.req));
+export const GET = endpoint().handle(ctx => handleGET(ctx.req));
+export const POST = endpoint().handle(ctx => handlePOST(ctx.req));
+export const DELETE = endpoint().handle(ctx => handleDELETE(ctx.req));

@@ -1,6 +1,6 @@
 :root {
   /* next/font self-hosted Inter under --font-inter; use Inter when the system has it. */
-  --font-inter: 'Inter';
+  --font-inter: "Inter";
   --zen-font-family: var(--font-inter), sans-serif;
 }
 

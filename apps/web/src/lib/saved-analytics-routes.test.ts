@@ -39,8 +39,19 @@ import * as funnelRoute from '@/api/websites/[websiteId]/funnels/[funnelId]/rout
 import { handleGET as funnelStats } from '@/api/websites/[websiteId]/funnels/[funnelId]/stats/route';
 import * as goalRoute from '@/api/websites/[websiteId]/goals/[goalId]/route';
 import { handleGET as goalStats } from '@/api/websites/[websiteId]/goals/[goalId]/stats/route';
-const goal = { ...goalRoute, GET: goalRoute.handleGET, POST: goalRoute.handlePOST, DELETE: goalRoute.handleDELETE };
-const funnel = { ...funnelRoute, GET: funnelRoute.handleGET, POST: funnelRoute.handlePOST, DELETE: funnelRoute.handleDELETE };
+
+const goal = {
+  ...goalRoute,
+  GET: goalRoute.handleGET,
+  POST: goalRoute.handlePOST,
+  DELETE: goalRoute.handleDELETE,
+};
+const funnel = {
+  ...funnelRoute,
+  GET: funnelRoute.handleGET,
+  POST: funnelRoute.handlePOST,
+  DELETE: funnelRoute.handleDELETE,
+};
 
 const context = { params: Promise.resolve({ websiteId: 'website', goalId: 'id', funnelId: 'id' }) };
 const request = () =>

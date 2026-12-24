@@ -1,10 +1,11 @@
-import type { Prisma } from '@/generated/prisma/client';
+import { endpoint } from '@putnami/application';
 import { z } from 'zod';
+import type { Prisma } from '@/generated/prisma/client';
 import { BOARD_TYPES, normalizeBoardType } from '@/lib/boards';
-import type { BoardParameters } from '@/lib/types';
 import { uuid } from '@/lib/crypto';
 import { parseRequest } from '@/lib/request';
 import { badRequest, json, unauthorized } from '@/lib/response';
+import type { BoardParameters } from '@/lib/types';
 import {
   canCreateTeamWebsite,
   canCreateWebsite,
@@ -14,9 +15,11 @@ import {
   stripInvalidBoardReports,
 } from '@/permissions';
 import { createBoard, getBoard } from '@/queries/prisma';
-import { endpoint } from '@putnami/application';
 
-export async function handlePOST(request: Request, { params }: { params: Promise<{ boardId: string }> }) {
+export async function handlePOST(
+  request: Request,
+  { params }: { params: Promise<{ boardId: string }> },
+) {
   const schema = z.object({
     name: z.string().max(200).optional(),
     description: z.string().max(500).optional(),
@@ -74,10 +77,14 @@ export async function handlePOST(request: Request, { params }: { params: Promise
     description: body.description ?? sourceBoard.description,
     parameters: sanitizedParameters as Prisma.InputJsonValue,
     teamId: sourceBoard.teamId,
-    userId: sourceBoard.teamId ? undefined : sourceBoard.userId ?? auth.user.id,
+    userId: sourceBoard.teamId ? undefined : (sourceBoard.userId ?? auth.user.id),
   });
 
   return json(result);
 }
 
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handlePOST>[1]));
+export const POST = endpoint().handle(ctx =>
+  handlePOST(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handlePOST
+  >[1]),
+);

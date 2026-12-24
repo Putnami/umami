@@ -1,13 +1,13 @@
+import { endpoint } from '@putnami/application';
 import { endOfMonth, startOfMonth } from 'date-fns';
 import { z } from 'zod';
 import { FIELD_LENGTH } from '@/lib/constants';
 import { getQueryFilters, parseRequest, resolvePeriodDateRange } from '@/lib/request';
 import { json, unauthorized } from '@/lib/response';
-import type { SessionActivity } from '@/lib/types';
 import { withPeriodDateRange } from '@/lib/schema';
+import type { SessionActivity } from '@/lib/types';
 import { canViewWebsiteSection } from '@/permissions';
 import { getLinkedDistinctIds, getLinkedSessionIds, getSessionActivity } from '@/queries/sql';
-import { endpoint } from '@putnami/application';
 
 export async function handleGET(
   request: Request,
@@ -61,4 +61,8 @@ export async function handleGET(
   return json(data);
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<typeof handleGET>[1]));
+export const GET = endpoint().handle(ctx =>
+  handleGET(ctx.req, { params: Promise.resolve(ctx.params) } as unknown as Parameters<
+    typeof handleGET
+  >[1]),
+);

@@ -4,7 +4,7 @@
 import type { RequestOptions } from '../types';
 import type { components, operations as OperationTypes } from './types';
 
-export const API_VERSION = '3.5.1';
+export const API_VERSION = '0.0.1';
 
 export type HttpMethod = 'get' | 'post' | 'put' | 'patch' | 'delete';
 

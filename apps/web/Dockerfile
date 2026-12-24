@@ -31,7 +31,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/packages/api-client/node_modules ./packages/api-client/node_modules
 COPY --from=deps /app/packages/mcp/node_modules ./packages/mcp/node_modules
 COPY . .
-COPY docker/proxy.ts ./src
+# docker/proxy.ts (a Next.js proxy) is gone: the Putnami server sets the CSP per request.
 
 ARG BASE_PATH
 

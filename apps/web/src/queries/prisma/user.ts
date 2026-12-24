@@ -120,7 +120,7 @@ export async function updateUser(userId: string, data: Prisma.UserUpdateInput) {
 
 export async function deleteUser(userId: string) {
   const { client, transaction } = prisma;
-  const cloudMode = !!(typeof process === "undefined" ? undefined : process.env.CLOUD_MODE);
+  const cloudMode = !!(typeof process === 'undefined' ? undefined : process.env.CLOUD_MODE);
 
   const websites = await client.website.findMany({
     where: { userId },

@@ -1,5 +1,5 @@
-import type { ApiAuth, ApiHttpMethod } from '@/openapi/operation';
 import ts from 'typescript';
+import type { ApiAuth, ApiHttpMethod } from '@/openapi/operation';
 
 export interface InferredOpenApiSchema {
   type?: string;

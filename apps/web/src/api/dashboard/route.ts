@@ -1,9 +1,9 @@
+import { endpoint } from '@putnami/application';
 import { z } from 'zod';
-import { hasValidBoardReports } from '@/permissions';
 import { parseRequest } from '@/lib/request';
 import { badRequest, json, unauthorized } from '@/lib/response';
+import { hasValidBoardReports } from '@/permissions';
 import { createBoard, getBoard, updateBoard } from '@/queries/prisma';
-import { endpoint } from '@putnami/application';
 
 export async function handleGET(request: Request) {
   const { auth, error } = await parseRequest(request);
@@ -67,5 +67,5 @@ export async function handlePOST(request: Request) {
   return json(result);
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req));
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req));
+export const GET = endpoint().handle(ctx => handleGET(ctx.req));
+export const POST = endpoint().handle(ctx => handlePOST(ctx.req));

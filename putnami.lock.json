@@ -57,17 +57,6 @@
       "manifestHash": "0c2647536082333a2970382d61d09d0e71b6d017fe04c93a41c061e93daadd25",
       "source": "https://put.putnami.dev/putnami/dev/download?channel=0.8.0-20261223083045-8e44a2ade"
     },
-    "@putnami/next": {
-      "version": "0.7.2-20261224175006-7f9dfef64",
-      "integrities": {
-        "darwin/amd64": "f416cc0398eae71347938219289f83967173ee1abf16f701203948f66c3973a7",
-        "darwin/arm64": "df5ebe852be64a27cc186e898866863d3d0dd82af59058f42403d17903223d20",
-        "linux/amd64": "de9b96daf4d423d52c0aca5cf4b866bd5ed8681d5add4f153819d8e7371b0d2a",
-        "linux/arm64": "89a362877258bd9c5cb56eff2d41b85c73d43b87cd2878cd212e2ffcfa67a8e9"
-      },
-      "manifestHash": "dc098b3aa67eb8300b8b0496249cc432559090070e7d8fc5a4d0619f893c0d15",
-      "source": "https://put.putnami.dev/putnami/next/download?channel=0.7.2-20261224175006-7f9dfef64"
-    },
     "@putnami/typescript": {
       "version": "0.8.0-20261224152744-b4c3c6b32",
       "integrities": {

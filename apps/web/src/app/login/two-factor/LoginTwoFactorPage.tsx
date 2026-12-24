@@ -11,12 +11,12 @@ import {
   Text,
   TextField,
 } from '@umami/react-zen';
-import { useRouter } from '@/lib/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { OtpInput } from '@/components/common/OtpInput';
 import { useMessages, useTwoFactorVerifyMutation } from '@/components/hooks';
 import { Logo } from '@/components/svg';
 import { setClientAuthToken } from '@/lib/client';
+import { useRouter } from '@/lib/navigation';
 import { consumeReturnUrl } from '@/lib/return-url';
 import { setUser } from '@/store/app';
 

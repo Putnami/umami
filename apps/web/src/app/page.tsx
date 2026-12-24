@@ -1,12 +1,12 @@
 'use client';
+import { page } from '@putnami/web';
+import { useEffect } from 'react';
 import { getClientAuthToken } from '@/lib/client';
 import { LAST_TEAM_CONFIG } from '@/lib/constants';
-import { getItem } from '@/lib/storage';
 import { useRouter } from '@/lib/navigation';
-import { useEffect } from 'react';
-import { page } from '@putnami/web';
+import { getItem } from '@/lib/storage';
 
-export default page().render(function RootPage() {
+export function RootPage() {
   const router = useRouter();
 
   useEffect(() => {
@@ -23,4 +23,6 @@ export default page().render(function RootPage() {
   }, [router]);
 
   return null;
-});
+}
+
+export default page().render(RootPage);

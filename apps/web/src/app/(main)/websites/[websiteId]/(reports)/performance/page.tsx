@@ -2,9 +2,10 @@ import { page, useParams } from '@putnami/web';
 import { withTitle } from '@/lib/page-title';
 import { PerformancePage } from './PerformancePage';
 
-export default page().render(withTitle('Performance | Umami', function () {
-  const { websiteId } = useParams<{ websiteId: string }>();
+export default page().render(
+  withTitle('Performance | Umami', () => {
+    const { websiteId } = useParams<{ websiteId: string }>();
 
-  return <PerformancePage websiteId={websiteId} />;
-}));
-
+    return <PerformancePage websiteId={websiteId} />;
+  }),
+);

@@ -5,10 +5,10 @@ import { parseRequest } from '@/lib/request';
 import { json, unauthorized } from '@/lib/response';
 import { pagingParams, reportSchema, reportTypeParam } from '@/lib/schema';
 import {
-  getReportSection,
   canUpdateWebsite,
   canViewAuthenticatedWebsite,
   canViewWebsiteSection,
+  getReportSection,
 } from '@/permissions';
 import { createReport, getReports } from '@/queries/prisma';
 
@@ -83,5 +83,5 @@ export async function handlePOST(request: Request) {
   return json(result);
 }
 
-export const GET = endpoint().handle((ctx) => handleGET(ctx.req));
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req));
+export const GET = endpoint().handle(ctx => handleGET(ctx.req));
+export const POST = endpoint().handle(ctx => handlePOST(ctx.req));

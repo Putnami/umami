@@ -63,7 +63,7 @@ export function uuid(...args: any) {
     return v5(hash(...args, secret()), v5.DNS);
   }
 
-  return (typeof process === "undefined" ? undefined : process.env.USE_UUIDV7) ? v7() : v4();
+  return (typeof process === 'undefined' ? undefined : process.env.USE_UUIDV7) ? v7() : v4();
 }
 
 export function createAuthKey() {

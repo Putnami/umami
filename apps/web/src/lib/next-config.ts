@@ -79,7 +79,8 @@ function headersFor(path: string): Record<string, string> {
   }
 
   if (
-    (process.env.NODE_ENV === 'production' && (path === TRACKER_SCRIPT || path === RECORDER_SCRIPT)) ||
+    (process.env.NODE_ENV === 'production' &&
+      (path === TRACKER_SCRIPT || path === RECORDER_SCRIPT)) ||
     trackerScriptNames().includes(path)
   ) {
     Object.assign(headers, trackerHeaders);

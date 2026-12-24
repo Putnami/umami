@@ -1,4 +1,4 @@
-import { serializeAnalyticsQuery } from '../../apps/umami/src/lib/analytics-query';
+import { serializeAnalyticsQuery } from '../../apps/web/src/lib/analytics-query';
 import { expect, test } from './fixtures';
 import { dateRange } from './helpers/dates';
 import { uniqueName } from './helpers/entities';

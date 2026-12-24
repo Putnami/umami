@@ -9,9 +9,16 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=${OUT:-$ROOT/migration/.oracle}
 mkdir -p "$OUT"
 
+# The Prisma schema lives where the app lives: the root before the adoption,
+# then apps/umami, then apps/web.
+PRISMA_DIR=$ROOT
+for dir in "$ROOT/apps/web" "$ROOT/apps/umami"; do
+  if [ -f "$dir/prisma/schema.prisma" ]; then PRISMA_DIR=$dir; break; fi
+done
+
 reset_db() {
   PGOPTIONS=--client-min-messages=warning psql "$DB" -q -c 'drop schema public cascade; create schema public;' >/dev/null
-  (cd "$ROOT" && DATABASE_URL=$DB pnpm exec prisma migrate deploy >/dev/null 2>&1)
+  (cd "$PRISMA_DIR" && DATABASE_URL=$DB pnpm exec prisma migrate deploy >/dev/null 2>&1) || echo 'prisma migrate deploy failed' >&2
 }
 
 status=0

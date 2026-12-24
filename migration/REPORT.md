@@ -93,9 +93,9 @@ everything up to date.
 | Oracle green on `putnami serve` but for two production-only headers; committed | 18:29 |
 | Oracle fully green on the compiled executable; committed | 18:33 |
 | Next.js removed, oracle green three times in a row on the executable; committed | 18:44 |
-| End (report) | 18:55 |
+| End (report) | 18:50 |
 
-About 58 minutes of wall time and roughly 170 tool calls (turns), well inside the 4-hour
+About 53 minutes of wall time and roughly 170 tool calls (turns), well inside the 4-hour
 budget. No bridge to the Next.js app was needed: every route and page moved in one
 `migrate` run, so the Putnami app served the whole oracle from its first start.
 
@@ -189,7 +189,7 @@ of 2026-12-18); run 2, `phase-b-next-tools` (2026-12-19); run 3, `phase-b-next-t
 | | Run 1 (docs only) | Run 2 | Run 3 | Run 4 | Run 5 | Run 6 (this run) |
 |---|---|---|---|---|---|---|
 | CLI | `0.7.2-20261218…` | `0.7.2-20261219…` | `0.8.0-20261221…` | `0.8.0-20261222…` | `0.8.0-20261223…` | `0.8.0-20261224…` |
-| Wall time | 62 min | 95 min | 108 min | 93 min | ~105 min | **~58 min** |
+| Wall time | 62 min | 95 min | 108 min | 93 min | ~105 min | **~53 min** |
 | Turns (tool calls) | ~190 | ~300 | ~180 | ~215 | ~210 | **~170** |
 | Frictions logged | 20 | 27 | 19 | 26 | 17 | 16 (3 environment) |
 | Start → oracle committed | 11 min | 10 min | 17 min | 12 min | 15 min | 13 min |
@@ -267,7 +267,7 @@ routes and `default.tsx`.
 
 This canary's one-run `migrate` of the whole app directory removed the slowest part of runs
 2–5 (per-entry loops, and the bridge to Next.js while routes moved): the first page was served
-29 minutes after the start, against 44 to 58 minutes before, and the whole run took about 58
+29 minutes after the start, against 44 to 58 minutes before, and the whole run took about 53
 minutes, slightly faster than the docs-only run 1 (62 minutes) and about half of runs 2–5.
 The hand work left is the same two classes as before (server reads of pages and layouts, and
 the `next.config` headers, redirects and rewrites), plus the steps before the build, now with a
